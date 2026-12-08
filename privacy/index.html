@@ -40,7 +40,7 @@
       </header>
 
       <h1 class="doc-title">Privacy Policy</h1>
-      <p class="doc-meta">Effective: <time datetime="2026-11-22">November 22, 2026</time></p>
+      <p class="doc-meta">Effective: <time datetime="2026-12-07">December 7, 2026</time></p>
 
       <section class="doc-section">
         <p>
@@ -290,9 +290,12 @@
           </li>
           <li>
             <strong>Optional product analytics</strong> (only if you turn
-            it on): which kinds of actions you take in your first weeks
-            and when, stored under a coded identifier, never their
-            content. See Section 8A.
+            it on): how you use the App (screens opened, active time,
+            which of a fixed set of buttons you tap, setup and other
+            steps you finish or leave, and when you come back) and which
+            kinds of actions you take in your first weeks and when,
+            stored under pseudonymous codes, never their content. See
+            Section 8A.
           </li>
           <li>
             <strong>Derived intelligence:</strong> relationship-health
@@ -366,7 +369,9 @@
             <strong>Consent</strong> (Art. 6(1)(a)): for the
             early-access email-capture form, optional integrations
             (Google), microphone access, camera access, optional product
-            analytics (Section 8A), and any feature you must explicitly
+            analytics (Section 8A; for storing and reading its records on
+            your device, also § 25(1) TDDDG in Germany and the
+            corresponding rules in other EU countries), and any feature you must explicitly
             enable. You may withdraw consent at any
             time without affecting the lawfulness of prior processing.
           </li>
@@ -479,35 +484,96 @@
           we hold about you.
         </p>
         <p>
-          <strong>Optional product analytics</strong> (consent,
-          Art. 6(1)(a) GDPR). Off unless you turn it on in the App
-          (Settings › Privacy › Product Analytics); leaving it off changes
-          nothing else. If you turn it on, we record which kinds of
-          actions you take in your first weeks and when (for example
-          creating a goal or finishing an import), never what you wrote,
-          under a coded identifier, to learn whether new members find
-          their way into Relivance. The counts group eligible accounts
-          that turned it on by the week they signed up, and we withhold
-          all of a week’s figures if any of them would count between 1
-          and 9 people. Detailed records are deleted no later than 90 days
-          after you signed up, and weekly group counts after 13 months.
-          A record of each choice you make (on or off, when, and under
-          which notice) is kept while it is your current choice and for
-          24 months after you change it or your account is deleted, only
-          to show that we respected it.
+          <strong>Optional product analytics</strong> (consent:
+          Art. 6(1)(a) GDPR and, for storing and reading the usage
+          records on your device, § 25(1) TDDDG in Germany and the
+          corresponding rules in other EU countries). Off unless you turn
+          it on in the App (Settings › Privacy › Product Analytics);
+          leaving it off changes nothing else. The App shows the full
+          notice before you choose. Reading or accepting this Privacy
+          Policy does not turn it on, and nothing is recorded until our
+          server has received your choice to turn it on. If you turn it
+          on, we record
+          <em>usage records</em> (which screens you open, how long each
+          one is in active use, which of a fixed set of buttons you tap,
+          which steps of setup and other flows you finish or leave, and
+          when you come back to the App) and <em>first-week action
+          records</em> (which kinds of actions you take in your first
+          weeks and when, for example creating a goal or finishing an
+          import). We never record what you write, who your contacts
+          are, what your goals say, what you search for, or what you tell
+          Relivance. The purpose is to learn whether members find their
+          way around Relivance and which parts help them, so we can
+          improve the App during the beta.
         </p>
         <p>
-          You can turn product analytics off at any time. Collection stops
-          as soon as our server receives your choice; if you are offline,
-          the App shows that it is not off yet and sends your choice again
-          the next time you open the screen, and collection continues
-          until it arrives. Within 7 days, we then delete your activity
-          records, the weekly group counts that include you, and our
-          stored copies of any analysis made from those counts. The
-          record of your choices is kept as described above. If you ask
-          to delete your account, collection stops as soon as our server
-          receives the request. Your data export includes your choices
-          and records.
+          <strong>Where the records go.</strong> Usage records are queued
+          on your device and sent to PostHog, Inc., our analytics
+          processor, which stores them in its EU region (Frankfurt,
+          Germany), under a random pseudonymous code that is new each
+          time you turn product analytics on. Your device’s IP address
+          is transmitted to PostHog with each upload. PostHog uses it only
+          to receive the upload, is set to discard it so it is not saved
+          with your usage records, and does not use it to work out your
+          location. First-week action records stay in our Supabase
+          project in Frankfurt under a keyed code. We can link both codes
+          to your account, so these records are still personal data.
+        </p>
+        <p>
+          <strong>How we look at it.</strong> As a routine, we look at
+          charts that combine many members’ data. The counts group
+          eligible accounts that turned it on by the week they signed up,
+          and we withhold all of a week’s figures if any of them would
+          count between 1 and 9 people. Relivance staff look at one
+          person’s pseudonymous history only to answer a support request
+          from that person or to investigate a specific bug, never to
+          assess you, and we log each such access. Nothing is used to
+          make decisions about you, for advertising, or to track you
+          across other apps or websites.
+        </p>
+        <p>
+          <strong>How long it is kept.</strong> PostHog is set to keep
+          usage records for one month. Because PostHog deletes expired
+          records in monthly batches, they are deleted automatically
+          within about three months of being recorded. Copies in
+          PostHog’s backups, which exist only to restore its service
+          after an incident, are deleted when those backups expire about
+          two weeks later. A technical entry that links your code to
+          those records, with no other information about you, can stay
+          in PostHog’s backups for up to about 12 months. First-week
+          action records are deleted no later than 90 days after you
+          signed up, and weekly group counts 13 months after the sign-up
+          week they describe; copies in our database backups are deleted
+          when those backups expire, at most 7 days later. A record of
+          each choice you make (on or off, when, and under which version
+          of the notice) is kept while it is your current choice and for
+          24 months after you change it or your account is deleted, only
+          to prove that we respected your choice.
+        </p>
+        <p>
+          <strong>Withdrawing consent and deletion.</strong> You can
+          withdraw your consent at any time by turning product analytics
+          off in the App; withdrawing does not affect processing that
+          took place before. This device stops sending at once, and
+          anything it has not sent yet is deleted. Our server stops
+          collecting as soon as it receives your choice. Your other
+          signed-in devices stop within 15 minutes if the App is open on
+          them, and otherwise before they send anything the next time the
+          App is opened. If you are offline, the App shows that product
+          analytics is not off yet and sends your choice again the next
+          time you open the screen; until it arrives, the server keeps
+          collecting. When you turn product analytics off, or ask us to
+          delete your data or your account, deletion starts
+          automatically; turning it off is enough. Within 7 days, we
+          delete your first-week action records, the weekly group counts
+          that include you, and our stored copies of any analysis made
+          from those counts. Within 30 days, we have PostHog delete the
+          usage records under every code you have had. Both periods
+          start when our server receives your choice or request; backup
+          copies are deleted as described above. If you ask to delete
+          your account, collection stops as soon as our server receives
+          the request. Your data export includes your choices and
+          records.
         </p>
         <p>
           <strong>AI-assisted analysis (planned, not active yet).</strong>
@@ -673,6 +739,13 @@
             Sentry data for third-party advertising, cross-app
             tracking, retargeting, sale of personal data, or
             data-broker sharing.
+          </li>
+          <li>
+            <strong>PostHog, Inc.</strong> (USA; data stored in its EU
+            region, Frankfurt, Germany) — optional product analytics, only
+            if you turn it on: receives usage records under a pseudonymous
+            code, and your IP address with each upload (discarded, not
+            stored with the records). See Section 8A.
           </li>
         </ul>
         <p>
@@ -862,6 +935,17 @@
           For information about the transfer arrangements applicable
           to your personal data, please contact
           <a href="mailto:privacy@relivance.app">privacy@relivance.app</a>.
+        </p>
+        <p>
+          PostHog (optional product analytics): PostHog stores usage
+          records in its EU region in Frankfurt, Germany. PostHog, Inc.
+          and Relivance LLC are U.S. companies, so these records can also
+          be accessed from the United States, for example for support and
+          security. PostHog’s data processing agreement includes the
+          Standard Contractual Clauses and the UK Addendum, and PostHog
+          states that it participates in the EU–U.S. Data Privacy
+          Framework and its UK Extension. We enter into that agreement
+          before any beta tester’s records are sent to PostHog.
         </p>
         <p>
           United Kingdom: we do not currently admit beta testers in the
@@ -1161,6 +1245,15 @@
           Our backend uses session tokens (JWTs issued by Supabase
           Auth) to maintain your authenticated session in the App.
           These are not advertising or tracking identifiers.
+        </p>
+        <p>
+          Only if you turn on optional product analytics, the App stores
+          a pseudonymous code and a short queue of usage records on your
+          device until they are uploaded (Section 8A). This storage is
+          based on your consent, and you can withdraw it at any time by
+          turning product analytics off; the App then deletes what it has
+          not sent. These are not advertising identifiers and are never
+          used for cross-app or cross-site tracking.
         </p>
       </section>
 
