@@ -282,6 +282,15 @@ body {
   text-align: center;
 }
 
+.about p {
+  margin: 0;
+  max-width: 34em;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--wv-secondary);
+  text-align: center;
+}
+
 .access-form {
   display: flex;
   flex-direction: column;
