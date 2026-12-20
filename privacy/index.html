@@ -40,7 +40,7 @@
       </header>
 
       <h1 class="doc-title">Privacy Policy</h1>
-      <p class="doc-meta">Effective: <time datetime="2026-12-07">December 7, 2026</time></p>
+      <p class="doc-meta">Effective: <time datetime="2026-12-20">December 20, 2026</time></p>
 
       <section class="doc-section">
         <p>
@@ -248,12 +248,18 @@
             screenshots you submit to OCR.
           </li>
           <li>
-            <strong>Google integration data</strong> (only if you
-            explicitly connect a Google account): Gmail thread metadata
-            and message content for sync, Google Calendar events,
-            Google Tasks lists, and OAuth refresh tokens for ongoing
-            access. You may disconnect at any time from the App’s
-            Settings.
+            <strong>Google Calendar data</strong> (only if you turn on
+            Google Calendar in the App and sign in with Google): your
+            Google account’s email address; the names and colours of
+            your calendars; and, from the calendars you choose, each
+            event’s title, time, place, notes and the people invited.
+            The events Relivance imports are saved to your account as
+            meetings, as with Apple Calendar. If you choose, Relivance
+            creates a calendar named “Relivance” in your Google account
+            and adds the meetings you log in the App to it. The Google
+            sign-in token stays in your iPhone’s Keychain; it is not
+            sent to or stored on our servers. You may turn Google
+            Calendar off at any time in the App’s Settings.
           </li>
           <li>
             <strong>Device permissions you grant</strong> (device-side
@@ -338,7 +344,7 @@
           </li>
           <li>
             <strong>From integrations you authorise:</strong> Google
-            (Gmail, Calendar, Tasks via OAuth), Apple StoreKit
+            (Google Calendar, via Google sign-in), Apple StoreKit
             (subscription state), LinkedIn (only via files you upload
             yourself — we do not access LinkedIn directly).
           </li>
@@ -408,9 +414,8 @@
             AI-generated relationship intelligence.
           </li>
           <li>
-            Operate integrations you authorise: sync with Google
-            Calendar, Gmail, and Google Tasks; mirror to Apple Calendar
-            and Apple Reminders.
+            Operate integrations you authorise: sync with Apple
+            Calendar or Google Calendar (one at a time).
           </li>
           <li>
             Process subscriptions: validate Apple StoreKit transactions
@@ -718,9 +723,9 @@
           </li>
           <li>
             <strong>Google LLC</strong> (California, United States) —
-            only if you explicitly connect a Google account: OAuth 2.0
-            authentication, Gmail API, Google Calendar API, Google
-            Tasks API. Subject to
+            only if you turn on Google Calendar: Google sign-in (OAuth
+            2.0) and the Google Calendar API, called from your iPhone.
+            Subject to
             <a
               href="https://policies.google.com/privacy"
               rel="noopener noreferrer"
@@ -810,7 +815,7 @@
       <section class="doc-section">
         <h2>11. Google User Data — Limited Use</h2>
         <p>
-          If you connect a Google account to the App, Relivance’s use
+          If you turn on Google Calendar in the App, Relivance’s use
           and transfer of information received from Google APIs will
           adhere to the
           <a
@@ -823,9 +828,17 @@
         <ul>
           <li>
             We use Google user data only to provide and improve
-            user-facing features that you enable, such as Gmail,
-            Google Calendar, and Google Tasks functionality inside the
-            App.
+            user-facing features that you enable: importing your Google
+            Calendar events as meetings, adding the meetings you log to
+            the calendar you choose, and the features that use your
+            meetings.
+          </li>
+          <li>
+            Meetings imported from Google Calendar are treated like
+            your other meetings. If you turn on AI features, their
+            content may be sent to our AI provider only to produce the
+            feature you asked for (see Section 10). It is never used to
+            train AI models.
           </li>
           <li>We do not sell Google user data.</li>
           <li>
@@ -842,9 +855,11 @@
             support, or where you have given explicit permission.
           </li>
           <li>
-            You may disconnect Google at any time in the App at
-            Settings → Google → Disconnect, and from your Google
-            account permissions at
+            You may turn Google Calendar off at any time in the App at
+            Settings → Integrations → Google Calendar. Turning it off
+            removes the sign-in token from your iPhone and revokes
+            Relivance’s access at Google. You can also remove access in
+            your Google account permissions at
             <a
               href="https://myaccount.google.com/permissions"
               rel="noopener noreferrer"
