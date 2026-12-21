@@ -371,87 +371,61 @@
   .big-ring__num { font: 700 clamp(72px, 15vmin, 150px)/1 var(--font-sans); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; color: var(--rc); transition: color 500ms ease; }
   .ring-sec .lede { max-width: 26em; color: var(--ink); opacity: 0.86; }
 
-  /* ---------- Journey: the calendar gives the interaction, contacts give the participants ---------- */
+  /* ---------- Journey: the event hops in from your calendar, the people hop in from your contacts ---------- */
   .story__about { max-width: 34em; }
-  .journey { --jb: #5997df; --jw: color-mix(in srgb, var(--jb) 55%, transparent); max-width: 1000px; margin: var(--space-12) auto var(--sec-half); display: grid; grid-template-columns: 300px minmax(48px, 1fr) 84px minmax(40px, 1fr) 300px; align-items: center; text-align: left; }
-  .jy-src { display: grid; grid-auto-rows: 1fr; gap: 12px; }
-  .jy-lane, .jy-result { display: grid; align-content: start; gap: 10px; padding: 16px; border-radius: 22px; background: var(--surface); }
-  .jy-lane { grid-template-rows: auto auto 1fr; }
-  .jy-lane > .jy-card { align-self: center; }
-  .jy-k { margin: 0; font: 600 12px/1.2 var(--font-sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--jb); }
-  .jy-from { margin: -6px 0 2px; font: 400 13px/1.35 var(--font-sans); color: var(--ink-muted); }
-  .jy-card { display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 10px; border-radius: 16px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--border); }
-  .jy-ic { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; flex: none; background: var(--surface); color: var(--ink-muted); }
-  .jy-made .jy-ic { background: var(--jb); color: #fff; }
-  .jy-ic svg { width: 20px; height: 20px; }
-  .jy-tx { display: grid; gap: 2px; min-width: 0; }
-  .jy-tx b { font: 500 15px/1.25 var(--font-sans); color: var(--ink); }
-  .jy-tx small { font: 400 13px/1.25 var(--font-sans); color: var(--ink-muted); }
-  .jy-people { display: grid; gap: 8px; padding: 10px 12px; border-radius: 16px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--border); }
-  .jy-p { display: flex; align-items: center; gap: 10px; font: 500 15px/1.2 var(--font-sans); color: var(--ink); }
-  .jy-p img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; flex: none; }
-  .jy-parts { display: flex; align-items: center; padding-left: 8px; min-height: 36px; }
-  .jy-av { width: 34px; height: 34px; margin-left: -8px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 2.5px var(--surface); flex: none; }
-  .jy-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .jy-names { margin-left: 10px; font: 400 14px/1.3 var(--font-sans); color: var(--ink-muted); }
-  /* Wires: from the middle of each source card into Relivance, and on to the result */
-  .jy-join { position: relative; align-self: stretch; }
-  .jy-join .w { position: absolute; border: 0 dashed var(--jw); }
-  .jy-join .wa { left: 0; width: 50%; top: calc(25% - 4px); height: calc(25% + 6px); border-top-width: 2px; border-right-width: 2px; border-top-right-radius: 14px; }
-  .jy-join .wb { left: 0; width: 50%; top: 50%; height: calc(25% + 5px); border-bottom-width: 2px; border-right-width: 2px; border-bottom-right-radius: 14px; }
-  .jy-join .wm { left: calc(50% - 2px); right: 0; top: 50%; border-top-width: 2px; }
-  .jy-out { position: relative; height: 2px; margin-inline: 8px; background: repeating-linear-gradient(90deg, var(--jw) 0 6px, transparent 6px 13px); }
-  .jy-join .d, .jy-out .d { position: absolute; width: 10px; height: 10px; margin: -4px 0 0 -5px; border-radius: 50%; background: var(--jb); box-shadow: 0 0 14px 2px var(--jb); opacity: 0; }
-  .jy-out .d { top: 50%; left: 0; margin-top: -5px; }
-  .jy-hub { width: 84px; height: 84px; border-radius: 50%; box-shadow: 0 10px 34px rgba(89,151,223,0.35); }
-  .jy-hub svg { width: 100%; height: 100%; display: block; }
-  /* The loop (8 s): the event lights up and travels into Relivance, then its participants do; Relivance pulses,
-     and the interaction appears with its participants. Still and complete when motion is reduced. */
-  .motion .journey .jy-lane--cal .jy-card { animation: jy-hi 8s ease-in-out infinite both; }
-  .motion .journey .jy-people { animation: jy-hi 8s ease-in-out 0.8s infinite both; }
-  .motion .journey .jy-join .da { animation: jy-da 8s linear infinite both; }
-  .motion .journey .jy-join .db { animation: jy-db 8s linear infinite both; }
-  .motion .journey .jy-hub { animation: jy-hub 8s ease-out infinite both; }
-  .motion .journey .jy-out .d { animation: jy-dc 8s linear infinite both; }
-  .motion .journey .jy-made { animation: jy-made 8s ease-out infinite both; }
-  .motion .journey .jy-av, .motion .journey .jy-names { animation: jy-av 8s cubic-bezier(.16,1,.3,1) calc(3.2s + var(--i) * 0.3s) infinite both; }
-  .journey:not(.play) *, .journey:not(.play) { animation-play-state: paused !important; }
-  @keyframes jy-hi { 0%, 14%, 100% { box-shadow: inset 0 0 0 1px var(--border); transform: none; } 3%, 10% { box-shadow: inset 0 0 0 2px var(--jb), 0 8px 26px rgba(89,151,223,0.28); transform: translateX(4px); } }
-  @keyframes jy-da { 0%, 5% { opacity: 0; left: 0; top: calc(25% - 3px); } 6% { opacity: 1; } 10.6% { left: calc(50% - 1px); top: calc(25% - 3px); } 13.75% { left: calc(50% - 1px); top: calc(50% + 1px); } 17.5% { opacity: 1; left: 100%; top: calc(50% + 1px); } 19%, 100% { opacity: 0; left: 100%; top: calc(50% + 1px); } }
-  @keyframes jy-db { 0%, 12.5% { opacity: 0; left: 0; top: calc(75% + 4px); } 13.5% { opacity: 1; } 18.1% { left: calc(50% - 1px); top: calc(75% + 4px); } 21.25% { left: calc(50% - 1px); top: calc(50% + 1px); } 25% { opacity: 1; left: 100%; top: calc(50% + 1px); } 26.5%, 100% { opacity: 0; left: 100%; top: calc(50% + 1px); } }
-  @keyframes jy-hub { 0%, 24%, 36%, 100% { transform: scale(1); box-shadow: 0 10px 34px rgba(89,151,223,0.35); } 28% { transform: scale(1.12); box-shadow: 0 0 0 10px rgba(89,151,223,0.18), 0 10px 44px rgba(89,151,223,0.6); } }
-  @keyframes jy-dc { 0%, 28% { opacity: 0; left: 0; } 29% { opacity: 1; } 36% { opacity: 1; left: 100%; } 37.5%, 100% { opacity: 0; left: 100%; } }
-  @keyframes jy-made { 0%, 36% { opacity: 0.25; transform: scale(0.97); } 40%, 92% { opacity: 1; transform: none; } 97%, 100% { opacity: 0.25; transform: scale(0.97); } }
-  @keyframes jy-av { 0% { opacity: 0; transform: scale(0.6); } 4% { opacity: 1; transform: scale(1.12); } 7%, 50% { opacity: 1; transform: none; } 54%, 100% { opacity: 0; transform: scale(0.6); } }
+  .journey { --jb: #5997df; --spring: cubic-bezier(.34,1.56,.64,1); position: relative; max-width: 980px; margin: var(--space-12) auto var(--sec-half); display: grid; grid-template-columns: 250px minmax(0, 360px) 250px; justify-content: center; align-items: center; gap: 48px; text-align: left; }
+  .jy-box { display: grid; gap: 12px; padding: 18px; border-radius: 26px; background: var(--surface); }
+  .jy-lbl { display: grid; gap: 2px; }
+  .jy-lbl b { font: 600 17px/1.2 var(--font-sans); color: var(--ink); }
+  .jy-lbl small { font: 400 13px/1.3 var(--font-sans); color: var(--ink-muted); }
+  .jy-ev { display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; border-radius: 18px; background: var(--bg); box-shadow: 0 6px 18px rgba(29,31,39,0.07); }
+  .jy-date { width: 44px; height: 48px; border-radius: 12px; overflow: hidden; flex: none; display: grid; grid-template-rows: 16px 1fr; text-align: center; background: var(--bg); box-shadow: inset 0 0 0 1px var(--border); }
+  .jy-date i { font: 700 10px/16px var(--font-sans); font-style: normal; letter-spacing: 0.06em; color: #fff; background: var(--jb); }
+  .jy-date em { font: 600 22px/30px var(--font-sans); font-style: normal; color: var(--ink); }
+  .jy-ev span { display: grid; gap: 2px; min-width: 0; }
+  .jy-ev b { font: 600 15px/1.25 var(--font-sans); color: var(--ink); }
+  .jy-ev small { font: 400 13px/1.25 var(--font-sans); color: var(--ink-muted); }
+  .jy-pp { display: flex; align-items: center; gap: 10px; font: 500 15px/1.2 var(--font-sans); color: var(--ink); }
+  .jy-pp img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; flex: none; }
+  .jy-ppl .jy-list { display: grid; gap: 8px; }
+  /* The interaction card */
+  .jy-main { display: grid; gap: 10px; padding: 20px; border-radius: 30px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--border), 0 20px 50px rgba(29,31,39,0.10); }
+  :root[data-theme="dark"] .jy-main { box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08), 0 20px 50px rgba(0,0,0,0.4); }
+  .jy-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; font: 600 15px/1 var(--font-sans); color: var(--ink); }
+  .jy-head svg { width: 24px; height: 24px; }
+  .jy-pill { justify-self: start; padding: 5px 11px; border-radius: 999px; font: 600 13px/1 var(--font-sans); color: var(--jb); background: color-mix(in srgb, var(--jb) 14%, transparent); }
+  .jy-slot { border-radius: 20px; box-shadow: inset 0 0 0 2px var(--border); transition: box-shadow 300ms ease; }
+  .jy-slot--ev { min-height: 68px; }
+  .jy-slot--ev .jy-ev { box-shadow: none; background: transparent; opacity: 0; transform: scale(0.85); transition: opacity 250ms ease, transform 500ms var(--spring); }
+  .jy-slot--pp { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 12px; min-height: 68px; }
+  .jy-hole { width: 48px; height: 48px; border-radius: 50%; flex: none; background: var(--surface); }
+  .jy-hole img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; opacity: 0; transform: scale(0.6); transition: opacity 200ms ease, transform 550ms var(--spring); }
+  .jy-with { margin-left: 4px; font: 400 14px/1.3 var(--font-sans); color: var(--ink-muted); opacity: 0; transform: translateX(-6px); transition: opacity 400ms ease, transform 400ms ease; }
+  .journey.f-ev .jy-slot--ev { box-shadow: inset 0 0 0 2px transparent; background: var(--surface); }
+  .journey.f-ev .jy-slot--ev .jy-ev { opacity: 1; transform: none; }
+  .journey.f-p0 .jy-hole:nth-child(1) img, .journey.f-p1 .jy-hole:nth-child(2) img, .journey.f-p2 .jy-hole:nth-child(3) img { opacity: 1; transform: none; }
+  .journey.f-p2 .jy-slot--pp { box-shadow: inset 0 0 0 2px transparent; background: var(--surface); }
+  .journey.f-done .jy-with { opacity: 1; transform: none; }
+  .journey.f-done .jy-main { animation: jy-yay 700ms var(--spring); }
+  @keyframes jy-yay { 0%, 100% { transform: none; } 35% { transform: scale(1.035) rotate(-0.6deg); } 70% { transform: scale(0.995); } }
+  /* Sources: lift before they hop, then wait faded until the next round */
+  .jy-cal .jy-ev, .jy-ppl .jy-pp img { transition: opacity 400ms ease, transform 400ms var(--spring), box-shadow 300ms ease; }
+  .journey.hi-ev .jy-cal .jy-ev { transform: translateY(-5px) rotate(-2deg); box-shadow: 0 14px 30px rgba(89,151,223,0.3); }
+  .journey.g-ev .jy-cal .jy-ev, .journey.g-p0 .jy-pp:nth-child(1) img, .journey.g-p1 .jy-pp:nth-child(2) img, .journey.g-p2 .jy-pp:nth-child(3) img { opacity: 0.3; transform: scale(0.92); }
+  .jy-fly { position: absolute; margin: 0; z-index: 3; pointer-events: none; will-change: transform; }
+  img.jy-fly { border-radius: 50%; object-fit: cover; box-shadow: 0 10px 24px rgba(29,31,39,0.25); }
   @media (max-width: 860px) {
-    .journey { grid-template-columns: 1fr; max-width: 420px; }
-    .jy-src { grid-template-columns: 1fr 1fr; grid-auto-rows: auto; gap: 10px; }
-    .jy-lane, .jy-result { padding: 12px; gap: 8px; border-radius: 18px; }
-    .jy-k { font-size: 11px; } .jy-from { font-size: 12px; margin-top: -4px; }
-    .jy-card { padding: 8px 10px 8px 8px; gap: 9px; border-radius: 14px; }
-    .jy-ic { width: 30px; height: 30px; border-radius: 8px; }
-    .jy-ic svg { width: 17px; height: 17px; }
-    .jy-tx b { font-size: 13px; } .jy-tx small { font-size: 11px; }
-    .jy-people { padding: 8px 10px; gap: 6px; border-radius: 14px; }
-    .jy-p { font-size: 13px; gap: 8px; } .jy-p img { width: 24px; height: 24px; }
-    .jy-join { height: 56px; }
-    .jy-join .w { inset: auto; width: auto; height: auto; border-width: 0; border-radius: 0; }
-    .jy-join .wa { left: calc(25% - 3.5px); right: calc(50% - 1px); top: 0; height: calc(50% + 2px); border-left-width: 2px; border-bottom-width: 2px; border-bottom-left-radius: 14px; }
-    .jy-join .wb { left: calc(50% - 1px); right: calc(25% - 3.5px); top: 0; height: calc(50% + 2px); border-right-width: 2px; border-bottom-width: 2px; border-bottom-right-radius: 14px; }
-    .jy-join .wm { left: calc(50% - 1px); top: 50%; bottom: 0; border-left-width: 2px; }
-    .jy-join .d { margin: -5px 0 0 -4px; }
-    .motion .journey .jy-join .da { animation-name: jy-da-v; }
-    .motion .journey .jy-join .db { animation-name: jy-db-v; }
-    .jy-hub { justify-self: center; width: 72px; height: 72px; }
-    .jy-out { justify-self: center; width: 2px; height: 40px; margin: 8px 0; background: repeating-linear-gradient(180deg, var(--jw) 0 6px, transparent 6px 13px); }
-    .jy-out .d { top: 0; left: 50%; margin: -5px 0 0 -5px; }
-    .motion .journey .jy-out .d { animation-name: jy-dc-v; }
-    .jy-names { font-size: 13px; }
+    .journey { grid-template-columns: 1fr 1fr; grid-template-areas: "cal ppl" "main main"; gap: 28px 10px; max-width: 420px; }
+    .jy-cal { grid-area: cal; } .jy-ppl { grid-area: ppl; } .jy-main { grid-area: main; }
+    .jy-box { padding: 12px; gap: 10px; border-radius: 20px; align-content: start; }
+    .jy-lbl b { font-size: 15px; } .jy-lbl small { font-size: 12px; }
+    .jy-cal .jy-ev { flex-direction: column; align-items: flex-start; gap: 8px; padding: 10px; }
+    .jy-ev b { font-size: 14px; } .jy-ev small { font-size: 12px; }
+    .jy-pp { font-size: 14px; gap: 8px; } .jy-pp img { width: 30px; height: 30px; }
+    .jy-ppl .jy-list { gap: 6px; }
+    .jy-main { padding: 16px; border-radius: 26px; }
+    .jy-hole { width: 44px; height: 44px; }
   }
-  @keyframes jy-da-v { 0%, 5% { opacity: 0; top: 0; left: calc(25% - 2.5px); } 6% { opacity: 1; } 10.6% { top: calc(50% + 1px); left: calc(25% - 2.5px); } 13.75% { top: calc(50% + 1px); left: 50%; } 17.5% { opacity: 1; top: 100%; left: 50%; } 19%, 100% { opacity: 0; top: 100%; left: 50%; } }
-  @keyframes jy-db-v { 0%, 12.5% { opacity: 0; top: 0; left: calc(75% + 2.5px); } 13.5% { opacity: 1; } 18.1% { top: calc(50% + 1px); left: calc(75% + 2.5px); } 21.25% { top: calc(50% + 1px); left: 50%; } 25% { opacity: 1; top: 100%; left: 50%; } 26.5%, 100% { opacity: 0; top: 100%; left: 50%; } }
-  @keyframes jy-dc-v { 0%, 28% { opacity: 0; top: 0; } 29% { opacity: 1; } 36% { opacity: 1; top: 100%; } 37.5%, 100% { opacity: 0; top: 100%; } }
-  @media (max-width: 420px) { .jy-lane .jy-ic { display: none; } }
 
   /* ---------- Quotes: four, still ---------- */
   .quotes-sec { padding-block: var(--sec-half); }
@@ -558,14 +532,15 @@
     </div>
     <div class="wrap">
       <div class="journey fade-up" aria-hidden="true">
-        <div class="jy-src">
-          <div class="jy-lane jy-lane--cal"><p class="jy-k">Interaction</p><p class="jy-from">From Apple Calendar or Google Calendar</p><div class="jy-card"><span class="jy-ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17" stroke="currentColor" stroke-width="1.8"/><path d="M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="jy-tx"><b>Young Professionals Mixer</b><small>Mon, Jan 25 · 6:00 PM</small></span></div></div>
-          <div class="jy-lane jy-lane--ppl"><p class="jy-k">Participants</p><p class="jy-from">From iPhone Contacts, LinkedIn and Instagram</p><div class="jy-people"><span class="jy-p"><img src="assets/people/priya.jpg" alt="">Priya Raman</span><span class="jy-p"><img src="assets/people/marcus.jpg" alt="">Marcus Bell</span><span class="jy-p"><img src="assets/people/sofia.jpg" alt="">Sofia Alvarez</span></div></div>
+        <div class="jy-box jy-cal"><span class="jy-lbl"><b>From Your Calendar</b><small>Apple Calendar or Google Calendar</small></span><div class="jy-ev"><span class="jy-date"><i>JAN</i><em>25</em></span><span><b>Young Professionals Mixer</b><small>Monday · 6:00 PM</small></span></div></div>
+        <div class="jy-main">
+          <div class="jy-head"><svg viewBox="0 0 160 160"><defs><linearGradient id="jy-g2" x1="4" y1="4" x2="156" y2="156" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#62A6F9"/><stop offset="1" stop-color="#3D89F7"/></linearGradient></defs><circle cx="80" cy="80" r="80" fill="url(#jy-g2)"/><line x1="58" y1="114" x2="100" y2="44" stroke="#fff" stroke-width="12" stroke-linecap="round"/></svg>Relivance</div>
+          <span class="jy-pill">Interaction</span>
+          <div class="jy-slot jy-slot--ev"><div class="jy-ev"><span class="jy-date"><i>JAN</i><em>25</em></span><span><b>Young Professionals Mixer</b><small>Monday · 6:00 PM</small></span></div></div>
+          <span class="jy-pill">Participants</span>
+          <div class="jy-slot jy-slot--pp"><span class="jy-hole"><img src="assets/people/priya.jpg" alt=""></span><span class="jy-hole"><img src="assets/people/marcus.jpg" alt=""></span><span class="jy-hole"><img src="assets/people/sofia.jpg" alt=""></span><span class="jy-with">Priya, Marcus and Sofia</span></div>
         </div>
-        <div class="jy-join"><i class="w wa"></i><i class="w wb"></i><i class="w wm"></i><i class="d da"></i><i class="d db"></i></div>
-        <div class="jy-hub"><svg viewBox="0 0 160 160"><defs><linearGradient id="jy-g" x1="4" y1="4" x2="156" y2="156" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#62A6F9"/><stop offset="1" stop-color="#3D89F7"/></linearGradient></defs><circle cx="80" cy="80" r="80" fill="url(#jy-g)"/><line x1="58" y1="114" x2="100" y2="44" stroke="#fff" stroke-width="12" stroke-linecap="round"/></svg></div>
-        <div class="jy-out"><i class="d"></i></div>
-        <div class="jy-result"><p class="jy-k">In Relivance</p><div class="jy-card jy-made"><span class="jy-ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17" stroke="currentColor" stroke-width="1.8"/><path d="M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="jy-tx"><b>Young Professionals Mixer</b><small>Mon, Jan 25 · 6:00 PM</small></span></div><div class="jy-parts"><span class="jy-av" style="--i:0"><img src="assets/people/priya.jpg" alt=""></span><span class="jy-av" style="--i:1"><img src="assets/people/marcus.jpg" alt=""></span><span class="jy-av" style="--i:2"><img src="assets/people/sofia.jpg" alt=""></span><span class="jy-names" style="--i:3">Priya, Marcus and Sofia</span></div></div>
+        <div class="jy-box jy-ppl"><span class="jy-lbl"><b>From Your Contacts</b><small>iPhone, LinkedIn or Instagram</small></span><div class="jy-list"><span class="jy-pp"><img src="assets/people/priya.jpg" alt="">Priya Raman</span><span class="jy-pp"><img src="assets/people/marcus.jpg" alt="">Marcus Bell</span><span class="jy-pp"><img src="assets/people/sofia.jpg" alt="">Sofia Alvarez</span></div></div>
       </div>
     </div>
 
@@ -1131,8 +1106,54 @@
   }
 
   /* ---------- Journey: animate only while on screen ---------- */
+  // The event card hops from the calendar into the interaction, then each face hops in from the contacts.
   const journey = document.querySelector('.journey');
-  if (journey) new IntersectionObserver(([e]) => journey.classList.toggle('play', e.isIntersecting)).observe(journey);
+  if (journey) {
+    const J = journey, FILL = ['f-ev', 'f-p0', 'f-p1', 'f-p2', 'f-done'], GONE = ['g-ev', 'g-p0', 'g-p1', 'g-p2', 'hi-ev'];
+    const srcEv = J.querySelector('.jy-cal .jy-ev'), dstEv = J.querySelector('.jy-slot--ev .jy-ev');
+    const srcP = [...J.querySelectorAll('.jy-pp img')], holes = [...J.querySelectorAll('.jy-hole')];
+    if (!motionOK()) J.classList.add(...FILL);
+    else {
+      let inView = false, running = false;
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      const rel = (el) => { const a = el.getBoundingClientRect(), b = J.getBoundingClientRect(); return { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height }; };
+      const hop = (src, dst, lift, dur) => {
+        const s0 = rel(src), d = rel(dst), k = d.h / s0.h;
+        const dx = d.x + d.w / 2 - (s0.x + s0.w / 2), dy = d.y + d.h / 2 - (s0.y + s0.h / 2);
+        const c = src.cloneNode(true); c.classList.add('jy-fly');
+        Object.assign(c.style, { left: `${s0.x}px`, top: `${s0.y}px`, width: `${s0.w}px`, height: `${s0.h}px`, opacity: '1', transform: 'none', transition: 'none' });
+        J.appendChild(c);
+        const tilt = dx > 0 ? 8 : -8;
+        const an = c.animate([
+          { transform: 'translate(0, 0) scale(1) rotate(0deg)' },
+          { transform: `translate(${dx * 0.5}px, ${dy * 0.5 - lift}px) scale(${((1 + k) / 2) * 1.12}) rotate(${tilt}deg)`, offset: 0.5 },
+          { transform: `translate(${dx}px, ${dy}px) scale(${k}) rotate(0deg)` },
+        ], { duration: dur, easing: 'cubic-bezier(.45,0,.3,1)', fill: 'forwards' });
+        return an.finished.then(() => c.remove(), () => c.remove());
+      };
+      const loop = async () => {
+        running = true;
+        while (inView) {
+          J.classList.remove(...FILL, ...GONE);
+          await wait(900); if (!inView) break;
+          J.classList.add('hi-ev'); await wait(450);
+          J.classList.remove('hi-ev'); J.classList.add('g-ev');
+          await hop(srcEv, dstEv, 70, 850); J.classList.add('f-ev');
+          await wait(450);
+          for (let i = 0; i < 3 && inView; i++) {
+            J.classList.add(`g-p${i}`);
+            hop(srcP[i], holes[i], 60, 800).then(() => J.classList.add(`f-p${i}`));
+            await wait(300);
+          }
+          await wait(900); if (!inView) break;
+          J.classList.add('f-done');
+          await wait(3600);
+        }
+        running = false;
+      };
+      new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (inView && !running) loop(); }, { threshold: 0.35 }).observe(J);
+    }
+  }
 
   /* ---------- Quotes on phones: one card at a time, looping, with an iOS-style page control ---------- */
   (() => {
