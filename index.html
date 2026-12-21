@@ -348,7 +348,7 @@
   .rows-hidden .rowin { opacity: 0; transform: translateY(14px); }
 
   /* ---------- The big ring ---------- */
-  .ring-sec { padding-block: var(--sec-half); overflow: clip; display: grid; place-items: center; text-align: center; }
+  .ring-sec { padding-block: var(--sec-half); overflow-x: clip; display: grid; place-items: center; text-align: center; }
   .ring-sec__inner { display: grid; justify-items: center; gap: var(--space-8); padding-inline: var(--space-6); }
   .big-ring { position: relative; width: min(62vmin, 500px); aspect-ratio: 1; display: grid; place-items: center; }
   .big-ring svg { position: absolute; inset: 0; transform: rotate(-90deg); overflow: visible; }
@@ -360,17 +360,17 @@
   .big-ring.beat { animation: beat 2.8s ease-in-out infinite; }
   .big-ring.beat::before { animation: beat-glow 2.8s ease-in-out infinite; }
   /* Lub-dub: a clear double beat every 2.8 s */
-  @keyframes beat { 0%, 40%, 100% { transform: scale(1); } 7% { transform: scale(1.06); } 14% { transform: scale(1.01); } 21% { transform: scale(1.04); } }
-  @keyframes beat-glow { 0%, 46%, 100% { opacity: 0.15; } 7% { opacity: 1; } 14% { opacity: 0.4; } 21% { opacity: 0.8; } }
-  .big-ring.beat::before { box-shadow: 0 0 120px 34px color-mix(in srgb, var(--rc) 38%, transparent); }
-  /* At 100: a ripple on every beat */
+  @keyframes beat { 0%, 40%, 100% { transform: scale(1); } 7% { transform: scale(1.04); } 14% { transform: scale(1.008); } 21% { transform: scale(1.028); } }
+  @keyframes beat-glow { 0%, 46%, 100% { opacity: 0.15; } 7% { opacity: 0.85; } 14% { opacity: 0.35; } 21% { opacity: 0.65; } }
+  .big-ring.beat::before { box-shadow: 0 0 100px 28px color-mix(in srgb, var(--rc) 32%, transparent); }
+  /* At 100: a soft wave on every beat (a blurred band, no hard edge) */
   .br-fx { position: absolute; inset: 0; pointer-events: none; }
   .br-fx i { position: absolute; border-radius: 50%; opacity: 0; }
   .br-fx i { inset: 0; }
-  .br-fx .ripple { border: 3px solid var(--rc); }
-  .big-ring.beat .ripple { animation: ripple 2.8s cubic-bezier(.2,.7,.3,1) infinite; }
+  .br-fx .ripple { background: radial-gradient(closest-side, transparent 78%, color-mix(in srgb, var(--rc) 55%, transparent) 91%, transparent 100%); }
+  .big-ring.beat .ripple { animation: ripple 2.8s cubic-bezier(.25,.6,.35,1) infinite; }
   .big-ring.beat .ripple.r2 { animation-delay: 0.39s; }
-  @keyframes ripple { 0% { opacity: 0; transform: scale(1); } 5% { opacity: 0.55; } 60%, 100% { opacity: 0; transform: scale(1.4); } }
+  @keyframes ripple { 0% { opacity: 0; transform: scale(1); } 6% { opacity: 0.5; } 65%, 100% { opacity: 0; transform: scale(1.36); } }
   .big-ring__num { font: 700 clamp(72px, 15vmin, 150px)/1 var(--font-sans); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; color: var(--rc); transition: color 500ms ease; }
   .ring-sec .lede { max-width: 26em; color: var(--ink); opacity: 0.86; }
 
