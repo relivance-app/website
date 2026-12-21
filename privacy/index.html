@@ -40,7 +40,7 @@
       </header>
 
       <h1 class="doc-title">Privacy Policy</h1>
-      <p class="doc-meta">Effective: <time datetime="2026-12-20">December 20, 2026</time></p>
+      <p class="doc-meta">Effective: <time datetime="2026-12-21">December 21, 2026</time></p>
 
       <section class="doc-section">
         <p>
@@ -151,7 +151,7 @@
         <p>
           When you use the early-access form, we store the email address
           you choose to submit and the date and time of submission in
-          our dedicated EU-hosted waitlist Supabase database. Separately, Cloudflare
+          a waitlist table in our EU-hosted Supabase project. Separately, Cloudflare
           Turnstile processes technical request and browser/device data
           to protect the form from automated abuse. The verification token
           is checked by our server and is not stored in the waitlist.
@@ -609,11 +609,11 @@
         <p><strong>Website sub-processors:</strong></p>
         <ul>
           <li>
-            <strong>Supabase</strong> (dedicated waitlist project hosted in
+            <strong>Supabase</strong> (Relivance project hosted in
             Central EU / Frankfurt, Germany) — receives early-access
             submissions through a server-side Edge Function and stores
-            only the submitted email address and signup timestamp in an
-            isolated waitlist table, separate from App accounts and contacts.
+            only the submitted email address and signup timestamp in a
+            separate waitlist table that is not linked to App accounts or contacts.
             Processing is governed by the applicable
             <a href="https://supabase.com/legal/customer-resources/data-processing-addendum"
               rel="noopener noreferrer" target="_blank">Supabase Data Processing Addendum</a>.
@@ -927,7 +927,7 @@
           OpenAI’s standard endpoint.
         </p>
         <p>
-          The Website’s dedicated waitlist database is hosted in Frankfurt,
+          The Website’s waitlist is stored in our Supabase project in Frankfurt,
           Germany. Supabase Edge Functions may execute in regions near the
           visitor, and Cloudflare processes Turnstile security signals through
           its infrastructure. EU database hosting does not mean all Website
