@@ -83,7 +83,14 @@
   .motion .hero:not(.in) .lede, .motion .hero:not(.in) .hero__cta { opacity: 0; transform: translateY(14px); }
 
   /* ---------- Features ---------- */
-  .story__intro { padding-block: var(--sec-half); display: grid; gap: var(--space-6); text-align: center; justify-items: center; }
+  .story__intro { padding-block: var(--sec-half); }
+  /* Relivance-blue card: brand blue at the top, deepening so white text keeps its contrast where the subtitle sits */
+  .story-card { border-radius: 40px; padding: clamp(56px, 8vw, 104px) clamp(24px, 5vw, 72px); display: grid; gap: var(--space-6); justify-items: center; text-align: center; color: #fff;
+    background: linear-gradient(180deg, #5997df 0%, #4886d2 50%, #2f6bc0 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 28px 60px -30px rgba(47,107,192,0.6); }
+  :root[data-theme="dark"] .story-card { box-shadow: inset 0 1px 0 rgba(255,255,255,0.18); }
+  .story-card .title { color: #fff; max-width: 12em; }
+  .story-card .lede { color: #fff; font-weight: 500; font-size: clamp(20px, 2vw, 26px); max-width: 26em; text-wrap: balance; }
   .feature { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(48px, 8vw, 128px); padding-block: var(--sec-half); }
   .feature--flip .feature__text { order: 2; }
   .feature__text { display: grid; gap: var(--space-4); max-width: 520px; }
@@ -355,7 +362,7 @@
   .big-ring circle { fill: none; stroke-linecap: round; stroke: var(--rc); transition: stroke 500ms ease; }
   .big-ring .trk { opacity: 0.14; }
   .big-ring .arc { stroke-dasharray: var(--score, 0) 100; filter: drop-shadow(0 0 16px color-mix(in srgb, var(--rc) 45%, transparent)); }
-  /* At 100: one soft pulse, then a slow heartbeat */
+  /* At 100 only: a slow heartbeat */
   .big-ring::before { content: ""; position: absolute; inset: 4%; border-radius: 50%; box-shadow: 0 0 70px 12px color-mix(in srgb, var(--rc) 30%, transparent); opacity: 0; pointer-events: none; }
   .big-ring.beat { animation: beat 2.8s ease-in-out infinite; }
   .big-ring.beat::before { animation: beat-glow 2.8s ease-in-out infinite; }
@@ -474,9 +481,10 @@
 
   <section class="features" aria-labelledby="story-title">
     <div class="wrap story__intro">
-      <h2 id="story-title" class="title reveal" data-split>Never Miss a Moment to Connect.</h2>
-      <p class="lede fade-up">Be intentional with every relationship, before it goes stale.</p>
-    </div>
+      <div class="story-card fade-up">
+        <h2 id="story-title" class="title reveal" data-split>Never Miss a Moment to Connect.</h2>
+        <p class="lede fade-up" style="--d:250ms">Be intentional with every relationship, before it goes stale.</p>
+      </div>
     </div>
 
     <article class="wrap feature">
@@ -1027,18 +1035,27 @@
     bigRing.style.setProperty('--rc', s >= 76 ? '#30d158' : s >= 46 ? '#ffc400' : '#db3232');
     ringNum.textContent = s;
   };
-  // At 100 the ring starts its ongoing pulse.
+  // The pulse runs only while the ring shows 100: it starts the moment the count reaches 100 and stops whenever the count resets.
   const hit100 = () => bigRing.classList.add('beat');
   if (!motionOK()) paintRing(100);
   else {
-    let rr = 0;
+    let rr = 0, timer = 0, state = 'idle';
+    const reset = () => { cancelAnimationFrame(rr); clearTimeout(timer); bigRing.classList.remove('beat'); paintRing(0); state = 'idle'; };
     new IntersectionObserver(([e]) => {
-      cancelAnimationFrame(rr);
-      if (!e.isIntersecting) { bigRing.classList.remove('beat'); paintRing(0); return; }
-      const t0 = performance.now(), D = 3600;
-      const step = (now) => { const p = Math.min(1, (now - t0) / D); const k = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; paintRing(Math.round(100 * k)); if (p < 1) rr = requestAnimationFrame(step); else hit100(); };
-      setTimeout(() => { rr = requestAnimationFrame(step); }, 250);
-    }, { threshold: 0.5 }).observe(bigRing);
+      // Count up once the ring is half on screen; reset only after it has fully left, so a small scroll never restarts it.
+      if (!e.isIntersecting) { reset(); return; }
+      if (e.intersectionRatio < 0.5 || state !== 'idle') return;
+      state = 'running';
+      timer = setTimeout(() => {
+        const t0 = performance.now(), D = 3600;
+        const step = (now) => {
+          const p = Math.min(1, (now - t0) / D), k = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2, v = Math.round(100 * k);
+          paintRing(v);
+          if (v >= 100) { state = 'done'; hit100(); } else rr = requestAnimationFrame(step);
+        };
+        rr = requestAnimationFrame(step);
+      }, 250);
+    }, { threshold: [0, 0.5] }).observe(bigRing);
   }
 
   /* ---------- Journey: animate only while on screen ---------- */
