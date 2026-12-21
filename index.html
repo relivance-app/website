@@ -42,6 +42,8 @@
   Not connected: the email form does not send anywhere yet. Quote names are placeholders.
 -->
 <style>
+  /* One gap between every pair of sections (HIG Layout: use consistent spacing): 80px on phones, 120px on desktop. Each section pads half of it top and bottom. */
+  :root { --sec-gap: clamp(80px, 9.4vw, 120px); --sec-half: calc(var(--sec-gap) / 2); }
   :root { --glow: 89, 151, 223; --sf: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro", system-ui, "Segoe UI", Roboto, sans-serif; --sf-rounded: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
   html { scroll-behavior: smooth; overflow-x: clip; background: var(--bg); }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -71,26 +73,29 @@
   .motion .fade-up.in { opacity: 1; transform: none; }
 
   /* ---------- Hero: the living network ---------- */
-  .hero { position: relative; min-height: 88vh; min-height: 88svh; display: grid; place-items: center; text-align: center; overflow: hidden; isolation: isolate; }
+  .hero { position: relative; display: grid; place-items: center; text-align: center; overflow: hidden; isolation: isolate; }
   .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
   .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(60% 50% at 50% 50%, color-mix(in srgb, var(--bg) 90%, transparent) 0%, color-mix(in srgb, var(--bg) 55%, transparent) 55%, transparent 100%), linear-gradient(to bottom, transparent 70%, var(--bg)); }
-  .hero__inner { display: grid; justify-items: center; gap: var(--space-8); padding: 120px var(--space-6) 56px; max-width: 1040px; }
+  .hero__inner { display: grid; justify-items: center; gap: var(--space-8); padding: calc(var(--nav-height) + clamp(72px, 14vh, 150px)) var(--space-6) var(--sec-half); max-width: 1040px; }
   .hero .lede { max-width: 33em; }
   .motion .hero .lede, .motion .hero__cta { transition: opacity 800ms var(--ease-out), transform 900ms cubic-bezier(.16,1,.3,1); }
   .motion .hero .lede { transition-delay: 350ms; } .motion .hero__cta { transition-delay: 500ms; }
   .motion .hero:not(.in) .lede, .motion .hero:not(.in) .hero__cta { opacity: 0; transform: translateY(14px); }
 
   /* ---------- Features ---------- */
-  .story__intro { padding-block: var(--space-8) var(--space-8); display: grid; gap: var(--space-6); text-align: center; justify-items: center; }
-  .feature { min-height: 92vh; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(48px, 8vw, 128px); padding-block: var(--space-16); }
+  .story__intro { padding-block: var(--sec-half); display: grid; gap: var(--space-6); text-align: center; justify-items: center; }
+  .feature { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(48px, 8vw, 128px); padding-block: var(--sec-half); }
   .feature--flip .feature__text { order: 2; }
   .feature__text { display: grid; gap: var(--space-4); max-width: 520px; }
   .feature__t { font: 700 clamp(36px, 4.6vw, 64px)/1.02 var(--font-sans); letter-spacing: -0.035em; margin: 0; text-wrap: balance; }
   .feature__b { font: 400 clamp(19px, 1.8vw, 24px)/1.45 var(--font-sans); color: var(--ink-muted); margin: 0; max-width: 22em; text-wrap: pretty; }
+  .feature__note { display: flex; gap: 10px; align-items: flex-start; max-width: 25em; margin: var(--space-6) 0 0; padding: 14px 16px; border-radius: 18px; background: var(--surface); font: 400 15px/1.45 var(--font-sans); color: var(--ink-muted); text-align: left; }
+  .feature__note svg { width: 20px; height: 20px; flex: none; margin-top: 1px; color: var(--brand); }
+  @media (max-width: 860px) { .feature__note { margin-inline: auto; } }
   .feature__phone { position: relative; display: grid; place-items: center; }
   .feature__phone::before { content: ""; position: absolute; width: 150%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(var(--glow), 0.16), transparent 62%); z-index: -1; pointer-events: none; }
   @media (max-width: 860px) {
-    .feature { grid-template-columns: 1fr; min-height: 0; gap: var(--space-8); padding-block: var(--space-12) var(--space-16); text-align: center; }
+    .feature { grid-template-columns: 1fr; gap: var(--space-8); padding-block: var(--sec-half); text-align: center; }
     .feature--flip .feature__text { order: 0; }
     .feature__text { justify-items: center; margin-inline: auto; }
   }
@@ -292,11 +297,11 @@
   .mpill.on { background: #5997df; color: #fff; padding: 0 32px; }
   .bulb { margin-left: auto; width: 39px; height: 39px; border-radius: 50%; display: grid; place-items: center; }
   .bulb .i { width: 17px; height: 17px; }
-  .circ-row { position: absolute; top: 216px; left: 16px; right: 16px; display: flex; gap: 10px; }
-  .circ-pick { height: 40px; border-radius: 20px; background: #5997df; color: #fff; display: inline-flex; align-items: center; gap: 8px; padding: 0 14px 0 16px; font: 600 17px/1 var(--sf); }
+  .circ-row { position: absolute; top: 216px; left: 16px; right: 16px; display: flex; gap: 8px; white-space: nowrap; }
+  .circ-pick { height: 40px; border-radius: 20px; background: #5997df; color: #fff; display: inline-flex; align-items: center; gap: 7px; padding: 0 12px 0 14px; font: 600 17px/1 var(--sf); }
   .circ-pick .i { width: 18px; height: 18px; }
   .circ-pick .ud { width: 11px; height: 13px; }
-  .cad { height: 40px; border-radius: 20px; background: var(--a-off); display: inline-flex; align-items: center; gap: 7px; padding: 0 14px; font: 600 15px/1 var(--sf); color: var(--a-ink); }
+  .cad { height: 40px; border-radius: 20px; background: var(--a-off); display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; font: 600 15px/1 var(--sf); color: var(--a-ink); }
   .cad .i { width: 16px; height: 16px; color: #5997df; }
   .clist { position: absolute; top: 272px; left: 0; right: 0; }
   .crow { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 30px 0 16px; position: relative; }
@@ -343,7 +348,7 @@
   .rows-hidden .rowin { opacity: 0; transform: translateY(14px); }
 
   /* ---------- The big ring ---------- */
-  .ring-sec { padding-block: var(--space-24) var(--space-8); overflow: clip; display: grid; place-items: center; text-align: center; }
+  .ring-sec { padding-block: var(--sec-half); overflow: clip; display: grid; place-items: center; text-align: center; }
   .ring-sec__inner { display: grid; justify-items: center; gap: var(--space-8); padding-inline: var(--space-6); }
   .big-ring { position: relative; width: min(62vmin, 500px); aspect-ratio: 1; display: grid; place-items: center; }
   .big-ring svg { position: absolute; inset: 0; transform: rotate(-90deg); overflow: visible; }
@@ -358,77 +363,20 @@
   @keyframes beat { 0%, 40%, 100% { transform: scale(1); } 7% { transform: scale(1.06); } 14% { transform: scale(1.01); } 21% { transform: scale(1.04); } }
   @keyframes beat-glow { 0%, 46%, 100% { opacity: 0.15; } 7% { opacity: 1; } 14% { opacity: 0.4; } 21% { opacity: 0.8; } }
   .big-ring.beat::before { box-shadow: 0 0 120px 34px color-mix(in srgb, var(--rc) 38%, transparent); }
-  /* Effects at 100: shockwaves and sparks once, then a ripple on every beat */
+  /* At 100: a ripple on every beat */
   .br-fx { position: absolute; inset: 0; pointer-events: none; }
-  .br-fx i, .br-fx b { position: absolute; border-radius: 50%; opacity: 0; }
+  .br-fx i { position: absolute; border-radius: 50%; opacity: 0; }
   .br-fx i { inset: 0; }
-  .br-fx .wave { border: 4px solid var(--rc); }
-  .big-ring.burst .wave { animation: wave 1.7s cubic-bezier(.16,1,.3,1) forwards; }
-  .big-ring.burst .wave:nth-child(2) { animation-delay: 160ms; }
-  .big-ring.burst .wave:nth-child(3) { animation-delay: 320ms; }
-  @keyframes wave { 0% { opacity: 0.8; transform: scale(0.97); } 100% { opacity: 0; transform: scale(1.85); } }
   .br-fx .ripple { border: 3px solid var(--rc); }
   .big-ring.beat .ripple { animation: ripple 2.8s cubic-bezier(.2,.7,.3,1) infinite; }
   .big-ring.beat .ripple.r2 { animation-delay: 0.39s; }
   @keyframes ripple { 0% { opacity: 0; transform: scale(1); } 5% { opacity: 0.55; } 60%, 100% { opacity: 0; transform: scale(1.4); } }
-  .br-fx b { left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px; background: var(--rc); box-shadow: 0 0 12px var(--rc); }
-  .big-ring.burst .br-fx b { animation: spark 1.5s cubic-bezier(.16,1,.3,1) var(--dl, 0ms) forwards; }
-  @keyframes spark { 0% { opacity: 1; transform: rotate(var(--a)) translateY(calc(var(--r0) * -1)) scale(1); } 100% { opacity: 0; transform: rotate(var(--a)) translateY(calc(var(--r1) * -1)) scale(0.2); } }
-  .big-ring.burst .big-ring__num { animation: num-pop 900ms cubic-bezier(.16,1,.3,1); }
-  @keyframes num-pop { 0% { transform: scale(1); } 30% { transform: scale(1.14); } 100% { transform: scale(1); } }
   .big-ring__num { font: 700 clamp(72px, 15vmin, 150px)/1 var(--font-sans); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; color: var(--rc); transition: color 500ms ease; }
   .ring-sec .lede { max-width: 26em; color: var(--ink); opacity: 0.86; }
 
-  /* ---------- Journey: calendars and contacts become real connections ---------- */
-  .story__about { max-width: 34em; }
-  .journey { --jb: #5997df; --jg: #30d158; max-width: 980px; margin: var(--space-8) auto var(--space-4); display: grid; grid-template-columns: 264px minmax(40px, 1fr) 84px minmax(40px, 1fr) 240px; align-items: center; }
-  .jy-from { display: grid; gap: 10px; }
-  .jy-chip { display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; border-radius: 16px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--border), 0 6px 18px rgba(29,31,39,0.05); text-align: left; }
-  .jy-ic { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; flex: none; background: var(--surface); color: var(--ink-muted); }
-  .jy-ic svg { width: 20px; height: 20px; }
-  .jy-tx { display: grid; gap: 2px; min-width: 0; }
-  .jy-tx b { font: 500 15px/1.25 var(--font-sans); color: var(--ink); }
-  .jy-tx small { font: 400 13px/1.25 var(--font-sans); color: var(--ink-muted); }
-  .jy-flow { position: relative; height: 2px; margin-inline: 8px; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--jb) 45%, transparent) 0 6px, transparent 6px 13px); }
-  .jy-flow i { position: absolute; top: 50%; left: 0; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: var(--jb); box-shadow: 0 0 14px 2px var(--jb); opacity: 0; }
-  .jy-hub { width: 84px; height: 84px; border-radius: 50%; box-shadow: 0 10px 34px rgba(89,151,223,0.35); }
-  .jy-hub svg { width: 100%; height: 100%; display: block; }
-  .jy-to { position: relative; width: 240px; height: 200px; }
-  .jy-lines { position: absolute; inset: 0; overflow: visible; }
-  .jy-lines line { stroke: var(--jg); stroke-width: 2; stroke-linecap: round; opacity: 0.7; }
-  .jy-you { position: absolute; left: 120px; top: 100px; transform: translate(-50%, -50%); padding: 6px 12px; border-radius: 999px; background: var(--jb); color: #fff; font: 600 13px/1 var(--font-sans); }
-  .jy-face { position: absolute; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; padding: 3px; background: var(--bg); box-shadow: 0 0 0 3px var(--jg), 0 0 18px color-mix(in srgb, var(--jg) 45%, transparent); }
-  .jy-face img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
-  /* The loop (8 s, one person every 2 s): the chip lights up, a spark runs to Relivance, the hub pulses, a spark runs on, and that person's ring turns green. */
-  .motion .journey .jy-chip { animation: jy-chip 8s ease-in-out calc(var(--i) * 2s) infinite both; }
-  .motion .journey .jy-flow i { animation: jy-run 8s linear calc(var(--i) * 2s + 0.3s) infinite both; }
-  .motion .journey .jy-flow--out i { animation-delay: calc(var(--i) * 2s + 1.5s); }
-  .motion .journey .jy-hub { animation: jy-hub 2s ease-out 1.3s infinite both; }
-  .motion .journey .jy-face { animation: jy-face 8s ease-out calc(var(--i) * 2s + 2.5s) infinite both; }
-  .motion .journey .jy-lines line { animation: jy-line 8s ease-out calc(var(--i) * 2s + 2.5s) infinite both; }
-  .journey:not(.play) *, .journey:not(.play) { animation-play-state: paused !important; }
-  @keyframes jy-chip { 0%, 16%, 100% { box-shadow: inset 0 0 0 1px var(--border), 0 6px 18px rgba(29,31,39,0.05); transform: none; } 4%, 10% { box-shadow: inset 0 0 0 2px var(--jb), 0 8px 26px rgba(89,151,223,0.28); transform: translateX(6px); } }
-  @keyframes jy-run { 0% { opacity: 0; left: 0; } 2% { opacity: 1; } 13% { opacity: 1; left: 100%; } 15%, 100% { opacity: 0; left: 100%; } }
-  @keyframes jy-run-v { 0% { opacity: 0; top: 0; } 2% { opacity: 1; } 13% { opacity: 1; top: 100%; } 15%, 100% { opacity: 0; top: 100%; } }
-  @keyframes jy-hub { 0%, 45%, 100% { transform: scale(1); box-shadow: 0 10px 34px rgba(89,151,223,0.35); } 14% { transform: scale(1.12); box-shadow: 0 0 0 10px rgba(89,151,223,0.18), 0 10px 44px rgba(89,151,223,0.6); } }
-  @keyframes jy-face { 0% { box-shadow: 0 0 0 3px var(--border); filter: grayscale(1); opacity: 0.55; transform: scale(0.9); } 5% { box-shadow: 0 0 0 3px var(--jg), 0 0 26px var(--jg); filter: none; opacity: 1; transform: scale(1.14); } 12%, 86% { box-shadow: 0 0 0 3px var(--jg), 0 0 18px color-mix(in srgb, var(--jg) 45%, transparent); filter: none; opacity: 1; transform: scale(1); } 96%, 100% { box-shadow: 0 0 0 3px var(--border); filter: grayscale(1); opacity: 0.55; transform: scale(0.9); } }
-  @keyframes jy-line { 0% { stroke: var(--border); opacity: 1; } 5%, 86% { stroke: var(--jg); opacity: 0.7; } 96%, 100% { stroke: var(--border); opacity: 1; } }
-  @media (max-width: 860px) {
-    .journey { grid-template-columns: 1fr; justify-items: center; max-width: 380px; }
-    .jy-from { grid-template-columns: 1fr 1fr; width: 100%; }
-    .jy-chip { padding: 8px 10px 8px 8px; gap: 9px; border-radius: 14px; }
-    .jy-ic { width: 30px; height: 30px; border-radius: 8px; }
-    .jy-ic svg { width: 17px; height: 17px; }
-    .jy-tx b { font-size: 13px; } .jy-tx small { font-size: 11px; }
-    .jy-flow { width: 2px; height: 40px; margin: 8px 0; background: repeating-linear-gradient(180deg, color-mix(in srgb, var(--jb) 45%, transparent) 0 6px, transparent 6px 13px); }
-    .jy-flow i { top: 0; left: 50%; }
-    .motion .journey .jy-flow i { animation-name: jy-run-v; }
-    .jy-hub { width: 72px; height: 72px; }
-  }
-  @media (max-width: 420px) { .jy-ic { display: none; } .jy-chip { padding: 9px 12px; } }
 
   /* ---------- Quotes: four, still ---------- */
-  .quotes-sec { padding-block: var(--space-16) var(--space-24); }
+  .quotes-sec { padding-block: var(--sec-half); }
   .quotes-sec__head { display: grid; gap: var(--space-4); justify-items: center; text-align: center; margin-bottom: var(--space-16); }
   .quotes-sec__note { font: 400 17px/1.4 var(--font-sans); color: var(--ink-muted); margin: 0; }
   .quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); max-width: 1040px; margin: 0 auto; }
@@ -462,18 +410,20 @@
   .quote figcaption b { color: var(--ink); font-weight: 600; }
 
   /* ---------- Join ---------- */
-  .join-sec { padding-block: var(--space-16) var(--space-24); }
+  .join-sec { padding-block: var(--sec-half) 0; }
   .join { --mx: 50%; --my: 30%; position: relative; overflow: hidden; border-radius: 40px; padding: clamp(64px, 10vw, 128px) var(--space-6); display: grid; justify-items: center; text-align: center; gap: var(--space-8); background: radial-gradient(720px circle at var(--mx) var(--my), rgba(var(--glow), 0.15), transparent 62%), var(--surface); isolation: isolate; }
   :root[data-theme="dark"] .join { background: radial-gradient(720px circle at var(--mx) var(--my), rgba(var(--glow), 0.2), transparent 62%), linear-gradient(180deg, #17181c, #111215); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.07); }
   .join .title { max-width: 13em; }
   .waitlist { width: min(540px, 100%); display: grid; gap: var(--space-3); }
-  .waitlist__row { display: flex; gap: 10px; padding: 8px; border-radius: 999px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--border); transition: box-shadow 200ms ease; }
-  .waitlist__row:focus-within { box-shadow: inset 0 0 0 1.5px var(--brand), 0 0 0 4px rgba(var(--glow), 0.18); }
-  .waitlist__row input { flex: 1; min-width: 0; height: 56px; border: 0; background: transparent; color: var(--ink); font: 400 18px/1 var(--font-sans); padding: 0 24px; outline: none; }
+  /* Two capsules, the same height (HIG Buttons: set the choice apart by style, not size), with clear space between them */
+  .waitlist__row { display: flex; gap: 12px; }
+  .waitlist__row input { box-sizing: border-box; flex: 1; min-width: 0; height: 56px; border: 0; border-radius: 999px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--border); color: var(--ink); font: 400 18px/1 var(--font-sans); padding: 0 24px; outline: none; transition: box-shadow 200ms ease; }
   .waitlist__row input::placeholder { color: var(--ink-muted); }
-  .waitlist__row .rv-btn { min-height: 56px; padding: 0 28px; font-size: 17px; }
-  .waitlist__row.is-error { box-shadow: inset 0 0 0 1.5px var(--error); }
-  @media (max-width: 520px) { .waitlist__row { flex-direction: column; border-radius: 32px; padding: 10px; } .waitlist__row input { height: 58px; text-align: center; } }
+  .waitlist__row input:focus { box-shadow: inset 0 0 0 1.5px var(--brand), 0 0 0 4px rgba(var(--glow), 0.18); }
+  .waitlist__row.is-error input { box-shadow: inset 0 0 0 1.5px var(--error); }
+  .waitlist__row .rv-btn { flex: none; min-height: 56px; padding: 0 28px; font-size: 17px; border-radius: 999px; transition: transform 120ms ease, opacity 120ms ease; }
+  .waitlist__row .rv-btn:active { transform: scale(0.97); opacity: 0.85; }
+  @media (max-width: 520px) { .waitlist__row { flex-direction: column; } .waitlist__row input { flex: none; width: 100%; height: 56px; text-align: center; } .waitlist__row .rv-btn { width: 100%; } }
   .form-status { font: 500 15px/1.4 var(--font-sans); margin: 0; color: var(--error-ink); }
   .form-status:empty { display: none; }
   .waitlist__note { font: 400 13px/1.45 var(--font-sans); color: var(--ink-muted); margin: 0; }
@@ -495,7 +445,7 @@
   .done__t { font: 700 32px/1.1 var(--font-sans); letter-spacing: -0.02em; margin: 0; }
   .done__b { font: 400 18px/1.4 var(--font-sans); color: var(--ink-muted); margin: 0; }
 
-  .footer { display: flex; flex-wrap: wrap; gap: var(--space-6); justify-content: space-between; padding: var(--space-12) var(--space-6); font: 400 13px/1.4 var(--font-sans); color: var(--ink-muted); max-width: 1200px; margin: 0 auto; }
+  .footer { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-6); justify-content: space-between; padding: var(--space-6) var(--space-6) var(--space-8); font: 400 13px/1.4 var(--font-sans); color: var(--ink-muted); max-width: 1200px; margin: 0 auto; }
   .footer nav { display: flex; gap: var(--space-6); }
   .footer a { color: inherit; }
 </style>
@@ -515,7 +465,7 @@
     <canvas id="net" aria-hidden="true"></canvas>
     <div class="hero__inner">
       <h1 id="hero-title" class="display reveal" data-split>Your Network Is Bigger Than Your Memory.</h1>
-      <p class="lede">Turn first impressions into lasting relationships. Build meaningful connections, nurture your network, and keep in touch with the people who matter.</p>
+      <p class="lede">Turn first impressions into lasting relationships.</p>
       <div class="hero__cta">
         <a class="rv-btn rv-btn--primary arrow-swap" href="#join"><span class="rv-arrow rv-arrow--left" aria-hidden="true"><span>&rarr;</span></span>Join the Waitlist<span class="rv-arrow rv-arrow--right" aria-hidden="true"><span>&rarr;</span></span></a>
       </div>
@@ -525,39 +475,21 @@
   <section class="features" aria-labelledby="story-title">
     <div class="wrap story__intro">
       <h2 id="story-title" class="title reveal" data-split>Never Miss a Moment to Connect.</h2>
-      <p class="lede story__about fade-up">Relivance for iPhone remembers the people in your life: when you last met, what you talked about, and when to reach out again. It can sync your meetings with Apple Calendar or Google Calendar.</p>
       <p class="lede fade-up">Be intentional with every relationship, before it goes stale.</p>
     </div>
-    <div class="wrap">
-      <div class="journey fade-up" aria-hidden="true">
-        <div class="jy-from"><div class="jy-chip" style="--i:0"><span class="jy-ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17" stroke="currentColor" stroke-width="1.8"/><path d="M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="jy-tx"><b>Young Professionals Mixer</b><small>Mon, Jan 25 · 6:00 PM</small></span></div><div class="jy-chip" style="--i:1"><span class="jy-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4" fill="currentColor"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6z" fill="currentColor"/></svg></span><span class="jy-tx"><b>Marcus Bell</b><small>Contact</small></span></div><div class="jy-chip" style="--i:2"><span class="jy-ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17" stroke="currentColor" stroke-width="1.8"/><path d="M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="jy-tx"><b>Coffee with Daniel</b><small>Wed, Jan 27 · 9:00 AM</small></span></div><div class="jy-chip" style="--i:3"><span class="jy-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4" fill="currentColor"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6z" fill="currentColor"/></svg></span><span class="jy-tx"><b>Naomi Brooks</b><small>Contact</small></span></div></div>
-        <div class="jy-flow"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i></div>
-        <div class="jy-hub"><svg viewBox="0 0 160 160"><defs><linearGradient id="jy-g" x1="4" y1="4" x2="156" y2="156" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#62A6F9"/><stop offset="1" stop-color="#3D89F7"/></linearGradient></defs><circle cx="80" cy="80" r="80" fill="url(#jy-g)"/><line x1="58" y1="114" x2="100" y2="44" stroke="#fff" stroke-width="12" stroke-linecap="round"/></svg></div>
-        <div class="jy-flow jy-flow--out"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i></div>
-        <div class="jy-to">
-          <svg class="jy-lines" viewBox="0 0 240 200"><line style="--i:0" x1="120" y1="100" x2="34" y2="36"/><line style="--i:1" x1="120" y1="100" x2="206" y2="36"/><line style="--i:2" x1="120" y1="100" x2="34" y2="164"/><line style="--i:3" x1="120" y1="100" x2="206" y2="164"/></svg>
-          <span class="jy-you">You</span>
-          <span class="jy-face" style="--i:0;left:34px;top:36px"><img src="assets/people/priya.jpg" alt=""></span><span class="jy-face" style="--i:1;left:206px;top:36px"><img src="assets/people/marcus.jpg" alt=""></span><span class="jy-face" style="--i:2;left:34px;top:164px"><img src="assets/people/daniel.jpg" alt=""></span><span class="jy-face" style="--i:3;left:206px;top:164px"><img src="assets/people/naomi.jpg" alt=""></span>
-        </div>
-      </div>
     </div>
 
     <article class="wrap feature">
-      <div class="feature__text fade-up"><h3 class="feature__t">Remembers the Little Things</h3><p class="feature__b">Meeting context and what matters to them.</p></div>
-      <div class="feature__phone fade-up" style="--d:120ms"><div class="phone" data-demo="interaction" role="img" aria-label="The Relivance app showing a young professionals mixer: who was there, and a follow-up list where people are checked off once you followed up."><div class="phone__clip"></div></div></div>
+      <div class="feature__text fade-up"><h3 class="feature__t">Remembers the Little Things</h3><p class="feature__b">Meeting context and what matters to them.</p><p class="feature__note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17" stroke="currentColor" stroke-width="1.8"/><path d="M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Syncs with Apple Calendar or Google Calendar, so every meeting is saved with the people who were there.</span></p></div>
+      <div class="feature__phone fade-up" style="--d:120ms"><div class="phone" data-demo="interaction" role="img" aria-label="The Relivance app showing a professional mixer: who was there, and a follow-up list where people are checked off once you followed up."><div class="phone__clip"></div></div></div>
     </article>
 
     <article class="wrap feature feature--flip">
-      <div class="feature__text fade-up"><h3 class="feature__t">Knows When to Reconnect</h3><p class="feature__b">A nudge at the right time to reach out.</p></div>
-      <div class="feature__phone fade-up" style="--d:120ms"><div class="phone" data-demo="today" role="img" aria-label="The Relivance Today screen: a notification to follow up with Priya, the people to stay in touch with today, and coming plans."><div class="phone__clip"></div></div></div>
-    </article>
-
-    <article class="wrap feature">
       <div class="feature__text fade-up"><h3 class="feature__t">Finds What You'd Overlook</h3><p class="feature__b">Surfaces the people you might otherwise lose touch with.</p></div>
       <div class="feature__phone fade-up" style="--d:120ms"><div class="phone" data-demo="contacts" role="img" aria-label="The Relivance Contacts screen: every person has a health score that slowly falls over time and jumps back to 100 when you reach out."><div class="phone__clip"></div></div></div>
     </article>
 
-    <article class="wrap feature feature--flip">
+    <article class="wrap feature">
       <div class="feature__text fade-up"><h3 class="feature__t">Knows Who Can Help</h3><p class="feature__b">The right people for your goals, and why they matter.</p></div>
       <div class="feature__phone fade-up" style="--d:120ms"><div class="phone" data-demo="goals" role="img" aria-label="The Relivance Goals screen: key people for the goal Become Manager, with the reason each person matters and the milestone they help with."><div class="phone__clip"></div></div></div>
     </article>
@@ -567,7 +499,7 @@
     <div class="ring-sec__inner">
       <div class="big-ring" id="big-ring" style="--rc:#db3232">
         <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="trk" cx="100" cy="100" r="92" stroke-width="9"/><circle class="arc" cx="100" cy="100" r="92" stroke-width="9" pathLength="100"/></svg>
-        <span class="br-fx" aria-hidden="true"><i class="wave"></i><i class="wave"></i><i class="wave"></i><i class="ripple"></i><i class="ripple r2"></i></span>
+        <span class="br-fx" aria-hidden="true"><i class="ripple"></i><i class="ripple r2"></i></span>
         <span class="big-ring__num" id="ring-num" aria-hidden="true">0</span>
       </div>
       <p class="lede fade-up">Every relationship starts with a first impression. Relivance helps you turn it into something that lasts.</p>
@@ -582,8 +514,8 @@
     <div class="quotes">
       <figure class="quote fade-up"><blockquote>I've often heard networking is important and to always follow up. Relivance, in a super simple and intuitive way, helps me actually action on this to grow in my career.</blockquote><figcaption><b>Jasmine</b> · MBA Student</figcaption></figure>
       <figure class="quote fade-up" style="--d:100ms"><blockquote>I love connecting with people and going to networking events. I meet so many cool people and because I have to manage so much I tend to forget about them. Relivance is the ultimate connections bank and relationship manager.</blockquote><figcaption><b>Danny</b> · Film Producer</figcaption></figure>
+      <figure class="quote fade-up"><blockquote>For people like me who love to meet new people and love to keep in touch with them this is very very valuable.</blockquote><figcaption><b>Imani</b> · Undergraduate Student</figcaption></figure>
       <figure class="quote fade-up"><blockquote>Relivance became a mirror of myself that I've never seen before. I was able to visualize trends about myself and my connections and see blind spots and areas to improve that blew my mind.</blockquote><figcaption><b>Ben</b> · Strategy Consultant</figcaption></figure>
-      <figure class="quote fade-up" style="--d:100ms"><blockquote>For people like me who love to meet new people and love to keep in touch with them this is very very valuable.</blockquote><figcaption><b>Imani</b> · Undergraduate Student</figcaption></figure>
     </div>
     <div class="pager" role="slider" tabindex="0" aria-label="Quotes" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-valuetext="Quote 1 of 4"><i class="on"></i><i></i><i></i><i></i></div>
     </div>
@@ -595,7 +527,7 @@
       <form class="waitlist" id="waitlist" data-turnstile-sitekey="0x4AAAAAAFhbSqaf8ww3xMUo" novalidate>
         <label for="email" class="visually-hidden">Email Address</label>
         <div class="waitlist__row">
-          <input id="email" type="email" name="email" placeholder="Email Address" autocomplete="email" required aria-describedby="form-status">
+          <input id="email" type="email" name="email" inputmode="email" placeholder="Email Address" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" maxlength="254" required aria-describedby="form-status">
           <button class="rv-btn rv-btn--primary" type="submit">Join the Waitlist</button>
         </div>
         <div class="waitlist__hp" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
@@ -646,7 +578,7 @@
     const names = ['Maya','Jonah','Anna','Leo','Sofia','Imani','Danny','Ben','Jasmine','Priya','Marcus','Chloe','Theo','Nina','Omar','Grace','Elena','Sam','Ava','Luca','Zoe','Kai','Rosa','Daniel','Mei','Isaac','Lena','Noah','Hana','Ezra','Clara','Mateo','Iris','Felix','Nora','Jude','Tess','Ravi','Ada','Milo','Sadie','Andre','Lucia','Owen','Yara','Eli','June','Rafael','Talia','Kofi','Vera','Jonas','Amara','Wes','Lila','Hugo'];
     let zones = [];
     // Keep-out zones: every line of hero text plus a buffer; names, dots and lines fade out before they reach it.
-    const PAD = 26, FADE = 34;
+    const PAD = 6, FADE = 14;
     const measure = () => {
       const c = cv.getBoundingClientRect();
       zones = [];
@@ -775,6 +707,7 @@
     info: S('0 0 24 24', '<circle class="st" cx="12" cy="12" r="9.2" stroke-width="1.7"/><circle cx="12" cy="7.7" r="1.25"/><path class="st" d="M12 11v6" stroke-width="2"/>'),
     plus: S('0 0 24 24', '<path class="st" d="M12 4.5v15M4.5 12h15" stroke-width="2.8"/>'),
     xmark: S('0 0 24 24', '<path class="st" d="M6 6l12 12M18 6L6 18" stroke-width="2.2"/>'),
+    star: S('0 0 24 24', '<path d="M12 2.9l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.4l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'),
     bulb: S('0 0 24 24', '<path d="M12 2.3a7 7 0 0 0-4.1 12.6c.7.5 1.1 1.3 1.1 2.1v.6h6v-.6c0-.8.4-1.6 1.1-2.1A7 7 0 0 0 12 2.3z"/><rect x="9" y="18.6" width="6" height="1.7" rx=".85"/><rect x="9.8" y="21" width="4.4" height="1.6" rx=".8"/>'),
     clock: S('0 0 24 24', '<g class="st" stroke-width="2.1"><path d="M4.3 12a7.7 7.7 0 1 0 2.3-5.5"/><path d="M6.4 2.6v4.2h4.2"/><path d="M12 8v4.4l2.9 1.8"/></g>'),
     building: S('0 0 24 24', '<path d="M3 21.5V4.6C3 3.7 3.7 3 4.6 3h8.3c.9 0 1.6.7 1.6 1.6v16.9z"/><path d="M15.6 21.5V9.6h5c.8 0 1.4.6 1.4 1.4v10.5z"/><g style="fill:var(--a-bg)"><rect x="5.4" y="5.6" width="2.4" height="2.4" rx=".5"/><rect x="9.7" y="5.6" width="2.4" height="2.4" rx=".5"/><rect x="5.4" y="10" width="2.4" height="2.4" rx=".5"/><rect x="9.7" y="10" width="2.4" height="2.4" rx=".5"/><rect x="7.6" y="16.4" width="2.8" height="5.1" rx=".5"/><rect x="17.6" y="12.6" width="2.2" height="2.2" rx=".5"/><rect x="17.6" y="16.4" width="2.2" height="2.2" rx=".5"/></g>'),
@@ -840,13 +773,13 @@
 
   /* ----- 1. Interaction sheet (InteractionDetailSheet), then Reach Out (ReachOutEnvironmentView) ----- */
   const PARTY = ['Maya Chen', 'Jordan Ellis', 'Priya Raman', 'Marcus Bell', 'Sofia Alvarez', 'Leo Park'];
-  const DRAFT = 'Hi Priya, so great meeting you at the Young Professionals Mixer! Hope the move to Brooklyn went smoothly. Coffee once you’re settled?';
+  const DRAFT = 'Hi Priya, so great meeting you at the Professional Mixer! Hope the move to Brooklyn went smoothly. Coffee once you’re settled?';
   DEMOS.interaction = {
     html: () => `<div class="ios ios--sheet">${statusBar()}
       <div class="sheet"><span class="grab"></span>
         <div class="sh-tb"><span class="g-circle">${ic(I.xmark)}</span><span class="sh-label">INTERACTION</span><span class="g-circle trio"><span class="li">in</span><span class="ig"></span><span class="ct">${ic(I.person)}</span></span><span class="g-circle edit">Edit</span></div>
         <div class="sh-body">
-          <p class="sh-title pop">Young Professionals Mixer</p>
+          <p class="sh-title pop">Professional Mixer</p>
           <p class="sh-date pop">Monday, January 25  ·  6:00 PM – 8:30 PM</p>
           <p class="sh-loc pop">The Commons, 120 Lafayette Street<br>New York, NY, United States</p>
           <div class="pills">${PARTY.map((n, i) => `<span class="ppill pop" style="--d:${200 + i * 80}ms">${av(28, n)}${n}${ic(I.chevR)}</span>`).join('')}</div>
@@ -926,14 +859,14 @@
   const STAY = [['Amara', 100, true], ['Esther', 62], ['Jonah', 55], ['Bianca', 68], ['Nikhil', 31]];
   DEMOS.today = {
     html: () => `<div class="ios">${statusBar()}${toolbar(false)}
-      <div class="banner"><span class="appicon">${I.logo}</span><span class="banner__t">Follow Up with Priya</span><span class="banner__time">now</span><span class="banner__b">You met at the Young Professionals Mixer yesterday.</span></div>
+      <div class="banner"><span class="appicon">${I.logo}</span><span class="banner__t">Follow Up with Priya</span><span class="banner__time">now</span><span class="banner__b">You met at the Professional Mixer yesterday.</span></div>
       <div class="content fadeable">
         <p class="large-title" style="position:static;margin:0 0 0 20px">Today</p>
         <p style="margin:2px 0 0 20px;font:400 15px/1.25 var(--sf);color:var(--a-sec)">Tuesday, January 26</p>
         <div class="sec-row" style="margin-top:22px"><span class="cap-h">Stay in Touch <span class="i" style="width:14px;height:14px">${I.info}</span></span></div>
         <div class="stay">${STAY.map(([n, s, d]) => `<span class="stay-cap${d ? ' done' : ''}" data-s="${s}">${ring(s, { size: 34, lw: 3, num: false, avatar: 24, who: n })}${n}<span class="ok">${I.checkCircle}</span></span>`).join('')}</div>
         <div class="sec-row" style="margin-top:22px"><span class="cap-h">Loose Ends</span><span class="link-pill">All Tasks ${ic(I.chevR)}</span></div>
-        <div class="card task"><span class="cb">${ic(I.check)}</span><span style="width:12px"></span>${av(40, 'Priya')}<span style="width:14px"></span><span class="txt"><p class="task-t">Follow Up with Priya</p><p class="task-s">You met yesterday at the Young Professionals Mixer</p></span><span style="width:8px"></span><span class="plane g-blue">${ic(I.plane)}</span><span class="i chev2">${I.chevR}</span></div>
+        <div class="card task"><span class="cb">${ic(I.check)}</span><span style="width:12px"></span>${av(40, 'Priya')}<span style="width:14px"></span><span class="txt"><p class="task-t">Follow Up with Priya</p><p class="task-s">You met yesterday at the Professional Mixer</p></span><span style="width:8px"></span><span class="plane g-blue">${ic(I.plane)}</span><span class="i chev2">${I.chevR}</span></div>
         <div class="sec-row" style="margin-top:22px"><span class="cap-h">Coming Up</span><span class="link-pill">See All ${ic(I.chevR)}</span></div>
         <div class="card">${av(40, 'Daniel')}<span style="width:12px"></span><span class="txt"><p class="task-t">Coffee with Daniel</p><p class="task-s">Tomorrow, 9:00 AM · Bryant Park</p></span><span class="i chev2" style="display:block">${I.chevR}</span></div>
         <div class="card">${av(40, 'Adaeze')}<span style="width:12px"></span><span class="txt"><p class="task-t">Dinner with Adaeze</p><p class="task-s">Thursday, 7:00 PM</p></span><span class="i chev2" style="display:block">${I.chevR}</span></div>
@@ -971,11 +904,11 @@
   /* ----- 3. Contacts with live health decay (ContactsView, CadenceRelationshipScore) ----- */
   const PEOPLE = [
     ['Ben Okafor', 'Classmate · Product Club'],
-    ['Bianca Rossi', 'Classmate · MBA ’27'],
-    ['Brian Walsh', 'Policy Advisor @ Civic Lab'],
-    ['Brooke Adams', 'Senior Manager @ Northline'],
-    ['Camila Torres', 'Infrastructure Finance @ Meridian Bank'],
-    ['Carlos Mendes', 'Angel Investor @ Bridge Collective'],
+    ['Bianca Rossi', 'Classmate · Consulting Club'],
+    ['Brian Walsh', 'Professor · Public Policy'],
+    ['Brooke Adams', 'Internship Manager @ Northline'],
+    ['Camila Torres', 'Alum · Analyst @ Meridian Bank'],
+    ['Carlos Mendes', 'Alum · Product Lead @ Bridge Collective'],
     ['Caroline Park', 'Classmate · Design Studio'],
     ['Chloe Martin', 'Classmate · Film Society'],
     ['Daniel Kim', 'Founder @ Small Batch'],
@@ -986,7 +919,7 @@
     html: () => `<div class="ios">${statusBar()}${toolbar(true)}
       <p class="large-title">Contacts</p>
       <div class="modes"><span class="mpill">${ic(I.person2)}</span><span class="mpill on">${ic(I.flower)}Circles</span><span class="bulb g-blue">${ic(I.bulb)}</span></div>
-      <div class="circ-row"><span class="circ-pick">${ic(I.person2)}My Network<span class="i ud">${I.updown}</span></span><span class="cad">${ic(I.clock)}Every 2 Weeks</span></div>
+      <div class="circ-row"><span class="circ-pick">${ic(I.star)}Mentors &amp; Allies<span class="i ud">${I.updown}</span></span><span class="cad">${ic(I.clock)}Every 2 Weeks</span></div>
       <div class="clist">${PEOPLE.map(([n, s], i) => `<div class="crow">${av(40, n)}<span class="txt"><p class="nm">${n}</p><p class="sub">${s}</p></span>${ring(cadence(START_X[i]))}</div>`).join('')}</div>
       <div class="az">${'ABCDEFGHIJKLMNOPQRSTUVWXYZ#'.split('').map((c) => `<span>${c}</span>`).join('')}</div>
       ${tabBar('Contacts')}</div>`,
@@ -1094,21 +1027,14 @@
     bigRing.style.setProperty('--rc', s >= 76 ? '#30d158' : s >= 46 ? '#ffc400' : '#db3232');
     ringNum.textContent = s;
   };
-  // Sparks: 22 around the ring, flying outward at slightly different speeds.
-  const fx = bigRing.querySelector('.br-fx');
-  for (let i = 0; i < 22; i++) { const b = document.createElement('b'); b.style.setProperty('--a', `${(i / 22) * 360 + (Math.random() * 8 - 4)}deg`); b.style.setProperty('--dl', `${Math.round(Math.random() * 120)}ms`); fx.appendChild(b); }
-  const hit100 = () => {
-    const r = bigRing.offsetWidth / 2;
-    fx.querySelectorAll('b').forEach((b) => { b.style.setProperty('--r0', `${r * 0.92}px`); b.style.setProperty('--r1', `${r * (1.45 + Math.random() * 0.45)}px`); });
-    bigRing.classList.remove('burst'); void bigRing.offsetWidth; bigRing.classList.add('burst');
-    setTimeout(() => { if (ringNum.textContent === '100') bigRing.classList.add('beat'); }, 900);
-  };
+  // At 100 the ring starts its ongoing pulse.
+  const hit100 = () => bigRing.classList.add('beat');
   if (!motionOK()) paintRing(100);
   else {
     let rr = 0;
     new IntersectionObserver(([e]) => {
       cancelAnimationFrame(rr);
-      if (!e.isIntersecting) { bigRing.classList.remove('beat', 'burst'); paintRing(0); return; }
+      if (!e.isIntersecting) { bigRing.classList.remove('beat'); paintRing(0); return; }
       const t0 = performance.now(), D = 3600;
       const step = (now) => { const p = Math.min(1, (now - t0) / D); const k = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; paintRing(Math.round(100 * k)); if (p < 1) rr = requestAnimationFrame(step); else hit100(); };
       setTimeout(() => { rr = requestAnimationFrame(step); }, 250);
@@ -1116,8 +1042,6 @@
   }
 
   /* ---------- Journey: animate only while on screen ---------- */
-  const journey = document.querySelector('.journey');
-  if (journey) new IntersectionObserver(([e]) => journey.classList.toggle('play', e.isIntersecting)).observe(journey);
 
   /* ---------- Quotes on phones: one card at a time, looping, with an iOS-style page control ---------- */
   (() => {
@@ -1243,6 +1167,7 @@
     email.addEventListener('focus', loadTurnstile, { once: true });
   }
   email.addEventListener('input', () => { if (!pending && !completed && status.textContent) say(''); });
+  email.addEventListener('blur', () => { const a = email.value.trim(); if (a && !completed && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(a)) say('Enter an email address like name@example.com.', true); });
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (pending || completed) return;
