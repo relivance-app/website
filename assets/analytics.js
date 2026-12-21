@@ -2,7 +2,7 @@
 // The library is our own copy (assets/vendor), so no outside script runs on the page.
 
 // Key of the PostHog project "Relivance Website" (public, can only send events). Empty = statistics are off.
-const KEY = '';
+const KEY = 'phc_r9dpYPVv5YeR4kmvkWoo5U9R4UdmPwHm8ywrquyyfY7q';
 
 // The only details an event may carry; everything else the library adds is dropped.
 const ALLOWED = new Set([
