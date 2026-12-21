@@ -297,11 +297,11 @@
   .mpill.on { background: #5997df; color: #fff; padding: 0 32px; }
   .bulb { margin-left: auto; width: 39px; height: 39px; border-radius: 50%; display: grid; place-items: center; }
   .bulb .i { width: 17px; height: 17px; }
-  .circ-row { position: absolute; top: 216px; left: 16px; right: 16px; display: flex; gap: 10px; }
-  .circ-pick { height: 40px; border-radius: 20px; background: #5997df; color: #fff; display: inline-flex; align-items: center; gap: 8px; padding: 0 14px 0 16px; font: 600 17px/1 var(--sf); }
+  .circ-row { position: absolute; top: 216px; left: 16px; right: 16px; display: flex; gap: 8px; white-space: nowrap; }
+  .circ-pick { height: 40px; border-radius: 20px; background: #5997df; color: #fff; display: inline-flex; align-items: center; gap: 7px; padding: 0 12px 0 14px; font: 600 17px/1 var(--sf); }
   .circ-pick .i { width: 18px; height: 18px; }
   .circ-pick .ud { width: 11px; height: 13px; }
-  .cad { height: 40px; border-radius: 20px; background: var(--a-off); display: inline-flex; align-items: center; gap: 7px; padding: 0 14px; font: 600 15px/1 var(--sf); color: var(--a-ink); }
+  .cad { height: 40px; border-radius: 20px; background: var(--a-off); display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; font: 600 15px/1 var(--sf); color: var(--a-ink); }
   .cad .i { width: 16px; height: 16px; color: #5997df; }
   .clist { position: absolute; top: 272px; left: 0; right: 0; }
   .crow { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 30px 0 16px; position: relative; }
@@ -707,6 +707,7 @@
     info: S('0 0 24 24', '<circle class="st" cx="12" cy="12" r="9.2" stroke-width="1.7"/><circle cx="12" cy="7.7" r="1.25"/><path class="st" d="M12 11v6" stroke-width="2"/>'),
     plus: S('0 0 24 24', '<path class="st" d="M12 4.5v15M4.5 12h15" stroke-width="2.8"/>'),
     xmark: S('0 0 24 24', '<path class="st" d="M6 6l12 12M18 6L6 18" stroke-width="2.2"/>'),
+    star: S('0 0 24 24', '<path d="M12 2.9l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.4l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'),
     bulb: S('0 0 24 24', '<path d="M12 2.3a7 7 0 0 0-4.1 12.6c.7.5 1.1 1.3 1.1 2.1v.6h6v-.6c0-.8.4-1.6 1.1-2.1A7 7 0 0 0 12 2.3z"/><rect x="9" y="18.6" width="6" height="1.7" rx=".85"/><rect x="9.8" y="21" width="4.4" height="1.6" rx=".8"/>'),
     clock: S('0 0 24 24', '<g class="st" stroke-width="2.1"><path d="M4.3 12a7.7 7.7 0 1 0 2.3-5.5"/><path d="M6.4 2.6v4.2h4.2"/><path d="M12 8v4.4l2.9 1.8"/></g>'),
     building: S('0 0 24 24', '<path d="M3 21.5V4.6C3 3.7 3.7 3 4.6 3h8.3c.9 0 1.6.7 1.6 1.6v16.9z"/><path d="M15.6 21.5V9.6h5c.8 0 1.4.6 1.4 1.4v10.5z"/><g style="fill:var(--a-bg)"><rect x="5.4" y="5.6" width="2.4" height="2.4" rx=".5"/><rect x="9.7" y="5.6" width="2.4" height="2.4" rx=".5"/><rect x="5.4" y="10" width="2.4" height="2.4" rx=".5"/><rect x="9.7" y="10" width="2.4" height="2.4" rx=".5"/><rect x="7.6" y="16.4" width="2.8" height="5.1" rx=".5"/><rect x="17.6" y="12.6" width="2.2" height="2.2" rx=".5"/><rect x="17.6" y="16.4" width="2.2" height="2.2" rx=".5"/></g>'),
@@ -903,11 +904,11 @@
   /* ----- 3. Contacts with live health decay (ContactsView, CadenceRelationshipScore) ----- */
   const PEOPLE = [
     ['Ben Okafor', 'Classmate · Product Club'],
-    ['Bianca Rossi', 'Classmate · MBA ’27'],
-    ['Brian Walsh', 'Policy Advisor @ Civic Lab'],
-    ['Brooke Adams', 'Senior Manager @ Northline'],
-    ['Camila Torres', 'Infrastructure Finance @ Meridian Bank'],
-    ['Carlos Mendes', 'Angel Investor @ Bridge Collective'],
+    ['Bianca Rossi', 'Classmate · Consulting Club'],
+    ['Brian Walsh', 'Professor · Public Policy'],
+    ['Brooke Adams', 'Internship Manager @ Northline'],
+    ['Camila Torres', 'Alum · Analyst @ Meridian Bank'],
+    ['Carlos Mendes', 'Alum · Product Lead @ Bridge Collective'],
     ['Caroline Park', 'Classmate · Design Studio'],
     ['Chloe Martin', 'Classmate · Film Society'],
     ['Daniel Kim', 'Founder @ Small Batch'],
@@ -918,7 +919,7 @@
     html: () => `<div class="ios">${statusBar()}${toolbar(true)}
       <p class="large-title">Contacts</p>
       <div class="modes"><span class="mpill">${ic(I.person2)}</span><span class="mpill on">${ic(I.flower)}Circles</span><span class="bulb g-blue">${ic(I.bulb)}</span></div>
-      <div class="circ-row"><span class="circ-pick">${ic(I.bulb)}Launch Team<span class="i ud">${I.updown}</span></span><span class="cad">${ic(I.clock)}Every 2 Weeks</span></div>
+      <div class="circ-row"><span class="circ-pick">${ic(I.star)}Mentors &amp; Allies<span class="i ud">${I.updown}</span></span><span class="cad">${ic(I.clock)}Every 2 Weeks</span></div>
       <div class="clist">${PEOPLE.map(([n, s], i) => `<div class="crow">${av(40, n)}<span class="txt"><p class="nm">${n}</p><p class="sub">${s}</p></span>${ring(cadence(START_X[i]))}</div>`).join('')}</div>
       <div class="az">${'ABCDEFGHIJKLMNOPQRSTUVWXYZ#'.split('').map((c) => `<span>${c}</span>`).join('')}</div>
       ${tabBar('Contacts')}</div>`,
