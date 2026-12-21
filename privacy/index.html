@@ -155,9 +155,20 @@
           Turnstile processes technical request and browser/device data
           to protect the form from automated abuse. The verification token
           is checked by our server and is not stored in the waitlist.
-          We do not run advertising trackers, cross-site
-          fingerprinting scripts, or analytics scripts on the Website.
+          We do not run advertising trackers or cross-site
+          fingerprinting scripts on the Website.
           We do not use cookies on the Website for tracking.
+        </p>
+        <p>
+          To see how many people visit the Website and how they found it,
+          we use PostHog without cookies and without storing anything on
+          your device. We record the pages you open, how long you stay
+          and how far you scroll, the site or link that brought you here,
+          your browser, operating system, device type, language and time
+          zone, and whether you joined the waitlist, but never your email
+          address. PostHog
+          uses your IP address and browser details to create a visitor
+          code that changes every day, and does not store your IP address.
         </p>
         <p>
           Standard server logs at our hosting provider may briefly
@@ -384,7 +395,8 @@
           <li>
             <strong>Legitimate interests</strong> (Art. 6(1)(f)): for
             security monitoring, fraud and abuse prevention, debugging
-            via crash reports, and the account and AI-cost statistics
+            via crash reports, Website visitor statistics (Section 4),
+            and the account and AI-cost statistics
             described in Section 8A — balanced against your rights and
             freedoms. You can object at any time (Section 16).
           </li>
@@ -422,6 +434,9 @@
             against Apple’s pinned root certificates, track entitlement
             status, and handle renewals, refunds, and revocations via
             Apple’s App Store Server Notifications.
+          </li>
+          <li>
+            Improve the Website: visitor statistics (Section 4).
           </li>
           <li>
             Improve the Service: optional product analytics, only if you
@@ -628,6 +643,11 @@
             acting as a controller for that purpose.
             See <a href="https://www.cloudflare.com/turnstile-privacy-policy/"
               rel="noopener noreferrer" target="_blank">Cloudflare’s Turnstile Privacy Addendum</a>.
+          </li>
+          <li>
+            <strong>PostHog, Inc.</strong> (USA; data stored in its EU
+            region, Frankfurt, Germany) — Website visitor statistics,
+            as described in Section 4.
           </li>
           <li>
             <strong>GitHub, Inc.</strong> (a Microsoft subsidiary,
@@ -952,8 +972,8 @@
           <a href="mailto:privacy@relivance.app">privacy@relivance.app</a>.
         </p>
         <p>
-          PostHog (optional product analytics): PostHog stores usage
-          records in its EU region in Frankfurt, Germany. PostHog, Inc.
+          PostHog (Website visitor statistics and optional product
+          analytics): PostHog stores these records in its EU region in Frankfurt, Germany. PostHog, Inc.
           and Relivance LLC are U.S. companies, so these records can also
           be accessed from the United States, for example for support and
           security. PostHog’s data processing agreement includes the
@@ -1047,6 +1067,9 @@
           </li>
           <li>
             <strong>Crash data:</strong> retained for up to 90 days.
+          </li>
+          <li>
+            <strong>Website visitor statistics:</strong> about 12 months.
           </li>
           <li>
             <strong>Account and AI-cost statistics, and optional product
@@ -1322,5 +1345,6 @@
     <script>
       document.getElementById("year").textContent = new Date().getFullYear();
     </script>
+    <script type="module" src="/assets/analytics.js"></script>
   </body>
 </html>

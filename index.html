@@ -1211,6 +1211,7 @@
       if (res.ok && result.code === 'registered') {
         completed = true;
         card.classList.add('is-done');
+        document.dispatchEvent(new Event('relivance:waitlist-joined')); // counted in assets/analytics.js, without the email
         if (widget !== undefined && window.turnstile) { try { window.turnstile.remove(widget); } catch (_) { /* already saved */ } }
       } else if (result.code === 'invalid_email') {
         say('Enter an email address like name@example.com.', true);
@@ -1229,5 +1230,6 @@
   });
 })();
 </script>
+<script type="module" src="/assets/analytics.js"></script>
 </body>
 </html>

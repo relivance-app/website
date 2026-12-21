@@ -244,13 +244,27 @@ rsvg-convert -w 1200 -h 630 assets/og-image.svg > assets/og-image.png
 Then change the `og:image` and `twitter:image` `<meta>` tags in
 `index.html` from `og-image.svg` to `og-image.png`.
 
+## Visitor statistics (PostHog, cookieless)
+
+`assets/analytics.js` counts page views, page leaves and `waitlist_joined` in the
+PostHog EU project "Relivance Website" (separate from the app's project). It runs
+only on `https://relivance.app`, only when `KEY` is set, and stores nothing on the
+visitor's device. The library is our own copy: `assets/vendor/posthog-1.467.3.js`
+(`posthog-js` 1.467.3, `dist/module.slim.no-external.js`, source-map comment
+removed).
+
+- **Turn off:** set `KEY = ''`.
+- Only the properties in `ALLOWED` are sent. If that list changes, update the
+  privacy policy (Section 4) first. Never send the email address.
+- The PostHog project must have **Enable cookieless tracking** on, or PostHog
+  discards every event. Events retention there is 12 months, as the policy says.
+- Tag links you share: `https://relivance.app/?utm_source=linkedin&utm_medium=social&utm_campaign=beta`.
+
 ## What this page deliberately does not do
 
 - No counter, no fake scarcity ("3,847 people in line"), no countdown.
 - No testimonial quotes, pricing tier, or feature list.
 - No newsletter-widget aesthetics (promo box, two-column, "Subscribe"
   capitalised across two pills).
-- No analytics or tracking pixels; Cloudflare Turnstile is loaded only for
-  form security. Fonts are self-hosted. If you add analytics later, Plausible / Vercel Analytics drop in
-  as a single script tag — and remember to mention them in
-  `privacy.html`.
+- No advertising or tracking pixels; Cloudflare Turnstile is loaded only for
+  form security. Fonts are self-hosted. Visitor statistics: see below.
