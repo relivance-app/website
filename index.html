@@ -1120,10 +1120,10 @@
   const aim = (x, y) => { if (gx === null) [gx, gy] = home(); tx = x; ty = y; if (!graf && motionOK()) graf = requestAnimationFrame(glide); };
   card.addEventListener('pointermove', (e) => { const r = card.getBoundingClientRect(); aim(e.clientX - r.left, e.clientY - r.top); });
   card.addEventListener('pointerleave', () => aim(...home()));
-  /* ---------- Waitlist: the live site's backend (waitlist-signup on the isolated waitlist project, Cloudflare Turnstile) ---------- */
+  /* ---------- Waitlist: the live site's backend (waitlist-signup on the main Relivance project (EU), Cloudflare Turnstile) ---------- */
   const form = document.getElementById('waitlist'), email = document.getElementById('email'), status = document.getElementById('form-status');
   const rowEl = form.querySelector('.waitlist__row'), button = form.querySelector('button[type=submit]');
-  const ENDPOINT = 'https://uvujqophgbujljapifdv.supabase.co/functions/v1/waitlist-signup';
+  const ENDPOINT = 'https://bysacexozeengpdgurqv.supabase.co/functions/v1/waitlist-signup';
   const SITEKEY = form.dataset.turnstileSitekey;
   // The backend and Turnstile accept only https://relivance.app; anywhere else (a preview, a file) nothing is sent.
   const LIVE = location.origin === 'https://relivance.app';

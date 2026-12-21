@@ -88,10 +88,11 @@ variant. Logo, palette, and form pill swap together; no reload required.
 
 ## Early-access form — first-party waitlist
 
-The website submits email to the dedicated waitlist project's `waitlist-signup` Edge
-Function at `https://uvujqophgbujljapifdv.supabase.co/functions/v1/waitlist-signup`.
-It stores only email and the original signup timestamp in the isolated
-`public.waitlist` table. There is no browser database client or Supabase key.
+The website submits email to the main Relivance project's (EU) `waitlist-signup` Edge
+Function at `https://bysacexozeengpdgurqv.supabase.co/functions/v1/waitlist-signup`.
+It stores only email and the original signup timestamp in the separate
+`public.waitlist` table (no app access; service role may only INSERT email).
+The former dedicated waitlist project `uvujqophgbujljapifdv` is retired. There is no browser database client or Supabase key.
 
 `waitlist.js` maintains inline loading/error/success announcements and checks
 Cloudflare Turnstile before signup. `index.html` contains the approved production
@@ -105,7 +106,7 @@ Before separately authorized website cutover:
    in `index.html`; its secret belongs only in the backend function environment
    as `WAITLIST_TURNSTILE_SECRET`. Do not use Cloudflare test keys in production.
 2. Backend owner reviews and separately authorizes deployment of only
-   `waitlist-signup` to project `uvujqophgbujljapifdv`, with `verify_jwt = false`.
+   `waitlist-signup` to project `bysacexozeengpdgurqv`, with `verify_jwt = false`.
    Confirm this new project's exact EU database region before publishing the
    existing EU/Frankfurt disclosure. The original application project must never
    be a signup destination or fallback. The handler is intentionally public and
