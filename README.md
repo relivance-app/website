@@ -12,11 +12,14 @@ No frameworks. No build step. Edit a file, push to `main`, GitHub serves it.
 ```
 relivance.app/
 ├── index.html              ← the landing page (logo + slogan + early-access form)
-├── privacy.html            ← Privacy Policy (plain-English placeholder, see caveat)
-├── terms.html              ← Terms (plain-English placeholder, see caveat)
-├── styles.css              ← all visual styling, shared across the three pages
+├── privacy/index.html      ← Privacy Policy
+├── terms/index.html        ← Terms of Use
+├── impressum/index.html    ← Impressum
+├── styles.css              ← styling of the Impressum
 ├── CNAME                   ← tells GitHub Pages which domain to serve
 ├── assets/
+│   ├── tokens.css, components.css  ← colours, type and shared parts (landing page, Privacy, Terms)
+│   ├── legal.css, legal.js         ← layout and contents list of Privacy and Terms
 │   ├── logo-light.svg      ← gradient disc, light-mode variant (from the app)
 │   ├── logo-dark.svg       ← silver disc, dark-mode variant (from the app)
 │   ├── favicon.svg         ← compact logo for browser tabs
