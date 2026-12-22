@@ -30,7 +30,6 @@ document.addEventListener('keydown', (event) => {
 // Mark the section being read, and keep its entry in view inside the list.
 let current = null;
 const mark = () => {
-  list.classList.toggle('is-pinned', list.getBoundingClientRect().top < 73);
   const line = innerHeight * 0.3;
   let index = sections.findLastIndex((section) => section.getBoundingClientRect().top <= line);
   if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) index = links.length - 1;

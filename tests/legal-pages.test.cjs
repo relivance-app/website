@@ -10,7 +10,7 @@ for (const page of ['privacy', 'terms']) {
 
   test(`${page}: contents list matches the headings`, () => {
     const contents = [...html.matchAll(/<li><a href="#([^"]+)"><span>(\w+)<\/span>(.*?)<\/a><\/li>/g)].map(([, id, number, title]) => ({ id, heading: `${number}. ${title}` }));
-    const sections = [...html.matchAll(/<section class="[^"]*doc-section[^"]*" id="([^"]+)">\s*(?:<div class="doc-contact__card">\s*)?<h2>(.*?)<\/h2>/g)].map(([, id, heading]) => ({ id, heading }));
+    const sections = [...html.matchAll(/<section class="doc-section" id="([^"]+)">\s*<h2>(.*?)<\/h2>/g)].map(([, id, heading]) => ({ id, heading }));
     assert.equal(sections.length, html.match(/<h2>/g).length);
     assert.deepEqual(contents, sections);
     assert.equal(new Set(sections.map((s) => s.id)).size, sections.length);
