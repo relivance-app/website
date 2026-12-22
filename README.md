@@ -23,7 +23,7 @@ relivance.app/
 │   ├── logo-light.svg      ← gradient disc, light-mode variant (from the app)
 │   ├── logo-dark.svg       ← silver disc, dark-mode variant (from the app)
 │   ├── favicon.svg         ← compact logo for browser tabs
-│   └── og-image.svg        ← 1200×630 link preview: Relivance blue, white mark
+│   └── og-image.svg        ← 1200×630 link preview: white, blue logo
 └── README.md
 ```
 
@@ -236,16 +236,21 @@ that meta tag once you want them indexed.
 ## Link preview (iMessage and others)
 
 Shared links show the title "Relivance" (`og:title`) and `assets/og-image.png`:
-Relivance blue (#5997DF) with the app's white mark (`TellToolbarMark.svg`,
-the slash cut out). The PNG is drawn from `assets/og-image.svg`:
+white with the blue Relivance logo (`logo-light.svg`, 400 px, 63% of the
+height), no text. The PNG is
+drawn from `assets/og-image.svg`:
 
 ```sh
 # Requires librsvg installed (brew install librsvg)
 rsvg-convert -w 1200 -h 630 assets/og-image.svg > assets/og-image.png
 ```
 
-There is one image for light and dark: Messages builds the preview once, on
-the sender's phone, and sends it as a picture.
+Keep the picture mostly white. Since iOS 18, Messages colors the title bar
+under the picture from the picture itself: a mostly white picture keeps the
+standard grey bar with black text, a blue background turns the bar blue with
+white text (seen 2026-12-22; in a local test about half the picture blue was
+enough). There is one image for light and dark: Messages builds the preview
+once, on the sender's phone, and sends it as a picture.
 
 ## Visitor statistics (PostHog, cookieless)
 
