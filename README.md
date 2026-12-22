@@ -236,7 +236,8 @@ that meta tag once you want them indexed.
 ## Link preview (iMessage and others)
 
 Shared links show the title "Relivance" (`og:title`) and `assets/og-image.png`:
-white with the blue Relivance logo (`logo-light.svg`), no text. The PNG is
+white with the blue Relivance logo (`logo-light.svg`, 400 px, 63% of the
+height), no text. The PNG is
 drawn from `assets/og-image.svg`:
 
 ```sh
