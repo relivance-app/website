@@ -1,4 +1,4 @@
-/* Privacy Policy and Terms of Use. Header, footer, type and colours come from the landing page
+/* Privacy Policy, Terms of Use and Impressum. Header, footer, type and colours come from the landing page
    (tokens.css, components.css, index.html); the page itself is laid out the way Apple sets its
    own long documents (App Review Guidelines, Apple Privacy Policy): a plain title, a contents
    list on a thin line, hairlines between sections, blue for links only, no boxes.
@@ -28,6 +28,10 @@ body { overflow-x: clip; }
 /* ---------- Contents beside the text ---------- */
 .doc-layout { display: grid; grid-template-columns: 264px minmax(0, 760px); justify-content: space-between; gap: 72px; padding-bottom: 96px; }
 
+/* A short page (Impressum) needs no contents list: one centred column */
+.doc-layout--single { display: block; }
+.doc-layout--single .doc-text { max-width: 760px; margin-inline: auto; }
+
 .toc { position: sticky; top: calc(var(--nav-height) + 32px); align-self: start; max-height: calc(100vh - var(--nav-height) - 64px); max-height: calc(100dvh - var(--nav-height) - 64px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
 .toc::-webkit-scrollbar { display: none; }
 .toc summary { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); list-style: none; }
@@ -50,8 +54,8 @@ body { overflow-x: clip; }
 .doc-section p + p, .doc-section address { margin-top: 18px; }
 .doc-section address + p { margin-top: 18px; }
 .doc-section strong { font-weight: 700; }
-.doc-section a { color: var(--brand-ink); text-decoration: none; }
-.doc-section a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.doc-section a, .doc-intro a { color: var(--brand-ink); text-decoration: none; }
+.doc-section a:hover, .doc-intro a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 .doc-section ul { list-style: none; margin: 18px 0; padding: 0; }
 .doc-section ul:last-child { margin-bottom: 0; }
@@ -111,7 +115,7 @@ body { overflow-x: clip; }
   .doc-meta { font-size: 11pt; margin-top: 4pt; }
   .doc-intro { font-size: 12pt; max-width: none; margin-top: 10pt; }
   .doc-layout { display: block; padding: 0; }
-  .doc-text { max-width: none; }
+  .doc-text, .doc-layout--single .doc-text { max-width: none; }
   .doc-section[id] { padding-top: 14pt; }
   .doc-section + .doc-section { margin-top: 16pt; }
   .doc-section h2 { font-size: 16pt; margin-bottom: 8pt; break-after: avoid; }

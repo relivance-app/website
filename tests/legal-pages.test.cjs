@@ -1,4 +1,4 @@
-// Privacy Policy and Terms of Use: the contents list must match the headings, and every link in it must land.
+// Privacy Policy, Terms of Use and Impressum. The contents list must match the headings, and every link in it must land.
 // Run: node --test tests/legal-pages.test.cjs
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -15,6 +15,10 @@ for (const page of ['privacy', 'terms']) {
     assert.deepEqual(contents, sections);
     assert.equal(new Set(sections.map((s) => s.id)).size, sections.length);
   });
+}
+
+for (const page of ['privacy', 'terms', 'impressum']) {
+  const html = readFileSync(join(__dirname, '..', page, 'index.html'), 'utf8');
 
   test(`${page}: uses the landing page's design files`, () => {
     for (const file of ['tokens.css', 'components.css', 'legal.css']) assert.ok(html.includes(`href="/assets/${file}"`), file);

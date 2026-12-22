@@ -25,34 +25,37 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/assets/tokens.css" />
+    <link rel="stylesheet" href="/assets/components.css" />
+    <link rel="stylesheet" href="/assets/legal.css" />
   </head>
-  <body class="doc">
-    <main class="doc-stage" role="main">
-      <header class="doc-header">
-        <a href="/" aria-label="Zurück zur Relivance-Startseite">
-          <picture class="doc-logo" aria-hidden="true">
-            <source srcset="/assets/logo-dark.svg" media="(prefers-color-scheme: dark)" />
-            <img src="/assets/logo-light.svg" alt="" width="73" height="73" />
-          </picture>
-          <span class="doc-name">Relivance</span>
-        </a>
-      </header>
+  <body>
+    <a class="skip" href="#text">Zum Text</a>
 
-      <h1 class="doc-title">Impressum</h1>
-      <p class="doc-meta">Stand: <time datetime="2026-11-22">22. November 2026</time></p>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="rv-nav__brand" href="/"><img class="rv-logo rv-logo--light" src="/assets/logo-light.svg" alt="" /><img class="rv-logo rv-logo--dark" src="/assets/logo-dark.svg" alt="" />Relivance</a>
+        <a class="rv-btn rv-btn--primary" href="/#join">Join the Waitlist</a>
+      </div>
+    </header>
 
-      <section class="doc-section">
-        <p>
+    <main>
+      <div class="wrap doc-hero">
+        <h1 class="doc-title">Impressum</h1>
+        <p class="doc-meta">Stand: <time datetime="2026-11-22">22. November 2026</time></p>
+        <p class="doc-intro">
           Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG) für die Website
           <a href="https://relivance.app">relivance.app</a> und die
           Relivance iOS-App.
         </p>
-      </section>
+      </div>
 
-      <section class="doc-section">
+      <div class="wrap doc-layout doc-layout--single">
+        <div class="doc-text" id="text">
+
+      <section class="doc-section" id="anbieter">
         <h2>Anbieter / Provider</h2>
-        <address class="doc-address">
+        <address>
           Relivance LLC<br />
           Principal office on file<br />
           30 N Gould St Ste N<br />
@@ -75,9 +78,9 @@
         </p>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="registered-agent">
         <h2>Registered Agent / Zustellungsbevollmächtigter in den USA</h2>
-        <address class="doc-address">
+        <address>
           Northwest Registered Agent Service, Inc.<br />
           30 N Gould St Ste N<br />
           Sheridan, WY 82801<br />
@@ -93,7 +96,7 @@
         </p>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="vertretungsberechtigter">
         <h2>Vertretungsberechtigter / Authorised Representative</h2>
         <p>
           Sebastian Winter, geschäftsführendes und alleiniges Mitglied
@@ -102,7 +105,7 @@
         </p>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="kontakt">
         <h2>Kontakt / Contact</h2>
         <p>
           Allgemein / General:
@@ -121,7 +124,7 @@
         </p>
       </section>
 
-      <section class=”doc-section”>
+      <section class="doc-section" id="umsatzsteuer-id">
         <h2>Umsatzsteuer-Identifikationsnummer / VAT&nbsp;ID</h2>
         <p>
           Eine eigene Umsatzsteuer-Identifikationsnummer (USt-IdNr.)
@@ -138,7 +141,7 @@
         </p>
       </section>
 
-      <section class=”doc-section”>
+      <section class="doc-section" id="inhaltlich-verantwortlich">
         <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
         <p>
           Inhaltlich verantwortlich für die journalistisch-redaktionellen
@@ -149,7 +152,7 @@
         </p>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="online-streitbeilegung">
         <h2>Online-Streitbeilegung / EU Online Dispute Resolution</h2>
         <p>
           Die Europäische Kommission stellt eine Plattform zur
@@ -171,7 +174,7 @@
         </p>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="haftungshinweise">
         <h2>Haftungshinweise / Liability Notice</h2>
         <p>
           Trotz sorgfältiger inhaltlicher Kontrolle übernehmen wir
@@ -185,18 +188,14 @@
           content.
         </p>
       </section>
+
+        </div>
+      </div>
     </main>
 
     <footer class="footer">
-      <small class="footer-copy">&copy; <span id="year">2026</span> Relivance LLC</small>
-      <span class="footer-sep" aria-hidden="true">•</span>
-      <nav class="footer-nav" aria-label="Legal">
-        <a href="/privacy/">Privacy</a>
-        <span class="footer-sep" aria-hidden="true">•</span>
-        <a href="/terms/">Terms</a>
-        <span class="footer-sep" aria-hidden="true">•</span>
-        <a href="/impressum/" aria-current="page">Impressum</a>
-      </nav>
+      <span>&copy; <span id="year">2026</span> Relivance LLC</span>
+      <nav aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/impressum/" aria-current="page">Impressum</a></nav>
     </footer>
 
     <script>
