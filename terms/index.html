@@ -25,29 +25,62 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/assets/tokens.css" />
+    <link rel="stylesheet" href="/assets/components.css" />
+    <link rel="stylesheet" href="/assets/legal.css" />
   </head>
-  <body class="doc">
-    <main class="doc-stage" role="main">
-      <header class="doc-header">
-        <a href="/" aria-label="Back to Relivance home">
-          <picture class="doc-logo" aria-hidden="true">
-            <source srcset="/assets/logo-dark.svg" media="(prefers-color-scheme: dark)" />
-            <img src="/assets/logo-light.svg" alt="" width="73" height="73" />
-          </picture>
-          <span class="doc-name">Relivance</span>
-        </a>
-      </header>
+  <body>
+    <a class="skip" href="#text">Skip to Text</a>
 
-      <h1 class="doc-title">Terms of Use</h1>
-      <p class="doc-meta">Effective: <time datetime="2026-11-04">November 4, 2026</time></p>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="rv-nav__brand" href="/"><img class="rv-logo rv-logo--light" src="/assets/logo-light.svg" alt="" /><img class="rv-logo rv-logo--dark" src="/assets/logo-dark.svg" alt="" />Relivance</a>
+        <a class="rv-btn rv-btn--primary" href="/#join">Join the Waitlist</a>
+      </div>
+    </header>
 
-      <section class="doc-section">
-        <p>
+    <main>
+      <div class="wrap doc-hero">
+        <h1 class="doc-title">Terms of Use</h1>
+        <p class="doc-meta">Effective: <time datetime="2026-11-04">November 4, 2026</time></p>
+        <p class="doc-intro">
           Relivance helps users organise professional relationships,
           contacts, interactions, goals, tasks, and AI-assisted
           relationship insights.
         </p>
+      </div>
+
+      <div class="wrap doc-layout">
+        <nav class="toc" aria-label="Contents">
+          <details>
+            <summary>Contents<svg class="toc__arrow" width="16" height="9" viewBox="0 0 16 9" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 8 7.5l6.5-6" /></svg></summary>
+            <ol>
+              <li><a href="#pre-launch-status"><span>1</span>Pre-Launch Status</a></li>
+              <li><a href="#eligibility"><span>2</span>Eligibility</a></li>
+              <li><a href="#your-account"><span>3</span>Your Account</a></li>
+              <li><a href="#information-accuracy"><span>4</span>Information Accuracy</a></li>
+              <li><a href="#subscriptions-pricing-and-auto-renewal"><span>5</span>Subscriptions, Pricing, and Auto-Renewal</a></li>
+              <li><a href="#acceptable-use"><span>6</span>Acceptable Use</a></li>
+              <li><a href="#your-content-data-licence-grant"><span>7</span>Your Content &amp; Data; Licence Grant</a></li>
+              <li><a href="#ai-generated-content"><span>8</span>AI-Generated Content</a></li>
+              <li><a href="#third-party-services-integrations"><span>9</span>Third-Party Services &amp; Integrations</a></li>
+              <li><a href="#intellectual-property"><span>10</span>Intellectual Property</a></li>
+              <li><a href="#privacy"><span>11</span>Privacy</a></li>
+              <li><a href="#disclaimers"><span>12</span>Disclaimers</a></li>
+              <li><a href="#limitation-of-liability"><span>13</span>Limitation of Liability</a></li>
+              <li><a href="#indemnification"><span>14</span>Indemnification</a></li>
+              <li><a href="#termination"><span>15</span>Termination</a></li>
+              <li><a href="#changes-to-these-terms"><span>16</span>Changes to These Terms</a></li>
+              <li><a href="#apple-specific-terms"><span>17</span>Apple-Specific Terms</a></li>
+              <li><a href="#governing-law-dispute-resolution"><span>18</span>Governing Law &amp; Dispute Resolution</a></li>
+              <li><a href="#general-provisions"><span>19</span>General Provisions</a></li>
+              <li><a href="#contact"><span>20</span>Contact</a></li>
+            </ol>
+          </details>
+        </nav>
+        <div class="doc-text" id="text">
+
+      <section class="doc-section">
         <p>
           These Terms of Use (the “Terms”) form a binding agreement
           between you and Relivance LLC, a Wyoming limited liability
@@ -75,7 +108,7 @@
         </p>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="pre-launch-status">
         <h2>1. Pre-Launch Status</h2>
         <p>
           The Relivance App is in private early-access distribution
@@ -102,7 +135,7 @@
         </p>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="eligibility">
         <h2>2. Eligibility</h2>
         <p>
           You may use the Service only if you are at least 18 years
@@ -118,7 +151,7 @@
         </p>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="your-account">
         <h2>3. Your Account</h2>
         <p>
           To use the App you must create an account, either through
@@ -145,7 +178,7 @@
         </p>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="information-accuracy">
         <h2>4. Information Accuracy</h2>
         <p>
           We aim to keep the Website accurate, but copy, plans,
@@ -155,7 +188,7 @@
         </p>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="subscriptions-pricing-and-auto-renewal">
         <h2>5. Subscriptions, Pricing, and Auto-Renewal</h2>
         <p>
           When the App is available to you, it is offered on a
@@ -240,7 +273,7 @@
         </p>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="acceptable-use">
         <h2>6. Acceptable Use</h2>
         <p>
           Relivance is a personal tool for managing professional
@@ -314,7 +347,7 @@
         </p>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="your-content-data-licence-grant">
         <h2>7. Your Content &amp; Data; Licence Grant</h2>
         <p>
           You retain all ownership rights in the data, content, and
@@ -340,7 +373,7 @@
         </p>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="ai-generated-content">
         <h2>8. AI-Generated Content</h2>
         <p>
           The App includes features that use third-party AI services
@@ -396,7 +429,7 @@
         </p>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="third-party-services-integrations">
         <h2>9. Third-Party Services &amp; Integrations</h2>
         <p>
           The Service may include optional integrations with
@@ -426,7 +459,7 @@
         </p>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="intellectual-property">
         <h2>10. Intellectual Property</h2>
         <p>
           The Service, including all software, design, user interfaces,
@@ -454,7 +487,7 @@
         </p>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="privacy">
         <h2>11. Privacy</h2>
         <p>
           Your use of the Service is also governed by our
@@ -464,7 +497,7 @@
         </p>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="disclaimers">
         <h2>12. Disclaimers</h2>
         <p>
           THE SERVICE IS PROVIDED ON AN “AS IS” AND “AS AVAILABLE”
@@ -490,7 +523,7 @@
         </p>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="limitation-of-liability">
         <h2>13. Limitation of Liability</h2>
         <p>
           TO THE FULLEST EXTENT PERMITTED BY LAW, RELIVANCE LLC, ITS
@@ -520,7 +553,7 @@
         </p>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="indemnification">
         <h2>14. Indemnification</h2>
         <p>
           You agree to indemnify, defend, and hold harmless Relivance
@@ -533,7 +566,7 @@
         </p>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="termination">
         <h2>15. Termination</h2>
         <p>
           You may terminate this agreement at any time by deleting your
@@ -573,7 +606,7 @@
         </p>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="changes-to-these-terms">
         <h2>16. Changes to These Terms</h2>
         <p>
           We may modify these Terms from time to time. The “Effective”
@@ -591,7 +624,7 @@
         </p>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="apple-specific-terms">
         <h2>17. Apple-Specific Terms</h2>
         <p>
           These Apple-specific provisions apply if you obtained the
@@ -655,7 +688,7 @@
         </ul>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="governing-law-dispute-resolution">
         <h2>18. Governing Law &amp; Dispute Resolution</h2>
         <p>
           <strong>Governing law:</strong> these Terms are governed by
@@ -714,7 +747,7 @@
         </p>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="general-provisions">
         <h2>19. General Provisions</h2>
         <ul>
           <li>
@@ -772,7 +805,7 @@
         </ul>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="contact">
         <h2>20. Contact</h2>
         <p>Questions about these Terms? Contact us at:</p>
         <p>
@@ -786,7 +819,7 @@
           <a href="mailto:legal@relivance.app">legal@relivance.app</a>
           (formal legal notices)
         </p>
-        <address class="doc-address">
+        <address>
           <span class="doc-address-label">Principal office:</span>
           Relivance LLC<br />
           30 N Gould St Ste N<br />
@@ -794,23 +827,20 @@
           USA
         </address>
       </section>
+
+        </div>
+      </div>
     </main>
 
     <footer class="footer">
-      <small class="footer-copy">&copy; <span id="year">2026</span> Relivance LLC</small>
-      <span class="footer-sep" aria-hidden="true">•</span>
-      <nav class="footer-nav" aria-label="Legal">
-        <a href="/privacy/">Privacy</a>
-        <span class="footer-sep" aria-hidden="true">•</span>
-        <a href="/terms/" aria-current="page">Terms</a>
-        <span class="footer-sep" aria-hidden="true">•</span>
-        <a href="/impressum/">Impressum</a>
-      </nav>
+      <span>&copy; <span id="year">2026</span> Relivance LLC</span>
+      <nav aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/terms/" aria-current="page">Terms</a><a href="/impressum/">Impressum</a></nav>
     </footer>
 
     <script>
       document.getElementById("year").textContent = new Date().getFullYear();
     </script>
+    <script type="module" src="/assets/legal.js"></script>
     <script type="module" src="/assets/analytics.js"></script>
   </body>
 </html>

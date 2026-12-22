@@ -25,25 +25,25 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/assets/tokens.css" />
+    <link rel="stylesheet" href="/assets/components.css" />
+    <link rel="stylesheet" href="/assets/legal.css" />
   </head>
-  <body class="doc">
-    <main class="doc-stage" role="main">
-      <header class="doc-header">
-        <a href="/" aria-label="Back to Relivance home">
-          <picture class="doc-logo" aria-hidden="true">
-            <source srcset="/assets/logo-dark.svg" media="(prefers-color-scheme: dark)" />
-            <img src="/assets/logo-light.svg" alt="" width="73" height="73" />
-          </picture>
-          <span class="doc-name">Relivance</span>
-        </a>
-      </header>
+  <body>
+    <a class="skip" href="#text">Skip to Text</a>
 
-      <h1 class="doc-title">Privacy Policy</h1>
-      <p class="doc-meta">Effective: <time datetime="2026-12-21">December 21, 2026</time></p>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="rv-nav__brand" href="/"><img class="rv-logo rv-logo--light" src="/assets/logo-light.svg" alt="" /><img class="rv-logo rv-logo--dark" src="/assets/logo-dark.svg" alt="" />Relivance</a>
+        <a class="rv-btn rv-btn--primary" href="/#join">Join the Waitlist</a>
+      </div>
+    </header>
 
-      <section class="doc-section">
-        <p>
+    <main>
+      <div class="wrap doc-hero">
+        <h1 class="doc-title">Privacy Policy</h1>
+        <p class="doc-meta">Effective: <time datetime="2026-12-21">December 21, 2026</time></p>
+        <p class="doc-intro">
           Relivance helps users organise professional relationships,
           contacts, interactions, goals, tasks, and AI-assisted
           relationship insights. This Privacy Policy explains how
@@ -53,6 +53,41 @@
           “Website”), and any related services or APIs (collectively,
           the “Service”).
         </p>
+      </div>
+
+      <div class="wrap doc-layout">
+        <nav class="toc" aria-label="Contents">
+          <details>
+            <summary>Contents<svg class="toc__arrow" width="16" height="9" viewBox="0 0 16 9" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 8 7.5l6.5-6" /></svg></summary>
+            <ol>
+              <li><a href="#who-we-are"><span>1</span>Who We Are</a></li>
+              <li><a href="#scope-of-this-policy"><span>2</span>Scope of This Policy</a></li>
+              <li><a href="#eligibility-childrens-privacy"><span>3</span>Eligibility &amp; Children’s Privacy</a></li>
+              <li><a href="#what-we-collect-on-the-website"><span>4</span>What We Collect on the Website</a></li>
+              <li><a href="#what-we-collect-in-the-app"><span>5</span>What We Collect in the App</a></li>
+              <li><a href="#sources-of-information"><span>6</span>Sources of Information</a></li>
+              <li><a href="#legal-bases-for-processing"><span>7</span>Legal Bases for Processing (EU / UK / EEA Users)</a></li>
+              <li><a href="#how-we-use-your-information"><span>8</span>How We Use Your Information</a></li>
+              <li><a href="#statistics-and-optional-product-analytics"><span>8A</span>Statistics and Optional Product Analytics</a></li>
+              <li><a href="#third-party-sub-processors"><span>9</span>Third-Party Sub-Processors</a></li>
+              <li><a href="#how-ai-processing-works"><span>10</span>How AI Processing Works</a></li>
+              <li><a href="#google-user-data-limited-use"><span>11</span>Google User Data — Limited Use</a></li>
+              <li><a href="#third-party-contact-data"><span>12</span>Third-Party Contact Data</a></li>
+              <li><a href="#international-data-transfers"><span>13</span>International Data Transfers</a></li>
+              <li><a href="#business-transfers"><span>14</span>Business Transfers</a></li>
+              <li><a href="#data-retention"><span>15</span>Data Retention</a></li>
+              <li><a href="#your-rights"><span>16</span>Your Rights</a></li>
+              <li><a href="#california-privacy-rights"><span>17</span>California Privacy Rights (CCPA/CPRA)</a></li>
+              <li><a href="#data-security-human-access"><span>18</span>Data Security &amp; Human Access</a></li>
+              <li><a href="#cookies-tracking"><span>19</span>Cookies &amp; Tracking</a></li>
+              <li><a href="#changes-to-this-policy"><span>20</span>Changes to This Policy</a></li>
+              <li><a href="#contact-us"><span>21</span>Contact Us</a></li>
+            </ol>
+          </details>
+        </nav>
+        <div class="doc-text" id="text">
+
+      <section class="doc-section">
         <p>
           This Privacy Policy is intended to support compliance with
           applicable privacy and platform requirements, including
@@ -63,14 +98,14 @@
         </p>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="who-we-are">
         <h2>1. Who We Are</h2>
         <p>
           Relivance is a relationship-intelligence platform operated by
           Relivance LLC, a limited liability company registered in
           Wyoming, USA (the “Company,” “we,” “us,” “our”).
         </p>
-        <address class="doc-address">
+        <address>
           <span class="doc-address-label">Principal office on file:</span>
           30 N Gould St Ste N<br />
           Sheridan, WY 82801<br />
@@ -95,7 +130,7 @@
         </p>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="scope-of-this-policy">
         <h2>2. Scope of This Policy</h2>
         <p>
           This policy applies to all data we process in connection with
@@ -124,7 +159,7 @@
         </p>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="eligibility-childrens-privacy">
         <h2>3. Eligibility &amp; Children’s Privacy</h2>
         <p>
           The Service is intended exclusively for adults aged 18 or
@@ -146,7 +181,7 @@
         </p>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="what-we-collect-on-the-website">
         <h2>4. What We Collect on the Website</h2>
         <p>
           When you use the early-access form, we store the email address
@@ -190,7 +225,7 @@
         </p>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="what-we-collect-in-the-app">
         <h2>5. What We Collect in the App</h2>
         <p>
           We collect the following categories of personal information in
@@ -340,7 +375,7 @@
         </p>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="sources-of-information">
         <h2>6. Sources of Information</h2>
         <ul>
           <li>
@@ -367,7 +402,7 @@
         </ul>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="legal-bases-for-processing">
         <h2>7. Legal Bases for Processing (EU / UK / EEA Users)</h2>
         <p>
           If you are located in the European Union, the European
@@ -408,7 +443,7 @@
         </ul>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="how-we-use-your-information">
         <h2>8. How We Use Your Information</h2>
         <p>
           We use the personal information described above strictly for
@@ -470,7 +505,7 @@
         </p>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="statistics-and-optional-product-analytics">
         <h2>8A. Statistics and Optional Product Analytics</h2>
         <p>
           <strong>Account and AI-cost statistics</strong> (necessary for
@@ -612,7 +647,7 @@
         </p>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="third-party-sub-processors">
         <h2>9. Third-Party Sub-Processors</h2>
         <p>
           We use the following service providers to operate the Service,
@@ -621,7 +656,7 @@
           how our own accounts are configured. Sections 10 and 13 explain
           what remains under verification for AI providers.
         </p>
-        <p><strong>Website sub-processors:</strong></p>
+        <h3>Website sub-processors:</h3>
         <ul>
           <li>
             <strong>Supabase</strong> (Relivance project hosted in
@@ -655,7 +690,7 @@
             May keep standard request logs for the files we publish.
           </li>
         </ul>
-        <p><strong>App sub-processors:</strong></p>
+        <h3>App sub-processors:</h3>
         <ul>
           <li>
             <strong>Supabase Pte. Ltd</strong> (Singapore; Relivance
@@ -779,7 +814,7 @@
         </p>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="how-ai-processing-works">
         <h2>10. How AI Processing Works</h2>
         <p>
           Several App features rely on third-party AI APIs. The provider
@@ -832,7 +867,7 @@
         </p>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="google-user-data-limited-use">
         <h2>11. Google User Data — Limited Use</h2>
         <p>
           If you turn on Google Calendar in the App, Relivance’s use
@@ -890,7 +925,7 @@
         </ul>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="third-party-contact-data">
         <h2>12. Third-Party Contact Data</h2>
         <p>
           When you use the Service to manage your professional
@@ -926,7 +961,7 @@
         </p>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="international-data-transfers">
         <h2>13. International Data Transfers</h2>
         <p>
           Relivance LLC is a U.S. company registered in Wyoming, and
@@ -990,7 +1025,7 @@
         </p>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="business-transfers">
         <h2>14. Business Transfers</h2>
         <p>
           We may disclose or transfer personal information in
@@ -1004,7 +1039,7 @@
         </p>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="data-retention">
         <h2>15. Data Retention</h2>
         <p>
           We retain your personal data only as long as necessary for
@@ -1100,7 +1135,7 @@
         </p>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="your-rights">
         <h2>16. Your Rights</h2>
         <p>
           Depending on your jurisdiction, you have some or all of the
@@ -1177,7 +1212,7 @@
         </p>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="california-privacy-rights">
         <h2>17. California Privacy Rights (CCPA/CPRA)</h2>
         <p>
           If you are a California resident, you have the rights
@@ -1218,7 +1253,7 @@
         </ul>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="data-security-human-access">
         <h2>18. Data Security &amp; Human Access</h2>
         <p>
           We implement administrative, technical, and physical
@@ -1270,7 +1305,7 @@
         </p>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="cookies-tracking">
         <h2>19. Cookies &amp; Tracking</h2>
         <p>
           The Website does not use cookies for tracking. The App does
@@ -1295,7 +1330,7 @@
         </p>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="changes-to-this-policy">
         <h2>20. Changes to This Policy</h2>
         <p>
           We may update this Privacy Policy as the Service evolves or
@@ -1312,7 +1347,7 @@
         </p>
       </section>
 
-      <section class="doc-section">
+      <section class="doc-section" id="contact-us">
         <h2>21. Contact Us</h2>
         <p>
           Privacy questions, rights requests, or concerns? Reach us at
@@ -1320,7 +1355,7 @@
           For general questions and user support, write to
           <a href="mailto:hello@relivance.app">hello@relivance.app</a>.
         </p>
-        <address class="doc-address">
+        <address>
           <span class="doc-address-label">Principal office on file:</span>
           Relivance LLC<br />
           30 N Gould St Ste N<br />
@@ -1328,23 +1363,20 @@
           USA
         </address>
       </section>
+
+        </div>
+      </div>
     </main>
 
     <footer class="footer">
-      <small class="footer-copy">&copy; <span id="year">2026</span> Relivance LLC</small>
-      <span class="footer-sep" aria-hidden="true">•</span>
-      <nav class="footer-nav" aria-label="Legal">
-        <a href="/privacy/" aria-current="page">Privacy</a>
-        <span class="footer-sep" aria-hidden="true">•</span>
-        <a href="/terms/">Terms</a>
-        <span class="footer-sep" aria-hidden="true">•</span>
-        <a href="/impressum/">Impressum</a>
-      </nav>
+      <span>&copy; <span id="year">2026</span> Relivance LLC</span>
+      <nav aria-label="Legal"><a href="/privacy/" aria-current="page">Privacy</a><a href="/terms/">Terms</a><a href="/impressum/">Impressum</a></nav>
     </footer>
 
     <script>
       document.getElementById("year").textContent = new Date().getFullYear();
     </script>
+    <script type="module" src="/assets/legal.js"></script>
     <script type="module" src="/assets/analytics.js"></script>
   </body>
 </html>
