@@ -15,11 +15,11 @@ relivance.app/
 ├── privacy/index.html      ← Privacy Policy
 ├── terms/index.html        ← Terms of Use
 ├── impressum/index.html    ← Impressum
-├── styles.css              ← styling of the Impressum
+├── styles.css              ← the earlier design; no page uses it any more
 ├── CNAME                   ← tells GitHub Pages which domain to serve
 ├── assets/
-│   ├── tokens.css, components.css  ← colours, type and shared parts (landing page, Privacy, Terms)
-│   ├── legal.css, legal.js         ← layout and contents list of Privacy and Terms
+│   ├── tokens.css, components.css  ← colours, type and shared parts (all pages)
+│   ├── legal.css, legal.js         ← layout of Privacy, Terms and Impressum; contents list
 │   ├── logo-light.svg      ← gradient disc, light-mode variant (from the app)
 │   ├── logo-dark.svg       ← silver disc, dark-mode variant (from the app)
 │   ├── favicon.svg         ← compact logo for browser tabs
