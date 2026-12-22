@@ -753,11 +753,11 @@
     brooke: 'assets/people/brooke.jpg',
     camila: 'assets/people/camila.jpg',
     carlos: 'assets/people/carlos.jpg',
-    caroline: 'assets/people/caroline.jpg',
+    chirag: 'assets/people/chirag.jpg',
     chloe: 'assets/people/chloe.jpg',
     naomi: 'assets/people/naomi.jpg',
     fernando: 'assets/people/fernando.jpg',
-    cameron: 'assets/people/cameron.jpg',
+    graham: 'assets/people/graham.jpg',
   };
   const faceOf = (n) => FACE[String(n || '').split(' ')[0].toLowerCase()];
   const av = (d, n) => { const f = faceOf(n); return `<span class="av" style="--d:${d}px">${f ? `<img src="${f}" alt="" decoding="async">` : I.person}</span>`; };
@@ -917,7 +917,7 @@
     ['Brooke Adams', 'Internship Manager @ Northline'],
     ['Camila Torres', 'Alum · Analyst @ Meridian Bank'],
     ['Carlos Mendes', 'Alum · Product Lead @ Bridge Collective'],
-    ['Caroline Park', 'Classmate · Design Studio'],
+    ['Chirag Menon', 'Classmate · Design Studio'],
     ['Chloe Martin', 'Classmate · Film Society'],
     ['Daniel Kim', 'Founder @ Small Batch'],
   ];
@@ -961,7 +961,7 @@
   const KP = [
     ['Naomi Brooks', 'Fractional Marketing Executive', 'You saved Naomi as your mentor, and she agreed to meet in January. She has built and led marketing teams at three companies, so she can help you shape your case for the manager role before you take it to leadership.', 'Management case ready', 82],
     ['Fernando Ruiz', 'Technical Recruiter · Talent Acquisition', 'Fernando shared your profile with a client that is hiring a team lead, and he is looking for more roles that match. A short update on what you want next helps him put you forward for the right interviews.', 'Manager interviews underway', 58],
-    ['Cameron Lee', 'Recruiting Manager @ Northline', 'Cameron forwarded your resume to a colleague on the people team at Northline and offered to help again. Cameron knows how their manager interviews run and what they look for.', 'Manager interviews underway', 34],
+    ['Graham Kessler', 'Recruiting Manager @ Northline', 'Graham forwarded your resume to a colleague on the people team at Northline and offered to help again. Graham knows how their manager interviews run and what they look for.', 'Manager interviews underway', 34],
   ];
   DEMOS.goals = {
     html: () => `<div class="ios">${statusBar()}${toolbar(false)}
