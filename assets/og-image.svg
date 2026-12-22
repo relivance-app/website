@@ -1,5 +1,15 @@
 <svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Relivance">
-  <!-- Link preview card: Relivance blue (#5997DF) with the white mark from the app (TellToolbarMark: disc r 76, slash cut out). -->
-  <rect width="1200" height="630" fill="#5997DF" />
-  <path transform="translate(460 175) scale(1.75)" fill-rule="evenodd" fill="#FFFFFF" d="M80 4A76 76 0 1 1 80 156A76 76 0 1 1 80 4Z M63.145 117.087L105.145 47.087A6 6 0 0 0 94.855 40.913L52.855 110.913A6 6 0 0 0 63.145 117.087Z" />
+  <!-- Link preview card: white with the blue Relivance logo (logo-light.svg). Messages tints its title bar from this
+       picture, so it stays light: a light picture keeps the standard grey bar with black text. -->
+  <defs>
+    <linearGradient id="disc" x1="4" y1="4" x2="156" y2="156" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#62A6F9" />
+      <stop offset="100%" stop-color="#3D89F7" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#FFFFFF" />
+  <g transform="translate(460 175) scale(1.75)">
+    <circle cx="80" cy="80" r="76" fill="url(#disc)" />
+    <line x1="58" y1="114" x2="100" y2="44" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" />
+  </g>
 </svg>
