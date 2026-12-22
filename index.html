@@ -733,7 +733,7 @@
     logo: S('0 0 160 160', '<defs><linearGradient id="lg-a" x1="4" y1="4" x2="156" y2="156" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#62A6F9"/><stop offset="1" stop-color="#3D89F7"/></linearGradient></defs><circle cx="80" cy="80" r="76" fill="url(#lg-a)"/><line x1="58" y1="114" x2="100" y2="44" style="stroke:#fff;stroke-width:12"/>'),
   };
   const ic = (svg, cls = '') => `<span class="i ${cls}">${svg}</span>`;
-  /* Faces: the AI-made demo portraits (DEMO_ACCOUNT_MUSIC_2026-12-18), one per first name, so a person keeps their face on every screen. */
+  /* Faces: AI-made portraits (demo music account + app Avatars library), one per first name, so a person keeps their face on every screen. Keep the cast diverse: no white majority. */
   const FACE = {
     maya: 'assets/people/maya.jpg',
     jordan: 'assets/people/jordan.jpg',
@@ -780,7 +780,7 @@
   const DEMOS = {};
 
   /* ----- 1. Interaction sheet (InteractionDetailSheet), then Reach Out (ReachOutEnvironmentView) ----- */
-  const PARTY = ['Maya Chen', 'Jordan Ellis', 'Priya Raman', 'Marcus Bell', 'Sofia Alvarez', 'Leo Park'];
+  const PARTY = ['Maya Carter', 'Jordan Ellis', 'Priya Raman', 'Marcus Bell', 'Sofia Alvarez', 'Leo Park'];
   const DRAFT = 'Hi Priya, so great meeting you at the Professional Mixer! Hope the move to Brooklyn went smoothly. Coffee once you’re settled?';
   DEMOS.interaction = {
     html: () => `<div class="ios ios--sheet">${statusBar()}
