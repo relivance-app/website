@@ -23,7 +23,7 @@ relivance.app/
 │   ├── logo-light.svg      ← gradient disc, light-mode variant (from the app)
 │   ├── logo-dark.svg       ← silver disc, dark-mode variant (from the app)
 │   ├── favicon.svg         ← compact logo for browser tabs
-│   └── og-image.svg        ← 1200×630 social-preview card
+│   └── og-image.svg        ← 1200×630 link preview: Relivance blue, white mark
 └── README.md
 ```
 
@@ -233,19 +233,19 @@ footer. They use `<meta name="robots" content="noindex,follow">` so they
 don't compete with the homepage in search results before launch — remove
 that meta tag once you want them indexed.
 
-## Optional: better social-preview compatibility
+## Link preview (iMessage and others)
 
-`assets/og-image.svg` is an SVG OG card. Twitter renders SVG OG images;
-some other platforms (older Facebook crawlers, LinkedIn) still prefer
-raster. To maximise compatibility, rasterise:
+Shared links show the title "Relivance" (`og:title`) and `assets/og-image.png`:
+Relivance blue (#5997DF) with the app's white mark (`TellToolbarMark.svg`,
+the slash cut out). The PNG is drawn from `assets/og-image.svg`:
 
 ```sh
 # Requires librsvg installed (brew install librsvg)
 rsvg-convert -w 1200 -h 630 assets/og-image.svg > assets/og-image.png
 ```
 
-Then change the `og:image` and `twitter:image` `<meta>` tags in
-`index.html` from `og-image.svg` to `og-image.png`.
+There is one image for light and dark: Messages builds the preview once, on
+the sender's phone, and sends it as a picture.
 
 ## Visitor statistics (PostHog, cookieless)
 
