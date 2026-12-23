@@ -72,10 +72,8 @@
   .motion .fade-up { opacity: 0; transform: translateY(28px); transition: opacity 800ms var(--ease-out), transform 1000ms cubic-bezier(.16,1,.3,1); transition-delay: var(--d, 0ms); }
   .motion .fade-up.in { opacity: 1; transform: none; }
 
-  /* ---------- Hero: the living network ---------- */
+  /* ---------- Hero ---------- */
   .hero { position: relative; display: grid; place-items: center; text-align: center; overflow: hidden; isolation: isolate; }
-  .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
-  .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(60% 50% at 50% 50%, color-mix(in srgb, var(--bg) 90%, transparent) 0%, color-mix(in srgb, var(--bg) 55%, transparent) 55%, transparent 100%), linear-gradient(to bottom, transparent 70%, var(--bg)); }
   .hero__inner { display: grid; justify-items: center; gap: var(--space-8); padding: calc(var(--nav-height) + clamp(72px, 14vh, 150px)) var(--space-6) var(--sec-half); max-width: 1040px; }
   .hero .lede { max-width: 33em; }
   .motion .hero .lede, .motion .hero__cta { transition: opacity 800ms var(--ease-out), transform 900ms cubic-bezier(.16,1,.3,1); }
@@ -469,7 +467,6 @@
 <main id="top">
 
   <section class="hero" aria-labelledby="hero-title">
-    <canvas id="net" aria-hidden="true"></canvas>
     <div class="hero__inner">
       <h1 id="hero-title" class="display reveal" data-split>Your Network Is Bigger Than Your Memory.</h1>
       <p class="lede">Turn first impressions into lasting relationships.</p>
@@ -578,110 +575,6 @@
   document.querySelectorAll('.reveal, .fade-up, .quotes-wrap').forEach((el) => revealIO.observe(el));
   requestAnimationFrame(() => requestAnimationFrame(() => document.querySelector('.hero').classList.add('in')));
   setTimeout(() => document.querySelectorAll('.hero, .reveal, .fade-up').forEach((el) => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) el.classList.add('in'); }), 1200);
-
-  /* ---------- Hero network ---------- */
-  (() => {
-    const cv = document.getElementById('net');
-    const ctx = cv.getContext('2d');
-    const names = ['Maya','Jonah','Anna','Leo','Sofia','Imani','Danny','Ben','Jasmine','Priya','Marcus','Chloe','Theo','Nina','Omar','Grace','Elena','Sam','Ava','Luca','Zoe','Kai','Rosa','Daniel','Mei','Isaac','Lena','Noah','Hana','Ezra','Clara','Mateo','Iris','Felix','Nora','Jude','Tess','Ravi','Ada','Milo','Sadie','Andre','Lucia','Owen','Yara','Eli','June','Rafael','Talia','Kofi','Vera','Jonas','Amara','Wes','Lila','Hugo'];
-    let zones = [];
-    // Keep-out zones: every line of hero text plus a buffer; names, dots and lines fade out before they reach it.
-    const PAD = 6, FADE = 14;
-    const measure = () => {
-      const c = cv.getBoundingClientRect();
-      zones = [];
-      document.querySelectorAll('.hero__inner h1, .hero__inner .lede, .hero__cta .rv-btn').forEach((el) => {
-        const rg = document.createRange(); rg.selectNodeContents(el);
-        const rs = el.matches('.rv-btn') ? [el.getBoundingClientRect()] : [...rg.getClientRects()];
-        rs.forEach((r) => { if (r.width && r.height) zones.push([r.left - c.left, r.top - c.top, r.right - c.left, r.bottom - c.top]); });
-      });
-    };
-    const clear = (x, y) => {
-      let v = 1;
-      for (const [l, t, r, b] of zones) {
-        const d = Math.hypot(Math.max(l - x, 0, x - r), Math.max(t - y, 0, y - b));
-        if (d < PAD + FADE) v = Math.min(v, Math.max(0, (d - PAD) / FADE));
-        if (!v) return 0;
-      }
-      return v;
-    };
-    let W = 0, H = 0, nodes = [], pulses = [], raf = 0, t0 = performance.now(), lastPulse = 0, mx = 0, my = 0, visible = true;
-    const ink = () => (root.dataset.theme === 'dark' ? '220,222,227' : '29,31,39');
-    const amp = () => (root.dataset.theme === 'dark' ? 1 : 1.5);
-    const LINK = () => Math.min(190, Math.max(130, W / 8));
-    const resize = () => {
-      const dpr = Math.min(2, devicePixelRatio || 1);
-      W = cv.clientWidth; H = cv.clientHeight;
-      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = W < 700 ? 30 : 56;
-      nodes = Array.from({ length: n }, (_, i) => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - 0.5) * 0.18, vy: (Math.random() - 0.5) * 0.18, name: names[i % names.length], born: i * 55 + Math.random() * 300, glow: 0, z: 0.6 + Math.random() * 0.4 }));
-    };
-    const draw = (now, still) => {
-      const t = still ? 1e9 : now - t0, I = ink(), A = amp();
-      ctx.clearRect(0, 0, W, H);
-      const px = (mx - W / 2) * 0.012, py = (my - H / 2) * 0.012;
-      if (!still) nodes.forEach((n) => { n.x += n.vx; n.y += n.vy; if (n.x < -20) n.x = W + 20; if (n.x > W + 20) n.x = -20; if (n.y < -20) n.y = H + 20; if (n.y > H + 20) n.y = -20; n.glow *= 0.965; });
-      const es = [], L = LINK();
-      for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) { const a = nodes[i], b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y); if (d < L) es.push([a, b, 1 - d / L]); }
-      for (const [a, b, s] of es) {
-        const k = Math.min(Math.min(1, Math.max(0, (t - a.born) / 900)), Math.min(1, Math.max(0, (t - b.born) / 900))) * s;
-        if (k <= 0) continue;
-        const ax = a.x + px * a.z, ay = a.y + py * a.z, bx = b.x + px * b.z, by = b.y + py * b.z;
-        const v = Math.min(clear(ax, ay), clear(bx, by), clear((ax + bx) / 2, (ay + by) / 2), clear(ax * 0.75 + bx * 0.25, ay * 0.75 + by * 0.25), clear(ax * 0.25 + bx * 0.75, ay * 0.25 + by * 0.75));
-        if (v <= 0) continue;
-        ctx.globalAlpha = v;
-        const g = Math.max(a.glow, b.glow);
-        ctx.strokeStyle = g > 0.05 ? `rgba(89,151,223,${0.14 + 0.5 * g * s})` : `rgba(${I},${0.10 * k * A})`;
-        ctx.lineWidth = g > 0.05 ? 1.2 : 0.8;
-        ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
-      }
-      ctx.globalAlpha = 1;
-      ctx.font = '500 12px Roboto, -apple-system, sans-serif'; ctx.textBaseline = 'middle';
-      for (const n of nodes) {
-        const k = Math.min(1, Math.max(0, (t - n.born) / 900)); if (k <= 0) continue;
-        const x = n.x + px * n.z, y = n.y + py * n.z;
-        if (n.w === undefined) n.w = ctx.measureText(n.name).width;
-        const vd = clear(x, y), vl = Math.min(vd, clear(x + 8 + n.w / 2, y), clear(x + 8 + n.w, y));
-        if (vd <= 0 && vl <= 0) continue;
-        ctx.globalAlpha = vd;
-        if (n.glow > 0.03) { ctx.fillStyle = `rgba(89,151,223,${0.22 * n.glow})`; ctx.beginPath(); ctx.arc(x, y, 6 + 18 * n.glow, 0, Math.PI * 2); ctx.fill(); }
-        ctx.fillStyle = n.glow > 0.05 ? `rgba(89,151,223,${0.6 + 0.4 * n.glow})` : `rgba(${I},${0.5 * k * n.z * A})`;
-        ctx.beginPath(); ctx.arc(x, y, 2.2 * n.z + 1.6 * n.glow, 0, Math.PI * 2); ctx.fill();
-        ctx.globalAlpha = vl;
-        ctx.fillStyle = n.glow > 0.05 ? `rgba(89,151,223,${0.45 + 0.55 * n.glow})` : `rgba(${I},${0.26 * k * n.z * A})`;
-        ctx.fillText(n.name, x + 8, y);
-      }
-      ctx.globalAlpha = 1;
-      if (!still) {
-        if (now - lastPulse > 650 && es.length) { lastPulse = now; const [a, b] = es[(Math.random() * es.length) | 0]; if (t > Math.max(a.born, b.born) + 900) { pulses.push({ a, b, p: 0 }); a.glow = Math.max(a.glow, 0.8); } }
-        pulses = pulses.filter((q) => q.p < 1);
-        for (const q of pulses) {
-          q.p += 0.012;
-          const e = q.p < 0.5 ? 2 * q.p * q.p : 1 - Math.pow(-2 * q.p + 2, 2) / 2;
-          const x = q.a.x + (q.b.x - q.a.x) * e + px * q.a.z, y = q.a.y + (q.b.y - q.a.y) * e + py * q.a.z;
-          ctx.globalAlpha = Math.min(clear(x, y), clear(q.a.x + px * q.a.z, q.a.y + py * q.a.z));
-          ctx.strokeStyle = 'rgba(89,151,223,0.7)'; ctx.lineWidth = 1.4;
-          ctx.beginPath(); ctx.moveTo(q.a.x + px * q.a.z, q.a.y + py * q.a.z); ctx.lineTo(x, y); ctx.stroke();
-          const grd = ctx.createRadialGradient(x, y, 0, x, y, 14); grd.addColorStop(0, 'rgba(120,175,240,0.95)'); grd.addColorStop(1, 'rgba(89,151,223,0)');
-          ctx.fillStyle = grd; ctx.beginPath(); ctx.arc(x, y, 14, 0, Math.PI * 2); ctx.fill();
-          if (q.p >= 0.99) q.b.glow = 1;
-        }
-        ctx.globalAlpha = 1;
-      }
-    };
-    const loop = (now) => { draw(now, false); raf = requestAnimationFrame(loop); };
-    const sync = () => { cancelAnimationFrame(raf); if (motionOK() && visible && !document.hidden) raf = requestAnimationFrame(loop); else draw(performance.now(), true); };
-    new IntersectionObserver((es) => { visible = es[0].isIntersecting; sync(); }).observe(cv);
-    document.addEventListener('visibilitychange', sync);
-    new MutationObserver(() => { if (!motionOK()) draw(performance.now(), true); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-    addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; }, { passive: true });
-    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { resize(); measure(); sync(); }, 150); });
-    mx = innerWidth / 2; my = innerHeight / 2;
-    resize(); measure(); sync();
-    // Re-measure once the font has loaded and the headline has settled into place.
-    document.fonts.ready.then(() => { measure(); sync(); });
-    setTimeout(() => { measure(); sync(); }, 1800);
-  })();
 
   /* ================= App screens ================= */
   const S = (vb, body) => `<svg viewBox="${vb}" aria-hidden="true">${body}</svg>`;
