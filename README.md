@@ -223,8 +223,7 @@ Things specifically deferred to that lawyer review:
   service provider, and analytics if you add them later.
 - App-specific consents (push notifications, contacts access, calendar
   access, microphone for recap, LinkedIn import scope, etc.).
-- Subscription terms, trial/refund policy, founding-tier pricing
-  language, auto-renewal disclosures.
+- Subscription terms, trial/refund policy, auto-renewal disclosures.
 - EU/UK Standard Contractual Clauses if you process personal data of
   EU/UK users while operating from the US.
 
