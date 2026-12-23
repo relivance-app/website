@@ -82,13 +82,24 @@
 
   /* ---------- Features ---------- */
   .story__intro { padding-block: var(--sec-half); }
-  /* Relivance-blue card: brand blue at the top, deepening so white text keeps its contrast where the subtitle sits */
-  .story-card { border-radius: 40px; padding: clamp(56px, 8vw, 104px) clamp(24px, 5vw, 72px); display: grid; gap: var(--space-6); justify-items: center; text-align: center; color: #fff;
-    background: linear-gradient(180deg, #5997df 0%, #4886d2 50%, #2f6bc0 100%);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 28px 60px -30px rgba(47,107,192,0.6); }
-  :root[data-theme="dark"] .story-card { box-shadow: inset 0 1px 0 rgba(255,255,255,0.18); }
-  .story-card .title { color: #fff; max-width: 12em; }
-  .story-card .lede { color: #fff; font-weight: 500; font-size: clamp(20px, 2vw, 26px); max-width: 26em; text-wrap: balance; }
+  /* Small messages, sent at the right time, under the words. All of them are sent by the user: one color, the corner always on the sender's side */
+  .moment { display: grid; justify-items: center; gap: var(--space-4); text-align: center; }
+  .moment__t { margin: 0; font: 700 clamp(40px, 5.2vw, 68px)/1.02 var(--font-sans); letter-spacing: -0.04em; max-width: 9.6em; text-wrap: balance; }
+  .moment .lede { max-width: 21em; text-wrap: balance; }
+  .moment__msgs { display: grid; justify-items: center; gap: 10px; width: 100%; margin-top: var(--space-8); }
+  .msg { padding: .62em 1.05em .66em; border-radius: 1.35em 1.35em .35em 1.35em; background: #3b76c8; color: #fff; font: 500 17px/1.3 var(--font-sans); white-space: nowrap; text-align: left; transform-origin: 100% 100%; }
+  .msg:nth-child(1) { translate: -22px 0; } .msg:nth-child(2) { translate: 16px 0; } .msg:nth-child(3) { translate: -10px 0; }
+  .motion .msg { opacity: 0; scale: .5; transition: opacity 260ms ease, scale 620ms cubic-bezier(.3,1.5,.5,1); transition-delay: calc(150ms + var(--n) * 260ms); }
+  .motion .moment__msgs.in .msg { opacity: 1; scale: 1; }
+  @media (min-width: 900px) {
+    .moment__msgs { gap: 12px; } .msg { font-size: 20px; } .msg br { display: none; }
+    .msg:nth-child(1) { translate: -34px 0; } .msg:nth-child(2) { translate: 76px 0; } .msg:nth-child(3) { translate: -26px 0; }
+  }
+  @media (max-width: 480px) {
+    .msg { font-size: 16px; }
+    .msg:nth-child(1) { translate: -36px 0; } .msg:nth-child(2) { translate: 8px 0; } .msg:nth-child(3) { translate: -10px 0; }
+  }
+  @media (max-width: 374px) { .msg:nth-child(n) { font-size: 14px; translate: none; } }
   .feature { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(48px, 8vw, 128px); padding-block: var(--sec-half); }
   .feature--flip .feature__text { order: 2; }
   .feature__text { display: grid; gap: var(--space-4); max-width: 520px; }
@@ -478,9 +489,14 @@
 
   <section class="features" aria-labelledby="story-title">
     <div class="wrap story__intro">
-      <div class="story-card fade-up">
-        <h2 id="story-title" class="title reveal" data-split>Never Miss a Moment to Connect.</h2>
+      <div class="moment">
+        <h2 id="story-title" class="moment__t reveal" data-split>Never Miss a Moment to Connect.</h2>
         <p class="lede fade-up" style="--d:250ms">Be intentional with every relationship, before it goes stale.</p>
+        <div class="moment__msgs" aria-hidden="true">
+          <span class="msg" style="--n:0">Great seeing you yesterday! <br>Enjoy your time in Italy.</span>
+          <span class="msg" style="--n:1">Good luck with your concert tomorrow!</span>
+          <span class="msg" style="--n:2">Hope the move to Brooklyn went well!</span>
+        </div>
       </div>
     </div>
 
@@ -572,7 +588,7 @@
     el.innerHTML = text.split(/\s+/).map((w, i) => `<span class="w" aria-hidden="true" style="--i:${i}">${w}</span>`).join(' ');
   });
   const revealIO = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); } }), { threshold: 0.25 });
-  document.querySelectorAll('.reveal, .fade-up, .quotes-wrap').forEach((el) => revealIO.observe(el));
+  document.querySelectorAll('.reveal, .fade-up, .quotes-wrap, .moment__msgs').forEach((el) => revealIO.observe(el));
   requestAnimationFrame(() => requestAnimationFrame(() => document.querySelector('.hero').classList.add('in')));
   setTimeout(() => document.querySelectorAll('.hero, .reveal, .fade-up').forEach((el) => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) el.classList.add('in'); }), 1200);
 
