@@ -17,6 +17,8 @@ relivance.app/
 ├── impressum/index.html    ← Impressum
 ├── styles.css              ← the earlier design; no page uses it any more
 ├── CNAME                   ← tells GitHub Pages which domain to serve
+├── .well-known/apple-app-site-association  ← lets iPhones open /c/ card links in Relivance
+├── .nojekyll               ← keep: without it GitHub Pages leaves .well-known out
 ├── assets/
 │   ├── tokens.css, components.css  ← colours, type and shared parts (all pages)
 │   ├── legal.css, legal.js         ← layout of Privacy, Terms and Impressum; contents list
