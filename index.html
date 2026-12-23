@@ -89,8 +89,12 @@
   .moment__msgs { display: grid; justify-items: center; gap: 10px; width: 100%; margin-top: var(--space-8); }
   .msg { padding: .62em 1.05em .66em; border-radius: 1.35em 1.35em .35em 1.35em; background: #3b76c8; color: #fff; font: 500 17px/1.3 var(--font-sans); white-space: nowrap; text-align: left; transform-origin: 100% 100%; }
   .msg:nth-child(1) { translate: -22px 0; } .msg:nth-child(2) { translate: 16px 0; } .msg:nth-child(3) { translate: -10px 0; }
-  .motion .msg { opacity: 0; scale: .5; transition: opacity 260ms ease, scale 620ms cubic-bezier(.3,1.5,.5,1); transition-delay: calc(150ms + var(--n) * 260ms); }
-  .motion .moment__msgs.in .msg { opacity: 1; scale: 1; }
+  /* They arrive like a chat: each new message pops in at the bottom and pushes the earlier ones up. After that, scrolling moves them softly (script: Moment messages) */
+  .moment { --spring: cubic-bezier(.3,1.4,.5,1); }
+  @supports (transition-timing-function: linear(0, 1)) { .moment { --spring: linear(0, 0.059, 0.202, 0.383, 0.57, 0.738, 0.877, 0.981, 1.05, 1.09, 1.106, 1.104, 1.092, 1.073, 1.053, 1.035, 1.018, 1.006, 0.997, 0.992, 0.989, 0.989, 0.99, 0.991, 0.993, 0.996, 0.997, 0.999, 1); } }
+  .motion .moment__msgs { translate: 0 var(--push, 0px); transition: translate 800ms var(--spring); }
+  .motion .msg { opacity: 0; scale: .3; rotate: 7deg; will-change: transform; transition: opacity 160ms ease, scale 800ms var(--spring), rotate 800ms var(--spring); }
+  .motion .msg.on { opacity: 1; scale: 1; rotate: 0deg; }
   @media (min-width: 900px) {
     .moment__msgs { gap: 12px; } .msg { font-size: 20px; } .msg br { display: none; }
     .msg:nth-child(1) { translate: -34px 0; } .msg:nth-child(2) { translate: 76px 0; } .msg:nth-child(3) { translate: -26px 0; }
@@ -493,9 +497,9 @@
         <h2 id="story-title" class="moment__t reveal" data-split>Never Miss a Moment to Connect.</h2>
         <p class="lede fade-up" style="--d:250ms">Be intentional with every relationship, before it goes stale.</p>
         <div class="moment__msgs" aria-hidden="true">
-          <span class="msg" style="--n:0">Great seeing you yesterday! <br>Enjoy your time in Italy.</span>
-          <span class="msg" style="--n:1">Good luck with your concert tomorrow!</span>
-          <span class="msg" style="--n:2">Hope the move to Brooklyn went well!</span>
+          <span class="msg">Great seeing you yesterday! <br>Enjoy your time in Italy.</span>
+          <span class="msg">Good luck with your concert tomorrow!</span>
+          <span class="msg">Hope the move to Brooklyn went well!</span>
         </div>
       </div>
     </div>
@@ -588,9 +592,49 @@
     el.innerHTML = text.split(/\s+/).map((w, i) => `<span class="w" aria-hidden="true" style="--i:${i}">${w}</span>`).join(' ');
   });
   const revealIO = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); } }), { threshold: 0.25 });
-  document.querySelectorAll('.reveal, .fade-up, .quotes-wrap, .moment__msgs').forEach((el) => revealIO.observe(el));
+  document.querySelectorAll('.reveal, .fade-up, .quotes-wrap').forEach((el) => revealIO.observe(el));
   requestAnimationFrame(() => requestAnimationFrame(() => document.querySelector('.hero').classList.add('in')));
   setTimeout(() => document.querySelectorAll('.hero, .reveal, .fade-up').forEach((el) => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) el.classList.add('in'); }), 1200);
+
+  /* ---------- Moment messages ---------- */
+  (() => {
+    const box = document.querySelector('.moment__msgs');
+    if (!box || !motionOK()) return;
+    const msgs = [...box.children];
+    const end = (m) => m.offsetTop + m.offsetHeight;
+    /* Height of the messages that are still to come: the chat starts that much lower and moves up as they arrive */
+    const push = (i) => box.style.setProperty('--push', `${end(msgs[msgs.length - 1]) - end(msgs[i])}px`);
+    const arrive = async () => {
+      box.style.transition = 'none'; push(0); void box.offsetWidth; box.style.transition = '';
+      for (let i = 0; i < msgs.length; i++) { push(i); msgs[i].classList.add('on'); await sleep(620); }
+    };
+    new IntersectionObserver((es, io) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); arrive(); } }, { rootMargin: '0px 0px -14% 0px', threshold: 0.3 }).observe(box);
+
+    /* Each message drifts sideways by its own amount as the page moves, trails the scroll a little and settles. Centered on screen, every one sits exactly in its place */
+    const DRIFT = [52, -60, 42], TRAIL = [1, 0.72, 0.45];
+    const clamp = (v, m) => Math.max(-m, Math.min(m, v));
+    const place = () => { const r = box.parentElement.getBoundingClientRect(); return clamp((r.bottom - box.offsetHeight / 2 - innerHeight / 2) / innerHeight, 1); };
+    let raf = 0, last = 0, pos = place(), y = scrollY, trail = 0;
+    const paint = (t) => {
+      const dt = Math.min(64, last ? t - last : 16); last = t;
+      const ease = (ms) => 1 - Math.exp(-dt / ms);
+      const goal = place();
+      pos += (goal - pos) * ease(220);
+      y += (scrollY - y) * ease(200);
+      const pull = clamp((scrollY - y) * 0.12, 20);
+      trail += (pull - trail) * ease(110);
+      const side = innerWidth >= 900 ? 1 : 0.22;
+      msgs.forEach((m, i) => { m.style.transform = `translate3d(${(pos * DRIFT[i] * side).toFixed(2)}px, ${(trail * TRAIL[i]).toFixed(2)}px, 0) rotate(${(trail * TRAIL[i] * 0.05).toFixed(3)}deg)`; });
+      const still = Math.abs(goal - pos) < 0.0005 && Math.abs(scrollY - y) < 0.3 && Math.abs(trail) < 0.03;
+      raf = near && !still ? requestAnimationFrame(paint) : 0;
+      if (!raf) last = 0;
+    };
+    let near = false;
+    const wake = () => { if (near && !raf) raf = requestAnimationFrame(paint); };
+    new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near) { pos = place(); y = scrollY; wake(); } }, { rootMargin: '25% 0px' }).observe(box.parentElement);
+    addEventListener('scroll', wake, { passive: true });
+    addEventListener('resize', wake);
+  })();
 
   /* ================= App screens ================= */
   const S = (vb, body) => `<svg viewBox="${vb}" aria-hidden="true">${body}</svg>`;
