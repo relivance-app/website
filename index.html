@@ -89,20 +89,56 @@
   .line { display: flex; align-items: flex-end; gap: 12px; max-width: 100%; justify-self: start; }
   .line--you { flex-direction: row-reverse; justify-self: end; }
   .line__av { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; flex: none; }
-  .bub { padding: .62em 1.05em .66em; border-radius: 1.35em 1.35em 1.35em .35em; background: var(--surface); color: var(--ink); font: 500 19px/1.36 var(--font-sans); text-align: left; max-width: 22.5em; text-wrap: pretty; }
+  .bub { box-sizing: border-box; padding: .62em 1.05em .66em; border-radius: 1.35em 1.35em 1.35em .35em; background: var(--surface); color: var(--ink); font: 500 1.1875rem/1.36 var(--font-sans); text-align: left; max-width: 24.6em; text-wrap: pretty; }
   .line--you .bub { border-radius: 1.35em 1.35em .35em 1.35em; background: #3b76c8; color: #fff; }
-  @media (max-width: 899px) { .moment__msgs { max-width: 460px; } .line__av { width: 44px; height: 44px; } .line { gap: 8px; } .bub { font-size: 16px; max-width: 16.4em; padding-inline: .85em; } }
-  /* Calm arrival: each message fades in while gliding up into place, one after the other. After that, scrolling moves them softly (script: Moment messages) */
-  .motion .moment__msgs > * { opacity: 0; translate: 0 22px; will-change: transform; transition: opacity 700ms ease, translate 1100ms cubic-bezier(.22,1,.36,1); transition-delay: var(--t, 0ms); }
+  @media (max-width: 899px) { .moment__msgs { max-width: 460px; } .line__av { width: 44px; height: 44px; } .line { gap: 8px; } .bub { font-size: 1rem; max-width: 18.1em; padding-inline: .85em; } }
+  /* The script measures these widths, so they must change at once */
+  @media (prefers-reduced-motion: reduce) { .moment .bub { transition: none !important; } }
+  .dots { display: none; }
+  /* Arrival, like a live chat: the contact's dots appear, then the bubble opens into the reply. After that, scrolling moves the messages softly (script: Moment messages) */
+  .motion .moment__msgs > * { opacity: 0; will-change: transform; }
+  .motion .moment__msgs > * { translate: 0 26px; transition: opacity 280ms ease, translate 720ms cubic-bezier(.3,1.3,.5,1); }
+  .motion .moment__msgs > :nth-child(1) { transition-delay: 100ms; } .motion .moment__msgs > :nth-child(2) { transition-delay: 1000ms; } .motion .moment__msgs > :nth-child(3) { transition-delay: 3700ms; }
+  .motion .moment__msgs .line--them .bub { position: relative; clip-path: inset(calc(100% - 48px) calc(100% - 82px) 0px 0px round 24px 24px 24px 7px); transition: clip-path 700ms cubic-bezier(.22,1,.36,1) 2500ms; }
+  .motion .moment__msgs.in .line--them .bub { clip-path: inset(0px 0px 0px 0px round 25px 25px 25px 7px); }
+  .motion .moment__msgs .line--them .tx { opacity: 0; transition: opacity 420ms ease 2680ms; } .motion .moment__msgs.in .line--them .tx { opacity: 1; }
+  .motion .moment__msgs .dots { position: absolute; left: 0; bottom: 0; width: 82px; height: 48px; display: flex; align-items: center; justify-content: center; gap: 6px; transition: opacity 180ms ease 2460ms; } .motion .moment__msgs.in .dots { opacity: 0; }
+  .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--ink-muted); opacity: .35; }
+  .motion .moment__msgs.in .dots i { animation: dots 1000ms ease-in-out 1000ms 2; } .dots i:nth-child(2) { animation-delay: 1150ms !important; } .dots i:nth-child(3) { animation-delay: 1300ms !important; }
+  @keyframes dots { 0%, 60%, 100% { opacity: .35; translate: 0 0; } 30% { opacity: 1; translate: 0 -4px; } }
   .motion .moment__msgs.in > * { opacity: 1; translate: 0 0; }
   .feature { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(48px, 8vw, 128px); padding-block: var(--sec-half); }
   .feature--flip .feature__text { order: 2; }
   .feature__text { display: grid; gap: var(--space-4); max-width: 520px; }
   .feature__t { font: 700 clamp(36px, 4.6vw, 64px)/1.02 var(--font-sans); letter-spacing: -0.035em; margin: 0; text-wrap: balance; }
   .feature__b { font: 400 clamp(19px, 1.8vw, 24px)/1.45 var(--font-sans); color: var(--ink-muted); margin: 0; max-width: 22em; text-wrap: pretty; }
-  .feature__note { display: flex; gap: 10px; align-items: flex-start; max-width: 25em; margin: var(--space-6) 0 0; padding: 14px 16px; border-radius: 18px; background: var(--surface); font: 400 15px/1.45 var(--font-sans); color: var(--ink-muted); text-align: left; }
-  .feature__note svg { width: 20px; height: 20px; flex: none; margin-top: 1px; color: var(--brand); }
-  @media (max-width: 860px) { .feature__note { margin-inline: auto; } }
+  /* The meeting lands on its day, then the people join it */
+  .cal { width: 100%; max-width: 400px; margin-top: var(--space-6); font-family: var(--font-sans); }
+  .cal__week { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .cal__day { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 6px; font-weight: 500; font-size: .875rem; line-height: 1.2; color: var(--ink-muted); }
+  .cal__day b { position: relative; z-index: 0; display: grid; place-items: center; width: min(2.6em, 100%); aspect-ratio: 1; font-weight: 500; font-size: 1.1875rem; color: var(--ink); }
+  .cal__day--on b { color: #fff; }
+  .cal__day--on b::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: #3b76c8; }
+  .cal__ev { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding: 12px 14px 12px 20px; border-radius: 24px; background: #3b76c8; color: #fff; text-align: left; transform-origin: 70% 0; }
+  .cal__ev::before { content: ""; position: absolute; left: 70%; top: -6px; width: 16px; height: 16px; margin-left: -8px; border-radius: 4px; background: inherit; transform: rotate(45deg); }
+  .cal__what { position: relative; min-width: 0; display: grid; gap: 1px; font: 500 1.1875rem/1.3 var(--font-sans); }
+  .cal__what small { font-weight: 400; font-size: .9375rem; }
+  .cal__who { position: relative; display: flex; flex: none; }
+  .cal__who img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px #3b76c8; }
+  .cal__who img + img { margin-left: -10px; }
+  .feature__note { max-width: 24em; margin: var(--space-2) 0 0; font: 400 1.0625rem/1.45 var(--font-sans); color: var(--ink-muted); text-wrap: pretty; }
+  .motion .cal__day { opacity: 0; translate: 0 10px; transition: opacity 400ms ease, translate 600ms cubic-bezier(.22,1,.36,1); transition-delay: calc(var(--i) * 70ms); }
+  .motion .cal__day--on b { color: var(--ink); transition: color 250ms ease 750ms; }
+  .motion .cal__day--on b::before { scale: 0; transition: scale 600ms cubic-bezier(.3,1.4,.5,1) 700ms; }
+  .motion .cal__ev { opacity: 0; scale: .5; translate: 0 -18px; transition: opacity 250ms ease 1150ms, scale 650ms cubic-bezier(.3,1.25,.5,1) 1150ms, translate 650ms cubic-bezier(.22,1,.36,1) 1150ms; }
+  .motion .cal__who img { opacity: 0; translate: 0 -46px; }
+  .motion .cal.in .cal__day { opacity: 1; translate: 0 0; }
+  .motion .cal.in .cal__day--on b { color: #fff; }
+  .motion .cal.in .cal__day--on b::before { scale: 1; }
+  .motion .cal.in .cal__ev { opacity: 1; scale: 1; translate: 0 0; }
+  .motion .cal.in .cal__who img { animation: cal-join 720ms cubic-bezier(.3,.1,.3,1) 1750ms both; }
+  .motion .cal.in .cal__who img + img { animation-delay: 2050ms; }
+  @keyframes cal-join { 0% { opacity: 0; translate: 0 -46px; } 45% { opacity: 1; translate: 0 3px; } 70% { translate: 0 -5px; } 100% { opacity: 1; translate: 0 0; } }
   .feature__phone { position: relative; display: grid; place-items: center; }
   .feature__phone::before { content: ""; position: absolute; width: 150%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(var(--glow), 0.16), transparent 62%); z-index: -1; pointer-events: none; }
   @media (max-width: 860px) {
@@ -487,15 +523,15 @@
       <div class="moment">
         <h2 id="story-title" class="moment__t reveal" data-split>Never Miss a Moment to Connect.</h2>
         <div class="moment__msgs" aria-hidden="true">
-          <div class="line line--you" style="--t:100ms"><img class="line__av" src="assets/people/adaeze.jpg" alt="" width="60" height="60" decoding="async"><span class="bub">Hey Camila, hope you’ve been well! Good luck with the launch tomorrow.</span></div>
-          <div class="line line--them" style="--t:1100ms"><img class="line__av" src="assets/people/camila.jpg" alt="" width="60" height="60" decoding="async"><span class="bub">Thank you, that means a lot! We actually just had an opening. Are you free to jump on a call on Thursday?</span></div>
-          <div class="line line--you" style="--t:2300ms"><img class="line__av" src="assets/people/adaeze.jpg" alt="" width="60" height="60" decoding="async"><span class="bub">I’d love to. Thursday works great!</span></div>
+          <div class="line line--you"><img class="line__av" src="assets/people/adaeze.jpg" alt="" width="60" height="60" decoding="async"><span class="bub"><span class="tx">Hey Camila, hope you’ve been well! Good luck with the launch tomorrow.</span></span></div>
+          <div class="line line--them"><img class="line__av" src="assets/people/camila.jpg" alt="" width="60" height="60" decoding="async"><span class="bub"><span class="tx">Thank you, that means a lot! We actually just had an opening. Are you free to jump on a call on Thursday?</span><span class="dots"><i></i><i></i><i></i></span></span></div>
+          <div class="line line--you"><img class="line__av" src="assets/people/adaeze.jpg" alt="" width="60" height="60" decoding="async"><span class="bub"><span class="tx">I’d love to. Thursday works great!</span></span></div>
         </div>
       </div>
     </div>
 
     <article class="wrap feature">
-      <div class="feature__text fade-up"><h3 class="feature__t">Remembers the Little Things</h3><p class="feature__b">Meeting context and what matters to them.</p><p class="feature__note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17" stroke="currentColor" stroke-width="1.8"/><path d="M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Syncs with Apple Calendar or Google Calendar, so every meeting is saved with the people who were there.</span></p></div>
+      <div class="feature__text fade-up"><h3 class="feature__t">Remembers the Little Things</h3><p class="feature__b">Meeting context and what matters to them.</p><div class="cal" aria-hidden="true"><div class="cal__week"><span class="cal__day" style="--i:0">Mon<b>25</b></span><span class="cal__day" style="--i:1">Tue<b>26</b></span><span class="cal__day" style="--i:2">Wed<b>27</b></span><span class="cal__day cal__day--on" style="--i:3">Thu<b>28</b></span><span class="cal__day" style="--i:4">Fri<b>29</b></span></div><div class="cal__ev"><span class="cal__what">Call With Camila<small>10:00 AM</small></span><span class="cal__who"><img src="assets/people/camila.jpg" alt="" width="48" height="48" decoding="async"><img src="assets/people/adaeze.jpg" alt="" width="48" height="48" decoding="async"></span></div></div><p class="feature__note">Syncs with Apple Calendar or Google Calendar, so every meeting is saved with the people who were there.</p></div>
       <div class="feature__phone fade-up" style="--d:120ms"><div class="phone" data-demo="interaction" role="img" aria-label="The Relivance app showing a professional mixer: who was there, and a follow-up list where people are checked off once you followed up."><div class="phone__clip"></div></div></div>
     </article>
 
@@ -585,6 +621,29 @@
   document.querySelectorAll('.reveal, .fade-up, .quotes-wrap').forEach((el) => revealIO.observe(el));
   requestAnimationFrame(() => requestAnimationFrame(() => document.querySelector('.hero').classList.add('in')));
   setTimeout(() => document.querySelectorAll('.hero, .reveal, .fade-up').forEach((el) => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) el.classList.add('in'); }), 1200);
+
+  /* ---------- Moment messages: every bubble is only as wide as its text ---------- */
+  document.querySelectorAll('.moment__msgs').forEach((box) => {
+    const bubbles = [...box.querySelectorAll('.bub')];
+    const fit = () => bubbles.forEach((b) => {
+      b.style.width = '';
+      if (!b.offsetWidth) return;
+      /* Narrowest width that keeps the same number of lines and cuts nothing off */
+      const tall = b.offsetHeight, max = b.offsetWidth;
+      let wide = max, narrow = 0;
+      while (wide - narrow > 1) { const w = Math.floor((wide + narrow) / 2); b.style.width = `${w}px`; if (b.offsetHeight <= tall && b.scrollWidth <= b.clientWidth) wide = w; else narrow = w; }
+      b.style.width = wide < max ? `${wide}px` : '';
+    });
+    fit();
+    if (document.fonts) document.fonts.ready.then(fit);
+    new ResizeObserver(fit).observe(box);
+  });
+
+  /* ---------- Calendar: plays once it is on screen ---------- */
+  document.querySelectorAll('.cal').forEach((c) => {
+    if (!motionOK()) return;
+    new IntersectionObserver((es, io) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); c.classList.add('in'); } }, { rootMargin: '0px 0px -10% 0px', threshold: 0.6 }).observe(c);
+  });
 
   /* ---------- Moment messages ---------- */
   document.querySelectorAll('.moment__msgs').forEach((box) => {
