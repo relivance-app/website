@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["U6RQXNSW6K.app.relivance"],
+        "components": [{ "/": "/c/*", "comment": "A card's QR code" }]
+      }
+    ]
+  },
+  "appclips": {
+    "apps": ["U6RQXNSW6K.app.relivance.Clip"]
+  }
+}
