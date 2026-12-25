@@ -72,10 +72,8 @@
   .motion .fade-up { opacity: 0; transform: translateY(28px); transition: opacity 800ms var(--ease-out), transform 1000ms cubic-bezier(.16,1,.3,1); transition-delay: var(--d, 0ms); }
   .motion .fade-up.in { opacity: 1; transform: none; }
 
-  /* ---------- Hero: the living network ---------- */
+  /* ---------- Hero ---------- */
   .hero { position: relative; display: grid; place-items: center; text-align: center; overflow: hidden; isolation: isolate; }
-  .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
-  .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(60% 50% at 50% 50%, color-mix(in srgb, var(--bg) 90%, transparent) 0%, color-mix(in srgb, var(--bg) 55%, transparent) 55%, transparent 100%), linear-gradient(to bottom, transparent 70%, var(--bg)); }
   .hero__inner { display: grid; justify-items: center; gap: var(--space-8); padding: calc(var(--nav-height) + clamp(72px, 14vh, 150px)) var(--space-6) var(--sec-half); max-width: 1040px; }
   .hero .lede { max-width: 33em; }
   .motion .hero .lede, .motion .hero__cta { transition: opacity 800ms var(--ease-out), transform 900ms cubic-bezier(.16,1,.3,1); }
@@ -84,21 +82,63 @@
 
   /* ---------- Features ---------- */
   .story__intro { padding-block: var(--sec-half); }
-  /* Relivance-blue card: brand blue at the top, deepening so white text keeps its contrast where the subtitle sits */
-  .story-card { border-radius: 40px; padding: clamp(56px, 8vw, 104px) clamp(24px, 5vw, 72px); display: grid; gap: var(--space-6); justify-items: center; text-align: center; color: #fff;
-    background: linear-gradient(180deg, #5997df 0%, #4886d2 50%, #2f6bc0 100%);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 28px 60px -30px rgba(47,107,192,0.6); }
-  :root[data-theme="dark"] .story-card { box-shadow: inset 0 1px 0 rgba(255,255,255,0.18); }
-  .story-card .title { color: #fff; max-width: 12em; }
-  .story-card .lede { color: #fff; font-weight: 500; font-size: clamp(20px, 2vw, 26px); max-width: 26em; text-wrap: balance; }
+  /* One kind message, and what it opened up. The user is on the right in blue, the contact on the left in gray */
+  .moment { display: grid; justify-items: center; gap: var(--space-4); text-align: center; }
+  .moment__t { margin: 0; font: 700 clamp(40px, 5.2vw, 68px)/1.02 var(--font-sans); letter-spacing: -0.04em; max-width: 9.6em; text-wrap: balance; }
+  .moment__msgs { display: grid; gap: 14px; width: 100%; max-width: 684px; margin-top: var(--space-8); }
+  .line { display: flex; align-items: flex-end; gap: 12px; max-width: 100%; justify-self: start; }
+  .line--you { flex-direction: row-reverse; justify-self: end; }
+  .line__av { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; flex: none; }
+  .bub { box-sizing: border-box; padding: .62em 1.05em .66em; border-radius: 1.35em 1.35em 1.35em .35em; background: var(--surface); color: var(--ink); font: 500 1.1875rem/1.36 var(--font-sans); text-align: left; max-width: 24.6em; text-wrap: pretty; }
+  .line--you .bub { border-radius: 1.35em 1.35em .35em 1.35em; background: #3b76c8; color: #fff; }
+  @media (max-width: 899px) { .moment__msgs { max-width: 460px; } .line__av { width: 44px; height: 44px; } .line { gap: 8px; } .bub { font-size: 1rem; max-width: 18.1em; padding-inline: .85em; } }
+  /* The script measures these widths, so they must change at once */
+  @media (prefers-reduced-motion: reduce) { .moment .bub { transition: none !important; } }
+  .dots { display: none; }
+  /* Arrival, like a live chat: the contact's dots appear, then the bubble opens into the reply. After that, scrolling moves the messages softly (script: Moment messages) */
+  .motion .moment__msgs > * { opacity: 0; will-change: transform; }
+  .motion .moment__msgs > * { translate: 0 26px; transition: opacity 280ms ease, translate 720ms cubic-bezier(.3,1.3,.5,1); }
+  .motion .moment__msgs > :nth-child(1) { transition-delay: 100ms; } .motion .moment__msgs > :nth-child(2) { transition-delay: 1000ms; } .motion .moment__msgs > :nth-child(3) { transition-delay: 3700ms; }
+  .motion .moment__msgs .line--them .bub { position: relative; clip-path: inset(calc(100% - 48px) calc(100% - 82px) 0px 0px round 24px 24px 24px 7px); transition: clip-path 700ms cubic-bezier(.22,1,.36,1) 2500ms; }
+  .motion .moment__msgs.in .line--them .bub { clip-path: inset(0px 0px 0px 0px round 25px 25px 25px 7px); }
+  .motion .moment__msgs .line--them .tx { opacity: 0; transition: opacity 420ms ease 2680ms; } .motion .moment__msgs.in .line--them .tx { opacity: 1; }
+  .motion .moment__msgs .dots { position: absolute; left: 0; bottom: 0; width: 82px; height: 48px; display: flex; align-items: center; justify-content: center; gap: 6px; transition: opacity 180ms ease 2460ms; } .motion .moment__msgs.in .dots { opacity: 0; }
+  .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--ink-muted); opacity: .35; }
+  .motion .moment__msgs.in .dots i { animation: dots 1000ms ease-in-out 1000ms 2; } .dots i:nth-child(2) { animation-delay: 1150ms !important; } .dots i:nth-child(3) { animation-delay: 1300ms !important; }
+  @keyframes dots { 0%, 60%, 100% { opacity: .35; translate: 0 0; } 30% { opacity: 1; translate: 0 -4px; } }
+  .motion .moment__msgs.in > * { opacity: 1; translate: 0 0; }
   .feature { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(48px, 8vw, 128px); padding-block: var(--sec-half); }
   .feature--flip .feature__text { order: 2; }
   .feature__text { display: grid; gap: var(--space-4); max-width: 520px; }
   .feature__t { font: 700 clamp(36px, 4.6vw, 64px)/1.02 var(--font-sans); letter-spacing: -0.035em; margin: 0; text-wrap: balance; }
   .feature__b { font: 400 clamp(19px, 1.8vw, 24px)/1.45 var(--font-sans); color: var(--ink-muted); margin: 0; max-width: 22em; text-wrap: pretty; }
-  .feature__note { display: flex; gap: 10px; align-items: flex-start; max-width: 25em; margin: var(--space-6) 0 0; padding: 14px 16px; border-radius: 18px; background: var(--surface); font: 400 15px/1.45 var(--font-sans); color: var(--ink-muted); text-align: left; }
-  .feature__note svg { width: 20px; height: 20px; flex: none; margin-top: 1px; color: var(--brand); }
-  @media (max-width: 860px) { .feature__note { margin-inline: auto; } }
+  /* The meeting lands on its day, then the people join it */
+  .cal { width: 100%; max-width: 400px; margin-top: var(--space-6); font-family: var(--font-sans); }
+  .cal__week { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .cal__day { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 6px; font-weight: 500; font-size: .875rem; line-height: 1.2; color: var(--ink-muted); }
+  .cal__day b { position: relative; z-index: 0; display: grid; place-items: center; width: min(2.6em, 100%); aspect-ratio: 1; font-weight: 500; font-size: 1.1875rem; color: var(--ink); }
+  .cal__day--on b { color: #fff; }
+  .cal__day--on b::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: #3b76c8; }
+  .cal__ev { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding: 12px 14px 12px 20px; border-radius: 24px; background: #3b76c8; color: #fff; text-align: left; transform-origin: 70% 0; }
+  .cal__ev::before { content: ""; position: absolute; left: 70%; top: -6px; width: 16px; height: 16px; margin-left: -8px; border-radius: 4px; background: inherit; transform: rotate(45deg); }
+  .cal__what { position: relative; min-width: 0; display: grid; gap: 1px; font: 500 1.1875rem/1.3 var(--font-sans); }
+  .cal__what small { font-weight: 400; font-size: .9375rem; }
+  .cal__who { position: relative; display: flex; flex: none; }
+  .cal__who img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px #3b76c8; }
+  .cal__who img + img { margin-left: -10px; }
+  .feature__note { max-width: 24em; margin: var(--space-2) 0 0; font: 400 1.0625rem/1.45 var(--font-sans); color: var(--ink-muted); text-wrap: pretty; }
+  .motion .cal__day { opacity: 0; translate: 0 10px; transition: opacity 400ms ease, translate 600ms cubic-bezier(.22,1,.36,1); transition-delay: calc(var(--i) * 70ms); }
+  .motion .cal__day--on b { color: var(--ink); transition: color 250ms ease 750ms; }
+  .motion .cal__day--on b::before { scale: 0; transition: scale 600ms cubic-bezier(.3,1.4,.5,1) 700ms; }
+  .motion .cal__ev { opacity: 0; scale: .5; translate: 0 -18px; transition: opacity 250ms ease 1150ms, scale 650ms cubic-bezier(.3,1.25,.5,1) 1150ms, translate 650ms cubic-bezier(.22,1,.36,1) 1150ms; }
+  .motion .cal__who img { opacity: 0; translate: 0 -46px; }
+  .motion .cal.in .cal__day { opacity: 1; translate: 0 0; }
+  .motion .cal.in .cal__day--on b { color: #fff; }
+  .motion .cal.in .cal__day--on b::before { scale: 1; }
+  .motion .cal.in .cal__ev { opacity: 1; scale: 1; translate: 0 0; }
+  .motion .cal.in .cal__who img { animation: cal-join 720ms cubic-bezier(.3,.1,.3,1) 1750ms both; }
+  .motion .cal.in .cal__who img + img { animation-delay: 2050ms; }
+  @keyframes cal-join { 0% { opacity: 0; translate: 0 -46px; } 45% { opacity: 1; translate: 0 3px; } 70% { translate: 0 -5px; } 100% { opacity: 1; translate: 0 0; } }
   .feature__phone { position: relative; display: grid; place-items: center; }
   .feature__phone::before { content: ""; position: absolute; width: 150%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(var(--glow), 0.16), transparent 62%); z-index: -1; pointer-events: none; }
   @media (max-width: 860px) {
@@ -469,7 +509,6 @@
 <main id="top">
 
   <section class="hero" aria-labelledby="hero-title">
-    <canvas id="net" aria-hidden="true"></canvas>
     <div class="hero__inner">
       <h1 id="hero-title" class="display reveal" data-split>Your Network Is Bigger Than Your Memory.</h1>
       <p class="lede">Turn first impressions into lasting relationships.</p>
@@ -481,14 +520,18 @@
 
   <section class="features" aria-labelledby="story-title">
     <div class="wrap story__intro">
-      <div class="story-card fade-up">
-        <h2 id="story-title" class="title reveal" data-split>Never Miss a Moment to Connect.</h2>
-        <p class="lede fade-up" style="--d:250ms">Be intentional with every relationship, before it goes stale.</p>
+      <div class="moment">
+        <h2 id="story-title" class="moment__t reveal" data-split>Never Miss a Moment to Connect.</h2>
+        <div class="moment__msgs" aria-hidden="true">
+          <div class="line line--you"><img class="line__av" src="assets/people/adaeze.jpg" alt="" width="60" height="60" decoding="async"><span class="bub"><span class="tx">Hey Camila, hope you’ve been well! Good luck with the launch tomorrow.</span></span></div>
+          <div class="line line--them"><img class="line__av" src="assets/people/camila.jpg" alt="" width="60" height="60" decoding="async"><span class="bub"><span class="tx">Thank you, that means a lot! We actually just had an opening. Are you free to jump on a call on Thursday?</span><span class="dots"><i></i><i></i><i></i></span></span></div>
+          <div class="line line--you"><img class="line__av" src="assets/people/adaeze.jpg" alt="" width="60" height="60" decoding="async"><span class="bub"><span class="tx">I’d love to. Thursday works great!</span></span></div>
+        </div>
       </div>
     </div>
 
     <article class="wrap feature">
-      <div class="feature__text fade-up"><h3 class="feature__t">Remembers the Little Things</h3><p class="feature__b">Meeting context and what matters to them.</p><p class="feature__note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17" stroke="currentColor" stroke-width="1.8"/><path d="M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Syncs with Apple Calendar or Google Calendar, so every meeting is saved with the people who were there.</span></p></div>
+      <div class="feature__text fade-up"><h3 class="feature__t">Remembers the Little Things</h3><p class="feature__b">Meeting context and what matters to them.</p><div class="cal" aria-hidden="true"><div class="cal__week"><span class="cal__day" style="--i:0">Mon<b>25</b></span><span class="cal__day" style="--i:1">Tue<b>26</b></span><span class="cal__day" style="--i:2">Wed<b>27</b></span><span class="cal__day cal__day--on" style="--i:3">Thu<b>28</b></span><span class="cal__day" style="--i:4">Fri<b>29</b></span></div><div class="cal__ev"><span class="cal__what">Call With Camila<small>10:00 AM</small></span><span class="cal__who"><img src="assets/people/camila.jpg" alt="" width="48" height="48" decoding="async"><img src="assets/people/adaeze.jpg" alt="" width="48" height="48" decoding="async"></span></div></div><p class="feature__note">Syncs with Apple Calendar or Google Calendar, so every meeting is saved with the people who were there.</p></div>
       <div class="feature__phone fade-up" style="--d:120ms"><div class="phone" data-demo="interaction" role="img" aria-label="The Relivance app showing a professional mixer: who was there, and a follow-up list where people are checked off once you followed up."><div class="phone__clip"></div></div></div>
     </article>
 
@@ -579,109 +622,59 @@
   requestAnimationFrame(() => requestAnimationFrame(() => document.querySelector('.hero').classList.add('in')));
   setTimeout(() => document.querySelectorAll('.hero, .reveal, .fade-up').forEach((el) => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) el.classList.add('in'); }), 1200);
 
-  /* ---------- Hero network ---------- */
-  (() => {
-    const cv = document.getElementById('net');
-    const ctx = cv.getContext('2d');
-    const names = ['Maya','Jonah','Anna','Leo','Sofia','Imani','Danny','Ben','Jasmine','Priya','Marcus','Chloe','Theo','Nina','Omar','Grace','Elena','Sam','Ava','Luca','Zoe','Kai','Rosa','Daniel','Mei','Isaac','Lena','Noah','Hana','Ezra','Clara','Mateo','Iris','Felix','Nora','Jude','Tess','Ravi','Ada','Milo','Sadie','Andre','Lucia','Owen','Yara','Eli','June','Rafael','Talia','Kofi','Vera','Jonas','Amara','Wes','Lila','Hugo'];
-    let zones = [];
-    // Keep-out zones: every line of hero text plus a buffer; names, dots and lines fade out before they reach it.
-    const PAD = 6, FADE = 14;
-    const measure = () => {
-      const c = cv.getBoundingClientRect();
-      zones = [];
-      document.querySelectorAll('.hero__inner h1, .hero__inner .lede, .hero__cta .rv-btn').forEach((el) => {
-        const rg = document.createRange(); rg.selectNodeContents(el);
-        const rs = el.matches('.rv-btn') ? [el.getBoundingClientRect()] : [...rg.getClientRects()];
-        rs.forEach((r) => { if (r.width && r.height) zones.push([r.left - c.left, r.top - c.top, r.right - c.left, r.bottom - c.top]); });
-      });
+  /* ---------- Moment messages: every bubble is only as wide as its text ---------- */
+  document.querySelectorAll('.moment__msgs').forEach((box) => {
+    const bubbles = [...box.querySelectorAll('.bub')];
+    const fit = () => bubbles.forEach((b) => {
+      b.style.width = '';
+      if (!b.offsetWidth) return;
+      /* Narrowest width that keeps the same number of lines and cuts nothing off */
+      const tall = b.offsetHeight, max = b.offsetWidth;
+      let wide = max, narrow = 0;
+      while (wide - narrow > 1) { const w = Math.floor((wide + narrow) / 2); b.style.width = `${w}px`; if (b.offsetHeight <= tall && b.scrollWidth <= b.clientWidth) wide = w; else narrow = w; }
+      b.style.width = wide < max ? `${wide}px` : '';
+    });
+    fit();
+    if (document.fonts) document.fonts.ready.then(fit);
+    new ResizeObserver(fit).observe(box);
+  });
+
+  /* ---------- Calendar: plays once it is on screen ---------- */
+  document.querySelectorAll('.cal').forEach((c) => {
+    if (!motionOK()) return;
+    new IntersectionObserver((es, io) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); c.classList.add('in'); } }, { rootMargin: '0px 0px -10% 0px', threshold: 0.6 }).observe(c);
+  });
+
+  /* ---------- Moment messages ---------- */
+  document.querySelectorAll('.moment__msgs').forEach((box) => {
+    if (!motionOK()) return;
+    const msgs = [...box.children];
+    new IntersectionObserver((es, io) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); box.classList.add('in'); } }, { rootMargin: '0px 0px -14% 0px', threshold: 0.3 }).observe(box);
+
+    /* Each message drifts sideways by its own amount as the page moves, trails the scroll a little and settles. Centered on screen, every one sits exactly in its place */
+    const DRIFT = [52, -60, 42], TRAIL = [1, 0.72, 0.45];
+    const clamp = (v, m) => Math.max(-m, Math.min(m, v));
+    const place = () => { const r = box.parentElement.getBoundingClientRect(); return clamp((r.bottom - box.offsetHeight / 2 - innerHeight / 2) / innerHeight, 1); };
+    let raf = 0, last = 0, near = false, pos = place(), y = scrollY, trail = 0;
+    const paint = (t) => {
+      const dt = Math.min(64, last ? t - last : 16); last = t;
+      const ease = (ms) => 1 - Math.exp(-dt / ms);
+      const goal = place();
+      pos += (goal - pos) * ease(220);
+      y += (scrollY - y) * ease(200);
+      const pull = clamp((scrollY - y) * 0.12, 20);
+      trail += (pull - trail) * ease(110);
+      const side = innerWidth >= 900 ? 1 : 0.22;
+      msgs.forEach((m, i) => { m.style.transform = `translate3d(${(pos * DRIFT[i] * side).toFixed(2)}px, ${(trail * TRAIL[i]).toFixed(2)}px, 0) rotate(${(trail * TRAIL[i] * 0.05).toFixed(3)}deg)`; });
+      const still = Math.abs(goal - pos) < 0.0005 && Math.abs(scrollY - y) < 0.3 && Math.abs(trail) < 0.03;
+      raf = near && !still ? requestAnimationFrame(paint) : 0;
+      if (!raf) last = 0;
     };
-    const clear = (x, y) => {
-      let v = 1;
-      for (const [l, t, r, b] of zones) {
-        const d = Math.hypot(Math.max(l - x, 0, x - r), Math.max(t - y, 0, y - b));
-        if (d < PAD + FADE) v = Math.min(v, Math.max(0, (d - PAD) / FADE));
-        if (!v) return 0;
-      }
-      return v;
-    };
-    let W = 0, H = 0, nodes = [], pulses = [], raf = 0, t0 = performance.now(), lastPulse = 0, mx = 0, my = 0, visible = true;
-    const ink = () => (root.dataset.theme === 'dark' ? '220,222,227' : '29,31,39');
-    const amp = () => (root.dataset.theme === 'dark' ? 1 : 1.5);
-    const LINK = () => Math.min(190, Math.max(130, W / 8));
-    const resize = () => {
-      const dpr = Math.min(2, devicePixelRatio || 1);
-      W = cv.clientWidth; H = cv.clientHeight;
-      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = W < 700 ? 30 : 56;
-      nodes = Array.from({ length: n }, (_, i) => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - 0.5) * 0.18, vy: (Math.random() - 0.5) * 0.18, name: names[i % names.length], born: i * 55 + Math.random() * 300, glow: 0, z: 0.6 + Math.random() * 0.4 }));
-    };
-    const draw = (now, still) => {
-      const t = still ? 1e9 : now - t0, I = ink(), A = amp();
-      ctx.clearRect(0, 0, W, H);
-      const px = (mx - W / 2) * 0.012, py = (my - H / 2) * 0.012;
-      if (!still) nodes.forEach((n) => { n.x += n.vx; n.y += n.vy; if (n.x < -20) n.x = W + 20; if (n.x > W + 20) n.x = -20; if (n.y < -20) n.y = H + 20; if (n.y > H + 20) n.y = -20; n.glow *= 0.965; });
-      const es = [], L = LINK();
-      for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) { const a = nodes[i], b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y); if (d < L) es.push([a, b, 1 - d / L]); }
-      for (const [a, b, s] of es) {
-        const k = Math.min(Math.min(1, Math.max(0, (t - a.born) / 900)), Math.min(1, Math.max(0, (t - b.born) / 900))) * s;
-        if (k <= 0) continue;
-        const ax = a.x + px * a.z, ay = a.y + py * a.z, bx = b.x + px * b.z, by = b.y + py * b.z;
-        const v = Math.min(clear(ax, ay), clear(bx, by), clear((ax + bx) / 2, (ay + by) / 2), clear(ax * 0.75 + bx * 0.25, ay * 0.75 + by * 0.25), clear(ax * 0.25 + bx * 0.75, ay * 0.25 + by * 0.75));
-        if (v <= 0) continue;
-        ctx.globalAlpha = v;
-        const g = Math.max(a.glow, b.glow);
-        ctx.strokeStyle = g > 0.05 ? `rgba(89,151,223,${0.14 + 0.5 * g * s})` : `rgba(${I},${0.10 * k * A})`;
-        ctx.lineWidth = g > 0.05 ? 1.2 : 0.8;
-        ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
-      }
-      ctx.globalAlpha = 1;
-      ctx.font = '500 12px Roboto, -apple-system, sans-serif'; ctx.textBaseline = 'middle';
-      for (const n of nodes) {
-        const k = Math.min(1, Math.max(0, (t - n.born) / 900)); if (k <= 0) continue;
-        const x = n.x + px * n.z, y = n.y + py * n.z;
-        if (n.w === undefined) n.w = ctx.measureText(n.name).width;
-        const vd = clear(x, y), vl = Math.min(vd, clear(x + 8 + n.w / 2, y), clear(x + 8 + n.w, y));
-        if (vd <= 0 && vl <= 0) continue;
-        ctx.globalAlpha = vd;
-        if (n.glow > 0.03) { ctx.fillStyle = `rgba(89,151,223,${0.22 * n.glow})`; ctx.beginPath(); ctx.arc(x, y, 6 + 18 * n.glow, 0, Math.PI * 2); ctx.fill(); }
-        ctx.fillStyle = n.glow > 0.05 ? `rgba(89,151,223,${0.6 + 0.4 * n.glow})` : `rgba(${I},${0.5 * k * n.z * A})`;
-        ctx.beginPath(); ctx.arc(x, y, 2.2 * n.z + 1.6 * n.glow, 0, Math.PI * 2); ctx.fill();
-        ctx.globalAlpha = vl;
-        ctx.fillStyle = n.glow > 0.05 ? `rgba(89,151,223,${0.45 + 0.55 * n.glow})` : `rgba(${I},${0.26 * k * n.z * A})`;
-        ctx.fillText(n.name, x + 8, y);
-      }
-      ctx.globalAlpha = 1;
-      if (!still) {
-        if (now - lastPulse > 650 && es.length) { lastPulse = now; const [a, b] = es[(Math.random() * es.length) | 0]; if (t > Math.max(a.born, b.born) + 900) { pulses.push({ a, b, p: 0 }); a.glow = Math.max(a.glow, 0.8); } }
-        pulses = pulses.filter((q) => q.p < 1);
-        for (const q of pulses) {
-          q.p += 0.012;
-          const e = q.p < 0.5 ? 2 * q.p * q.p : 1 - Math.pow(-2 * q.p + 2, 2) / 2;
-          const x = q.a.x + (q.b.x - q.a.x) * e + px * q.a.z, y = q.a.y + (q.b.y - q.a.y) * e + py * q.a.z;
-          ctx.globalAlpha = Math.min(clear(x, y), clear(q.a.x + px * q.a.z, q.a.y + py * q.a.z));
-          ctx.strokeStyle = 'rgba(89,151,223,0.7)'; ctx.lineWidth = 1.4;
-          ctx.beginPath(); ctx.moveTo(q.a.x + px * q.a.z, q.a.y + py * q.a.z); ctx.lineTo(x, y); ctx.stroke();
-          const grd = ctx.createRadialGradient(x, y, 0, x, y, 14); grd.addColorStop(0, 'rgba(120,175,240,0.95)'); grd.addColorStop(1, 'rgba(89,151,223,0)');
-          ctx.fillStyle = grd; ctx.beginPath(); ctx.arc(x, y, 14, 0, Math.PI * 2); ctx.fill();
-          if (q.p >= 0.99) q.b.glow = 1;
-        }
-        ctx.globalAlpha = 1;
-      }
-    };
-    const loop = (now) => { draw(now, false); raf = requestAnimationFrame(loop); };
-    const sync = () => { cancelAnimationFrame(raf); if (motionOK() && visible && !document.hidden) raf = requestAnimationFrame(loop); else draw(performance.now(), true); };
-    new IntersectionObserver((es) => { visible = es[0].isIntersecting; sync(); }).observe(cv);
-    document.addEventListener('visibilitychange', sync);
-    new MutationObserver(() => { if (!motionOK()) draw(performance.now(), true); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-    addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; }, { passive: true });
-    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { resize(); measure(); sync(); }, 150); });
-    mx = innerWidth / 2; my = innerHeight / 2;
-    resize(); measure(); sync();
-    // Re-measure once the font has loaded and the headline has settled into place.
-    document.fonts.ready.then(() => { measure(); sync(); });
-    setTimeout(() => { measure(); sync(); }, 1800);
-  })();
+    const wake = () => { if (near && !raf) raf = requestAnimationFrame(paint); };
+    new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near) { pos = place(); y = scrollY; wake(); } }, { rootMargin: '25% 0px' }).observe(box.parentElement);
+    addEventListener('scroll', wake, { passive: true });
+    addEventListener('resize', wake);
+  });
 
   /* ================= App screens ================= */
   const S = (vb, body) => `<svg viewBox="${vb}" aria-hidden="true">${body}</svg>`;
