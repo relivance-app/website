@@ -42,7 +42,7 @@
     <main>
       <div class="wrap doc-hero">
         <h1 class="doc-title">Privacy Policy</h1>
-        <p class="doc-meta">Effective: <time datetime="2026-12-23">December 23, 2026</time></p>
+        <p class="doc-meta">Effective: <time datetime="2026-12-24">December 24, 2026</time></p>
         <p class="doc-intro">
           Relivance helps users organise professional relationships,
           contacts, interactions, goals, tasks, and AI-assisted
@@ -71,6 +71,7 @@
               <li><a href="#statistics-and-optional-product-analytics"><span>8A</span>Statistics and Optional Product Analytics</a></li>
               <li><a href="#third-party-sub-processors"><span>9</span>Third-Party Sub-Processors</a></li>
               <li><a href="#how-ai-processing-works"><span>10</span>How AI Processing Works</a></li>
+              <li><a href="#connecting-your-own-ai-assistant"><span>10A</span>Connecting Your Own AI Assistant</a></li>
               <li><a href="#google-user-data-limited-use"><span>11</span>Google User Data — Limited Use</a></li>
               <li><a href="#third-party-contact-data"><span>12</span>If Someone Has Saved Your Details in Relivance</a></li>
               <li><a href="#international-data-transfers"><span>13</span>International Data Transfers</a></li>
@@ -704,6 +705,12 @@
         <h3>App sub-processors:</h3>
         <ul>
           <li>
+            <strong>Cloudflare, Inc.</strong> — only if you connect your
+            own AI assistant: runs the sign-in and passes requests and
+            answers between your assistant and Relivance. See
+            Section 10A.
+          </li>
+          <li>
             <strong>Supabase Pte. Ltd</strong> (Singapore; Relivance
             project hosted in Central EU / Frankfurt, Germany) — primary
             backend infrastructure: PostgreSQL database, authentication,
@@ -862,6 +869,89 @@
         </p>
       </section>
 
+      <section class="doc-section" id="connecting-your-own-ai-assistant">
+        <h2>10A. Connecting Your Own AI Assistant</h2>
+        <p>
+          You can connect your own AI assistant (currently Claude) to
+          your Relivance account. Nothing is shared this way until you
+          connect it and sign in. We process this data to provide the
+          connection you asked for (Art. 6(1)(b) GDPR).
+        </p>
+        <p>
+          <strong>What your assistant receives.</strong> When your
+          assistant asks Relivance for something, we send it the data
+          for that request. This can be your first name; the names,
+          jobs, education, cities, birthdays, circles and relationships
+          of people you saved, and when you last met; your reminders and
+          goals; and your meetings, with their title, time, place,
+          participants, notes and recaps. To prepare you for a meeting
+          or find people who can help with a goal, it can also receive
+          the notes on people’s profiles and, as far as you allow it in
+          the App’s AI Features settings, saved facts about them. This
+          includes information about people who are not Relivance users.
+          We do not send the phone numbers, email addresses, postal
+          addresses or photos saved for your contacts, or the messages
+          you logged or imported. Notes, reminders and other text you
+          wrote may still contain such details.
+        </p>
+        <p>
+          <strong>What your assistant can save.</strong> It can add and
+          change people and their details, including phone numbers, email
+          addresses, notes and photos, and your circles, relationships,
+          reminders, goals, meetings, messages and recaps. We store this
+          in your account like anything you enter yourself. For a photo,
+          our server fetches the picture from the web address your
+          assistant sends. The App lists these changes so you can undo
+          them.
+        </p>
+        <p>
+          <strong>Your assistant’s provider.</strong> The provider of
+          your assistant (for Claude, Anthropic) processes what the
+          assistant receives under your own agreement with that provider,
+          not on our behalf. Its terms and your settings there decide how
+          long it keeps this data and whether it uses it to train AI
+          models. This is separate from our own use of Anthropic
+          described in Sections 9 and 10. We do not receive your
+          conversation with the assistant, only the requests it sends us.
+        </p>
+        <p>
+          <strong>What we store about the connection.</strong> In our
+          Supabase project in Frankfurt, Germany, we store which
+          assistant is connected, what it may do, when it was connected
+          and last used, and when and why the connection ended; which
+          functions it used and when; how many requests and changes it
+          made and, for a daily limit, which people it was shown that
+          day; and each change it made, with the content before and
+          after, so it can be undone. We do not keep a record of what it
+          searched for.
+        </p>
+        <p>
+          <strong>Sign-in and transfer.</strong> Cloudflare delivers the
+          sign-in page and passes requests and answers between your
+          assistant and Relivance. When you sign in, it processes your
+          email address and sign-in code, or Apple’s confirmation, and
+          your IP address, which is used to limit sign-in attempts. We
+          store the connection’s keys there only in encrypted or hashed
+          form, and we do not store or log the content of requests or
+          answers there. Our log entries contain the type of action, its
+          result and a code for the connection. The sign-in page uses
+          only the cookies and browser storage needed to sign you in, not
+          for tracking. Cloudflare and your assistant’s provider may
+          process data outside the EU.
+        </p>
+        <p>
+          <strong>Disconnecting.</strong> You can disconnect your
+          assistant at any time in the App (Settings → Integrations →
+          Claude). It then can no longer reach your Relivance account.
+          The connection also ends when you request deletion of your
+          account. What your assistant has already received stays with its
+          provider, and what it saved in Relivance stays in your account
+          until you delete it. Section 15 explains how long we keep the
+          connection’s records. For questions or requests, write to
+          <a href="mailto:privacy@relivance.app">privacy@relivance.app</a>.
+        </p>
+      </section>
+
       <section class="doc-section" id="google-user-data-limited-use">
         <h2>11. Google User Data — Limited Use</h2>
         <p>
@@ -889,6 +979,12 @@
             content may be sent to our AI provider only to produce the
             feature you asked for (see Section 10). It is never used to
             train AI models.
+          </li>
+          <li>
+            If you connect your own AI assistant, it can also receive
+            meetings imported from Google Calendar. Its provider then
+            processes them under your own agreement with that provider
+            (see Section 10A).
           </li>
           <li>We do not sell Google user data.</li>
           <li>
@@ -933,6 +1029,8 @@
           includes a score for how recently they were in touch. The
           providers in Section 9 process the data for us. We keep it
           until the user deletes it or closes their account.
+          If the user connects their own AI assistant, its provider can
+          also receive details about you (Section 10A).
         </p>
         <p>
           You can ask what we hold, have it corrected or deleted,
@@ -1074,6 +1172,15 @@
           <li>
             <strong>Details shared back without Relivance:</strong> until
             they are added to the person’s contacts, at most 30 days.
+          </li>
+          <li>
+            <strong>Your own AI assistant:</strong> we keep the records of
+            the connection and its changes (Section 10A) until your
+            account is deleted. Entries about which functions it used are
+            deleted after 90 days while you keep using it; those left when
+            you stop stay until your account is deleted. Its keys at
+            Cloudflare stop working when you disconnect and are deleted
+            within 90 days.
           </li>
           <li>
             <strong>Account-deletion grace period:</strong> when you
