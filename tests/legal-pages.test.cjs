@@ -17,7 +17,7 @@ for (const page of ['privacy', 'terms']) {
   });
 }
 
-for (const page of ['privacy', 'terms', 'impressum']) {
+for (const page of ['privacy', 'terms', 'impressum', 'contact']) {
   const html = readFileSync(join(__dirname, '..', page, 'index.html'), 'utf8');
 
   test(`${page}: uses the landing page's design files`, () => {
@@ -25,3 +25,7 @@ for (const page of ['privacy', 'terms', 'impressum']) {
     assert.ok(!html.includes('/styles.css'));
   });
 }
+
+test('impressum: links the contact form', () => {
+  assert.ok(readFileSync(join(__dirname, '..', 'impressum', 'index.html'), 'utf8').includes('href="/contact/"'));
+});
