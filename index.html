@@ -702,6 +702,20 @@
   @keyframes sc-sway { from { transform: rotate(-.8deg); } to { transform: rotate(1deg); } }
   @keyframes sc-steam { 0% { opacity: 0; stroke-dashoffset: .4; } 30% { opacity: .85; } 100% { opacity: 0; stroke-dashoffset: -.8; } }
   @keyframes sc-fall { 0% { opacity: 0; transform: translate(0, 0) rotate(0); } 5% { opacity: 1; } 28% { transform: translate(-380%, 420%) rotate(130deg); } 52% { transform: translate(-260%, 900%) rotate(210deg); } 78% { opacity: 1; } 90%, 100% { opacity: 0; transform: translate(-760%, 1650%) rotate(420deg); } }
+  /* The café follows the year: the flowers are bigger outside the holiday weeks, the string lights belong to those weeks only, and each season has its own thing in the air */
+  .scene[data-season] .sc-flowers { left:39.391% !important;top:40.470% !important;width:12.967% !important; aspect-ratio: 213/197 !important; transform-origin: 50.4% 89%; } .scene[data-season] .sc-bulbs { display: none; }
+  .scene[data-season="winter"] .sc-leaf, .scene[data-season="summer"] .sc-leaf { display: none; }
+  .scene[data-season="spring"] .sc-leaf { width: 1.15%; } :root[data-theme="dark"] .scene[data-season="spring"] .sc-leaf { filter: brightness(.8) saturate(.75) hue-rotate(-18deg); }
+  .sc-air { position: absolute; overflow: hidden; } .sc-air i { position: absolute; display: block; opacity: 0; will-change: transform; }
+  .sc-air b { display: block; border-radius: 50%; background: #fff; width: 100%; aspect-ratio: 1; }
+  .sc-snow i { top: -3%; height: 106%; } .motion .sc-snow i { opacity: var(--o); animation: sc-snow var(--t) linear var(--w) infinite; } .motion .sc-snow b { animation: sc-drift var(--u) ease-in-out var(--w) infinite alternate; }
+  .motion .sc-motes i { animation: sc-mote var(--t) ease-in-out var(--w) infinite; } .sc-motes b { background: #fffdf2; }
+  :root[data-theme="dark"] .sc-motes b { background: #ffe9a3; box-shadow: 0 0 6px 2px rgba(255,214,110,.75); } .motion:root[data-theme="dark"] .sc-motes b { animation: sc-glow var(--u) ease-in-out var(--w) infinite; }
+  @keyframes sc-snow { from { transform: translateY(-3%); } to { transform: translateY(100%); } }
+  @keyframes sc-drift { from { transform: translateX(-260%); } to { transform: translateX(260%); } }
+  @keyframes sc-mote { 0%, 100% { opacity: 0; transform: none; } 18%, 80% { opacity: .85; } 50% { transform: translate(620%, -900%); } 90% { transform: translate(-300%, -1500%); } }
+  @keyframes sc-glow { 0%, 100% { opacity: .12; } 45%, 60% { opacity: 1; } }
+  .scene[data-season="winter"] + .blow { color: #dcebf5; }
   /* /coffee scene */
   @media (max-width: 520px) { .footer { flex-direction: column; align-items: center; text-align: center; } }
   @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { .site-header, .site-header[data-top] { background: var(--hb); } .site-header[data-top] { background: var(--bar-low); } }
@@ -733,10 +747,38 @@
       <div class="sc-p sc-plant" style="left:-0.589%;top:33.290%;width:16.208%;aspect-ratio:266/451"><img data-src="/assets/scene/day-plant.webp" width="266" height="451" alt="" decoding="async"><div class="sc-e"><img data-src="/assets/scene/eve-plant.webp" width="266" height="451" alt="" decoding="async"></div></div><div class="sc-p sc-flowers" style="left:41.257%;top:45.300%;width:9.037%;aspect-ratio:148/127"><img data-src="/assets/scene/day-flowers.webp" width="148" height="127" alt="" decoding="async"><div class="sc-e"><img data-src="/assets/scene/eve-flowers.webp" width="148" height="127" alt="" decoding="async"></div></div><div class="sc-p sc-headl" style="left:22.692%;top:26.893%;width:10.118%;aspect-ratio:166/222"><img data-src="/assets/scene/day-headl.webp" width="166" height="222" alt="" decoding="async"><div class="sc-e"><img data-src="/assets/scene/eve-headl.webp" width="166" height="222" alt="" decoding="async"></div></div><div class="sc-p sc-pen" style="left:29.077%;top:55.679%;width:7.073%;aspect-ratio:116/102"><img data-src="/assets/scene/day-pen.webp" width="116" height="102" alt="" decoding="async"><div class="sc-e"><img data-src="/assets/scene/eve-pen.webp" width="116" height="102" alt="" decoding="async"></div></div><div class="sc-p sc-headr" style="left:60.216%;top:27.807%;width:13.458%;aspect-ratio:221/234"><img data-src="/assets/scene/day-headr.webp" width="221" height="234" alt="" decoding="async"><div class="sc-e"><img data-src="/assets/scene/eve-headr.webp" width="221" height="234" alt="" decoding="async"></div></div>
       <svg class="sc-steam" viewBox="0 0 44 70" style="left:44.6%;top:53.1%"><path pathLength="1" d="M14 68c-9-12 9-20 1-34S20 12 14 2"/><path pathLength="1" d="M30 68c9-13-9-20 0-34S26 13 31 4"/></svg><svg class="sc-steam" viewBox="0 0 44 70" style="left:52.0%;top:51.9%"><path pathLength="1" d="M14 68c-9-12 9-20 1-34S20 12 14 2"/><path pathLength="1" d="M30 68c9-13-9-20 0-34S26 13 31 4"/></svg><div class="sc-p sc-hand" style="left:49.509%;top:47.193%;width:6.483%;aspect-ratio:106/108"><img data-src="/assets/scene/day-hand.webp" width="106" height="108" alt="" decoding="async"><div class="sc-e"><img data-src="/assets/scene/eve-hand.webp" width="106" height="108" alt="" decoding="async"></div></div>
     </div></div></div></div>
-    <script>/* Only the pictures for the current mode load first; the others follow when the page is quiet */
-      window.sceneLoad = function (dark) { return [].map.call(document.querySelectorAll('.scene ' + (dark ? '.sc-e img' : '.sc-p > img')), function (i) { if (!i.src) i.src = i.getAttribute('data-src'); return i; }); };
-      sceneLoad(document.documentElement.getAttribute('data-theme') === 'dark');</script>
     <div class="blow" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path fill="#e8a33d" d="M2 22C1 12 7 3 22 2c1 13-7 20-16 17z"/><path fill="none" stroke="#b9742a" stroke-width="1.3" stroke-linecap="round" d="M2.5 21.5C8 15 12 11 17 7.500"/></svg></i><i><svg viewBox="0 0 24 24"><path fill="#d97f32" d="M2 22C1 12 7 3 22 2c1 13-7 20-16 17z"/><path fill="none" stroke="#a55a22" stroke-width="1.3" stroke-linecap="round" d="M2.5 21.5C8 15 12 11 17 7.500"/></svg></i><i><svg viewBox="0 0 24 24"><path fill="#c4562f" d="M2 22C1 12 7 3 22 2c1 13-7 20-16 17z"/><path fill="none" stroke="#8f3a20" stroke-width="1.3" stroke-linecap="round" d="M2.5 21.5C8 15 12 11 17 7.500"/></svg></i><i><svg viewBox="0 0 24 24"><path fill="#eab04e" d="M2 22C1 12 7 3 22 2c1 13-7 20-16 17z"/><path fill="none" stroke="#b9802f" stroke-width="1.3" stroke-linecap="round" d="M2.5 21.5C8 15 12 11 17 7.500"/></svg></i><i><svg viewBox="0 0 24 24"><path fill="#e8a33d" d="M2 22C1 12 7 3 22 2c1 13-7 20-16 17z"/><path fill="none" stroke="#b9742a" stroke-width="1.3" stroke-linecap="round" d="M2.5 21.5C8 15 12 11 17 7.500"/></svg></i><i><svg viewBox="0 0 24 24"><path fill="#d97f32" d="M2 22C1 12 7 3 22 2c1 13-7 20-16 17z"/><path fill="none" stroke="#a55a22" stroke-width="1.3" stroke-linecap="round" d="M2.5 21.5C8 15 12 11 17 7.500"/></svg></i><i><svg viewBox="0 0 24 24"><path fill="#c4562f" d="M2 22C1 12 7 3 22 2c1 13-7 20-16 17z"/><path fill="none" stroke="#8f3a20" stroke-width="1.3" stroke-linecap="round" d="M2.5 21.5C8 15 12 11 17 7.500"/></svg></i></div>
+    <script>
+      /* The season comes from today's date: snow from January to March, blossom from April to June, summer from July to mid-September,
+         autumn until November 10, and then the pictures with the string lights until the end of the year */
+      (function () {
+        var scene = document.querySelector('.scene'), now = new Date(), day = (now.getMonth() + 1) * 100 + now.getDate();
+        var season = day < 401 ? 'winter' : day < 701 ? 'spring' : day < 915 ? 'summer' : day < 1111 ? 'autumn' : '';
+        /* Only the pictures for the current season and mode load first; the other mode follows when the page is quiet */
+        window.sceneLoad = function (dark) { return [].map.call(scene.querySelectorAll(dark ? '.sc-e img' : '.sc-p > img'), function (i) { if (!i.src) i.src = i.getAttribute('data-src').replace('/scene/', season ? '/scene/' + season + '/' : '/scene/'); return i; }); };
+        if (season) {
+          scene.setAttribute('data-season', season);
+          scene.setAttribute('aria-label', scene.getAttribute('aria-label').replace('a street in fall', { winter: 'a snowy street in winter', spring: 'a street with cherry blossom in spring', summer: 'a green street in summer', autumn: 'a street with red and golden trees in autumn' }[season]));
+          var leaf = function (c) { return '<svg viewBox="0 0 24 24"><path fill="' + c[0] + '" d="M2 22C1 12 7 3 22 2c1 13-7 20-16 17z"/><path fill="none" stroke="' + c[1] + '" stroke-width="1.3" stroke-linecap="round" d="M2.5 21.5C8 15 12 11 17 7.5"/></svg>'; };
+          var petal = function (c) { return '<svg viewBox="0 0 24 24"><path fill="' + c[0] + '" d="M12 22C3 17 3 7 9 2l3 3 3-3c6 5 6 15-3 20z"/><path fill="none" stroke="' + c[1] + '" stroke-width="1.1" stroke-linecap="round" d="M12 20v-9"/></svg>'; };
+          var flake = function () { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5M3.5 10.5l3.4-.9-.9-3.4M20.5 13.5l-3.4.9.9 3.4M17.9 6.2l-.9 3.4 3.4.9M6.1 17.8l.9-3.4-3.4-.9"/></svg>'; };
+          var look = { winter: [flake, [0]], spring: [petal, [['#f7b9c9', '#e58ba3'], ['#fbd3dc', '#eba3b5'], ['#f29db3', '#d9708c']]], summer: [leaf, [['#6fa552', '#4b7d36'], ['#8abb63', '#5f9043'], ['#4f8c47', '#356a30']]], autumn: [leaf, [['#c8372d', '#8f231d'], ['#e8962e', '#b56d1b'], ['#d9602a', '#a1421a'], ['#efb73e', '#bb8526']]] }[season];
+          [].forEach.call(document.querySelectorAll('.sc-leaf, .blow i'), function (el, k) { el.innerHTML = look[0](look[1][k % look[1].length]); });
+          if (season === 'winter' || season === 'summer') {
+            var street = scene.querySelector('.sc-street'), air = document.createElement('div'), n = season === 'winter' ? 60 : 11, html = '';
+            air.className = 'sc-air ' + (season === 'winter' ? 'sc-snow' : 'sc-motes'); air.style.cssText = street.style.cssText;
+            for (var k = 0; k < n; k++) {
+              var a = (k * 61.8034) % 100, b = (k * 37.7) % 100, big = (k * 7 % 10) / 10;
+              html += season === 'winter'
+                ? '<i style="left:' + a.toFixed(1) + '%;width:' + (0.7 + big * 0.95).toFixed(2) + '%;--o:' + (0.75 + big * 0.25).toFixed(2) + ';--t:' + (17 - big * 7).toFixed(1) + 's;--u:' + (3 + b / 40).toFixed(1) + 's;--w:-' + (b * 0.17).toFixed(1) + 's"><b></b></i>'
+                : '<i style="left:' + (8 + a * 0.84).toFixed(1) + '%;top:' + (34 + b * 0.42).toFixed(1) + '%;width:.8%;--t:' + (11 + big * 7).toFixed(1) + 's;--u:' + (2.6 + big * 2).toFixed(1) + 's;--w:-' + (b * 0.15).toFixed(1) + 's"><b></b></i>';
+            }
+            air.innerHTML = html; street.parentNode.insertBefore(air, street.nextSibling);
+          }
+        }
+        sceneLoad(document.documentElement.getAttribute('data-theme') === 'dark');
+      })();
+    </script>
     <!-- /coffee scene -->
   </section>
 
