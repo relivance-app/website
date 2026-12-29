@@ -25,3 +25,12 @@ for (const page of ['privacy', 'terms', 'impressum']) {
     assert.ok(!html.includes('/styles.css'));
   });
 }
+
+test('every page: light or dark is set before first paint, and the header starts in the opening\'s colour', () => {
+  for (const page of ['privacy', 'terms', 'impressum']) {
+    const html = readFileSync(join(__dirname, '..', page, 'index.html'), 'utf8');
+    assert.match(html, /<head>[\s\S]*setAttribute\('data-theme'[\s\S]*<\/head>/);
+    assert.ok(html.includes('<header class="site-header" data-tone="deep">'));
+    assert.ok(html.includes('src="/assets/legal.js"'));
+  }
+});

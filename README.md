@@ -22,17 +22,16 @@ relivance.app/
 ├── 404.html                ← unknown addresses; forwards /c/<code> to card.relivance.app
 ├── assets/
 │   ├── tokens.css, components.css  ← colours, type and shared parts (all pages)
-│   ├── legal.css, legal.js         ← layout of Privacy, Terms and Impressum; contents list
-│   ├── logo-light.svg      ← gradient disc, light-mode variant (from the app)
-│   ├── logo-dark.svg       ← silver disc, dark-mode variant (from the app)
+│   ├── legal.css, legal.js         ← design and motion of Privacy, Terms and Impressum; contents list
+│   ├── logo-light.svg      ← teal gradient disc, light-mode variant
+│   ├── logo-dark.svg       ← silver disc, dark mode and on teal
 │   ├── favicon.svg         ← compact logo for browser tabs
 │   └── og-image.svg        ← 1200×630 link preview: white, blue logo
 └── README.md
 ```
 
-The four SVG assets are the same source files the iOS app ships, copied here
-so the brand mark is identical pixel-for-pixel between the app and the web.
-Any future logo refresh should update both places.
+The logo has the same shape as in the iOS app. Any future logo refresh should
+update both places.
 
 ## Design rationale
 
@@ -53,11 +52,8 @@ native extension, not a redesign:
 
 Decisions worth calling out:
 
-- **Same SVGs as the app.** `logo-light.svg` and `logo-dark.svg` are byte-for-
-  byte copies of `Assets.xcassets/LaunchLogo.imageset/*`. Light mode renders
-  the blue gradient disc; dark mode renders the silver gradient disc. The
-  switch is driven by `<picture><source media="(prefers-color-scheme: dark)">`,
-  which is native browser behaviour — no JS, no flash-of-wrong-theme.
+- **Logo.** The app's logo shape. `logo-light.svg` is the teal disc, `logo-dark.svg`
+  the silver one for dark mode and for the teal header.
 - **Same colour tokens.** Every CSS variable in `:root` is the sRGB hex
   equivalent of a `wv*` colour-set in the app's asset catalog
   (`wvBackground`, `wvPrimary`, `wvSecondary`, `wvSurface`, `wvBorder`,

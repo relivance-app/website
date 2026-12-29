@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0C0C0E" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#EAF5F1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0A1514" media="(prefers-color-scheme: dark)" />
 
     <title>Impressum — Relivance</title>
     <meta
@@ -25,14 +25,29 @@
       type="font/woff2"
       crossorigin
     />
+    <link
+      rel="preload"
+      href="/assets/fonts/newsreader-title.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
     <link rel="stylesheet" href="/assets/tokens.css" />
     <link rel="stylesheet" href="/assets/components.css" />
     <link rel="stylesheet" href="/assets/legal.css" />
+    <script>
+      /* Light or dark follows the system setting, before first paint and whenever it changes */
+      (function () {
+        var m = matchMedia('(prefers-color-scheme: dark)');
+        var set = function () { document.documentElement.setAttribute('data-theme', m.matches ? 'dark' : 'light'); };
+        set(); m.addEventListener('change', set);
+      })();
+    </script>
   </head>
   <body>
     <a class="skip" href="#text">Zum Text</a>
 
-    <header class="site-header">
+    <header class="site-header" data-tone="deep">
       <div class="wrap">
         <a class="rv-nav__brand" href="/"><img class="rv-logo rv-logo--light" src="/assets/logo-light.svg" alt="" /><img class="rv-logo rv-logo--dark" src="/assets/logo-dark.svg" alt="" />Relivance</a>
         <a class="rv-btn rv-btn--primary" href="/#join">Join the Waitlist</a>
@@ -40,6 +55,7 @@
     </header>
 
     <main>
+      <div class="doc-open deep">
       <div class="wrap doc-hero">
         <h1 class="doc-title">Impressum</h1>
         <p class="doc-meta">Stand: <time datetime="2026-12-21">21. Dezember 2026</time></p>
@@ -49,7 +65,9 @@
           Relivance iOS-App.
         </p>
       </div>
+      </div>
 
+      <div class="doc-sheet">
       <div class="wrap doc-layout doc-layout--single">
         <div class="doc-text" id="text">
 
@@ -171,6 +189,13 @@
 
         </div>
       </div>
+      </div>
+
+      <div class="doc-end">
+        <div class="wrap">
+          <a class="rv-btn doc-home" href="/" lang="en">Back to Home</a>
+        </div>
+      </div>
     </main>
 
     <footer class="footer">
@@ -181,6 +206,7 @@
     <script>
       document.getElementById("year").textContent = new Date().getFullYear();
     </script>
+    <script type="module" src="/assets/legal.js"></script>
     <script type="module" src="/assets/analytics.js"></script>
   </body>
 </html>
