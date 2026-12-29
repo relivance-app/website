@@ -14,8 +14,8 @@
       y2="156"
       gradientUnits="userSpaceOnUse"
     >
-      <stop offset="0%" stop-color="#FFFFFF" />
-      <stop offset="100%" stop-color="#D8DEE5" />
+      <stop offset="0%" stop-color="#F4FAF8" />
+      <stop offset="100%" stop-color="#C6D9D5" />
     </linearGradient>
   </defs>
   <circle cx="80" cy="80" r="76" fill="url(#circleGradient)" />
@@ -24,7 +24,7 @@
     y1="114"
     x2="100"
     y2="44"
-    stroke="#0C0C0E"
+    stroke="#0A1514"
     stroke-width="12"
     stroke-linecap="round"
   />

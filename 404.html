@@ -22,12 +22,22 @@
     <link rel="stylesheet" href="/assets/tokens.css" />
     <link rel="stylesheet" href="/assets/components.css" />
     <link rel="stylesheet" href="/assets/legal.css" />
+    <script>
+      /* Light or dark follows the system setting, before first paint and whenever it changes */
+      (function () {
+        var m = matchMedia('(prefers-color-scheme: dark)');
+        var set = function () { document.documentElement.setAttribute('data-theme', m.matches ? 'dark' : 'light'); };
+        set(); m.addEventListener('change', set);
+      })();
+    </script>
   </head>
   <body>
     <main>
+      <div class="doc-open doc-open--full deep">
       <div class="wrap doc-hero">
         <h1 class="doc-title">Page Not Found</h1>
-        <p class="doc-intro"><a href="/">Go to relivance.app</a></p>
+        <a class="rv-btn" href="/">Go to relivance.app</a>
+      </div>
       </div>
     </main>
   </body>

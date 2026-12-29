@@ -108,10 +108,10 @@ test('other events and details never leave the page', async () => {
 test('the pages have what the statistics look for', () => {
   const home = read('index.html');
   assert.equal(home.match(/href="#join"/g).length, 2);
-  assert.match(home, /<header class="site-header">[\s\S]*?href="#join"[\s\S]*?<\/header>/);
-  assert.match(home, /<section class="hero"[\s\S]*?href="#join"[\s\S]*?<\/section>/);
+  assert.match(home, /<header class="site-header"[\s\S]*?href="#join"[\s\S]*?<\/header>/);
+  assert.match(home, /<section class="hero[ "][\s\S]*?href="#join"[\s\S]*?<\/section>/);
   assert.match(home, /<form class="waitlist" id="waitlist"[\s\S]*?<input id="email"[\s\S]*?<\/form>/);
-  assert.deepEqual([...home.matchAll(/data-demo="(\w+)"/g)].map((m) => m[1]), ['interaction', 'contacts', 'goals']);
+  assert.deepEqual([...home.matchAll(/ data-demo="(\w+)"/g)].map((m) => m[1]), ['interaction', 'contacts', 'goals']);
   assert.match(home, /relivance:waitlist-joined/);
   for (const file of ['privacy', 'terms', 'impressum']) assert.equal(read(`${file}/index.html`).match(/href="\/#join"/g).length, 1, file);
 });

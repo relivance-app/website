@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0C0C0E" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#EAF5F1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0A1514" media="(prefers-color-scheme: dark)" />
 
     <title>Privacy Policy — Relivance</title>
     <meta
@@ -25,14 +25,29 @@
       type="font/woff2"
       crossorigin
     />
+    <link
+      rel="preload"
+      href="/assets/fonts/newsreader-title.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
     <link rel="stylesheet" href="/assets/tokens.css" />
     <link rel="stylesheet" href="/assets/components.css" />
     <link rel="stylesheet" href="/assets/legal.css" />
+    <script>
+      /* Light or dark follows the system setting, before first paint and whenever it changes */
+      (function () {
+        var m = matchMedia('(prefers-color-scheme: dark)');
+        var set = function () { document.documentElement.setAttribute('data-theme', m.matches ? 'dark' : 'light'); };
+        set(); m.addEventListener('change', set);
+      })();
+    </script>
   </head>
   <body>
     <a class="skip" href="#text">Skip to Text</a>
 
-    <header class="site-header">
+    <header class="site-header" data-tone="deep">
       <div class="wrap">
         <a class="rv-nav__brand" href="/"><img class="rv-logo rv-logo--light" src="/assets/logo-light.svg" alt="" /><img class="rv-logo rv-logo--dark" src="/assets/logo-dark.svg" alt="" />Relivance</a>
         <a class="rv-btn rv-btn--primary" href="/#join">Join the Waitlist</a>
@@ -40,6 +55,7 @@
     </header>
 
     <main>
+      <div class="doc-open deep">
       <div class="wrap doc-hero">
         <h1 class="doc-title">Privacy Policy</h1>
         <p class="doc-meta">Effective: <time datetime="2026-12-28">December 28, 2026</time></p>
@@ -54,11 +70,13 @@
           the “Service”).
         </p>
       </div>
+      </div>
 
+      <div class="doc-sheet">
       <div class="wrap doc-layout">
         <nav class="toc" aria-label="Contents">
           <details>
-            <summary>Contents<svg class="toc__arrow" width="16" height="9" viewBox="0 0 16 9" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 8 7.5l6.5-6" /></svg></summary>
+            <summary><span class="toc__now">Contents</span><svg class="toc__arrow" width="16" height="9" viewBox="0 0 16 9" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 8 7.5l6.5-6" /></svg></summary>
             <ol>
               <li><a href="#who-we-are"><span>1</span>Who We Are</a></li>
               <li><a href="#scope-of-this-policy"><span>2</span>Scope of This Policy</a></li>
@@ -1723,6 +1741,13 @@
         </address>
       </section>
 
+        </div>
+      </div>
+      </div>
+
+      <div class="doc-end">
+        <div class="wrap">
+          <a class="rv-btn doc-home" href="/">Back to Home</a>
         </div>
       </div>
     </main>
