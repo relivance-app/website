@@ -1,10 +1,10 @@
 <svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Relivance">
-  <!-- Link preview card: white with the blue Relivance logo (logo-light.svg). Messages tints its title bar from this
+  <!-- Link preview card: white with the green Relivance logo (logo-light.svg). Messages tints its title bar from this
        picture, so it stays light: a light picture keeps the standard grey bar with black text. -->
   <defs>
     <linearGradient id="disc" x1="4" y1="4" x2="156" y2="156" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#62A6F9" />
-      <stop offset="100%" stop-color="#3D89F7" />
+      <stop offset="0%" stop-color="#208684" />
+      <stop offset="100%" stop-color="#066C6A" />
     </linearGradient>
   </defs>
   <rect width="1200" height="630" fill="#FFFFFF" />

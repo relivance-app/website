@@ -26,7 +26,7 @@ relivance.app/
 │   ├── logo-light.svg      ← teal gradient disc, light-mode variant
 │   ├── logo-dark.svg       ← silver disc, dark mode and on teal
 │   ├── favicon.svg         ← compact logo for browser tabs
-│   └── og-image.svg        ← 1200×630 link preview: white, blue logo
+│   └── og-image.svg        ← 1200×630 link preview: white, green logo
 └── README.md
 ```
 
@@ -234,7 +234,7 @@ that meta tag once you want them indexed.
 ## Link preview (iMessage and others)
 
 Shared links show the title "Relivance" (`og:title`) and `assets/og-image.png`:
-white with the blue Relivance logo (`logo-light.svg`, 400 px, 63% of the
+white with the green Relivance logo (`logo-light.svg`, 400 px, 63% of the
 height), no text. The PNG is
 drawn from `assets/og-image.svg`:
 
@@ -242,6 +242,11 @@ drawn from `assets/og-image.svg`:
 # Requires librsvg installed (brew install librsvg)
 rsvg-convert -w 1200 -h 630 assets/og-image.svg > assets/og-image.png
 ```
+
+When the picture changes, raise the number in `og-image.png?v=2` (`og:image` in
+`index.html`), so that apps load the new picture instead of a saved copy. Links to
+pages without `og:image` (privacy, terms, impressum) can show
+`apple-touch-icon.png` instead; it and `icon-512.png` are drawn from `favicon.svg` at 180 and 512 px.
 
 Keep the picture mostly white. Since iOS 18, Messages colors the title bar
 under the picture from the picture itself: a mostly white picture keeps the
