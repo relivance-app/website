@@ -58,7 +58,7 @@
       <div class="doc-open deep">
       <div class="wrap doc-hero">
         <h1 class="doc-title">Privacy Policy</h1>
-        <p class="doc-meta">Effective: <time datetime="2027-01-01">January 1, 2027</time></p>
+        <p class="doc-meta">Last updated: <time datetime="2027-01-01">January 1, 2027</time><br />Effective date: <time datetime="2027-01-01">January 1, 2027</time></p>
         <p class="doc-intro">
           Relivance helps users organise professional relationships,
           contacts, interactions, goals, tasks, and AI-assisted
@@ -365,15 +365,16 @@
           </li>
           <li>
             <strong>Derived intelligence:</strong> relationship-health
-            scores, behavioural signals, AI-generated briefs,
+            scores, behavioural signals, AI-generated relationship briefs,
             summaries, scores, suggested outreach drafts, and
-            milestone recommendations. These are computed from the
-            items above and stored under your account as
-            decision-support tools surfaced to you. They are not used
-            to make legal or similarly significant automated decisions
-            about you or about the contact subjects of your network,
-            and they may be deleted in accordance with the app’s data
-            controls and the retention schedule in Section 15.
+            milestone recommendations. We derive this information from the
+            data described above and store it in your account to help you
+            make informed decisions. We do not use it to make automated
+            decisions that have legal or similarly significant effects on
+            you or your contacts. It may be deleted in accordance with the
+            app’s data controls and the retention schedule in Section 15.
+            Relivance stores the Meeting Briefs described in Section 10
+            exclusively on your device.
           </li>
         </ul>
         <p>
@@ -1006,18 +1007,48 @@
             interpretation, answers using selected saved context,
             relationship and meeting briefs, outreach drafts, recap
             processing, contact-information extraction, goal planning
-            and coaching, and screenshot interpretation. Depending on
-            the feature, the information sent may include your messages
-            and conversation history; goals, milestones, and
-            attachments; meeting titles, dates, and participants; the
-            full text of recaps and notes; interaction summaries; tasks;
-            contact names and birthdays; roles, organisations,
-            education, and email domains; the organisation, job title,
-            and notes of contacts you import; relationship context;
-            selected correspondence; and screenshots you submit. Names
-            are generally sent as written. This includes information
-            about people who are not Relivance users. Anthropic’s
-            published commercial terms state that it may not train
+            and coaching, and screenshot interpretation.
+            <p>
+              Depending on the feature, we may send Anthropic the
+              following information:
+            </p>
+            <ul>
+              <li>
+                <strong>Conversations:</strong> your messages,
+                conversation history, and selected correspondence
+              </li>
+              <li>
+                <strong>Goals:</strong> goals, milestones, and attachments
+              </li>
+              <li>
+                <strong>Meetings:</strong> your objective for a meeting,
+                and meeting titles, dates, times, locations, and
+                participants
+              </li>
+              <li>
+                <strong>Notes and tasks:</strong> the full text of recaps
+                and notes, interaction summaries, and tasks
+              </li>
+              <li>
+                <strong>Contacts:</strong> names, birthdays, roles,
+                organisations, employment histories, education, cities,
+                and email domains, including details imported from
+                LinkedIn; saved facts about your contacts; your
+                relationship with them; and their relationships with one
+                another
+              </li>
+              <li>
+                <strong>Contacts you import:</strong> their organisation,
+                job title, and notes
+              </li>
+              <li><strong>Screenshots:</strong> screenshots you submit</li>
+            </ul>
+            <p>
+              Names are generally sent as written. This includes
+              information about people who are not Relivance users.
+            </p>
+            <p>
+            Anthropic’s published commercial terms state that it may not train
             models on customer content, with exceptions for feedback and
             programmes a customer joins. Its published default is
             deletion of API inputs and outputs within 30 days. Published
@@ -1030,10 +1061,11 @@
             days, and zero data retention is not enabled at that level.
             We have not yet confirmed the customer of record for that
             organisation, or that it is the account our production
-            backend uses. Separately, Anthropic helps us analyze how the
+            backend uses. Separately, Anthropic helps us analyse how the
             App and the Website are used. For that analysis, it receives
             only aggregated figures (Section 8A). We do not provide your
             content to Anthropic for advertising.
+            </p>
           </li>
           <li>
             <strong>Deepgram, Inc.</strong> (United States) — speech-to-text
@@ -1131,10 +1163,11 @@
           another person.
         </p>
         <p>
-          The AI Output we receive back — including briefs,
-          summaries, scores, suggestions, and drafts — is stored under
-          your account so you can review, edit, share, or delete it.
-          AI Output is retained under the same schedule as the
+          We store AI-generated relationship briefs, summaries, scores,
+          suggestions, and drafts in your account so you can review,
+          edit, share, or delete them. Relivance stores the Meeting
+          Briefs described below exclusively on your device.
+          The AI Output in your account is retained under the same schedule as the
           underlying content it relates to and may be deleted using
           the app’s data controls. See Section 15 (Data Retention)
           for the full schedule.
@@ -1149,6 +1182,80 @@
           request. We do not claim zero data retention or EU-only AI
           processing. We do not
           provide your content to AI providers for advertising.
+        </p>
+        <h3>Meeting Briefs</h3>
+        <p>
+          We only send information to Anthropic for Meeting Briefs after
+          you have enabled this feature in the App. To generate your
+          brief, we send the following information.
+        </p>
+        <ul>
+          <li>Your objective for the meeting</li>
+          <li>
+            The meeting’s title, date, time, and location, and your notes
+            on it
+          </li>
+          <li>
+            Participants’ names, roles, and employment histories,
+            including details imported from LinkedIn, and your
+            relationship with them
+          </li>
+          <li>
+            Your earlier meetings and calls with them, including your
+            notes and recaps
+          </li>
+          <li>Your open tasks with them</li>
+          <li>
+            The title of an active goal that one of them could help with
+          </li>
+        </ul>
+        <p>
+          Saved facts about participants are included only if you
+          separately allow their use for Meeting Briefs under
+          Intelligence in AI Features.
+        </p>
+        <h3>Suggested Introductions</h3>
+        <p>
+          To suggest someone you could introduce to a meeting
+          participant, we also send Anthropic information about up to 20
+          contacts who are not attending the meeting. This includes their
+          job title, employer, and city, including information imported
+          from LinkedIn.
+        </p>
+        <p>
+          If you have separately allowed the use of saved facts, we also
+          include any needs, goals, and interests saved about these
+          contacts.
+        </p>
+        <p>
+          We exclude their names, your messages with them, and your notes
+          about them. However, the remaining information may still make
+          it possible to identify them.
+        </p>
+        <h3>Private Facts and Messages</h3>
+        <p>
+          We do not send facts marked as Private or messages you have
+          logged or imported when generating a Meeting Brief. However,
+          your notes and recaps may contain references to messages, other
+          people, or sensitive information. These references may be
+          included in the information sent to Anthropic.
+        </p>
+        <p>
+          If you mark a fact as Private, Relivance removes saved Meeting
+          Briefs that may contain that fact from the device on which you
+          made the change. On your other devices, Relivance checks each
+          saved Meeting Brief before displaying it. If the brief could
+          contain that fact, Relivance removes it. If the check fails, the
+          brief is not displayed.
+        </p>
+        <h3>Disabling Meeting Briefs</h3>
+        <p>
+          You can disable Meeting Briefs at any time in Settings › Your
+          Data › AI Features. After that, we send no further information
+          for briefs, and Relivance removes the saved briefs from that
+          device. On your other devices, saved briefs are no longer
+          shown, but they stay stored until you sign out there or delete
+          your account.
         </p>
       </section>
 
@@ -1318,7 +1425,9 @@
         <p>
           We process them so the user can look after their own
           relationships (legitimate interests, Art. 6(1)(f) GDPR). This
-          includes a score for how recently they were in touch. The
+          includes calculating a score that reflects how recently you
+          were in contact, helping the user prepare for meetings, and
+          suggesting people they could introduce to one another. The
           providers in Section 9 process the data for us. We keep it
           until the user deletes it or closes their account.
           If the user connects their own AI assistant, its provider can
@@ -1451,6 +1560,11 @@
             item in the App does not establish that every related
             record or provider-held copy has been erased. Complete
             deletion coverage remains under verification.
+          </li>
+          <li>
+            <strong>Meeting Briefs</strong> are stored on your device until
+            you disable Meeting Briefs on that device, sign out, or
+            delete your account.
           </li>
           <li>
             <strong>What you share and your connections:</strong> we keep
@@ -1745,8 +1859,11 @@
         <h2>20. Changes to This Policy</h2>
         <p>
           We may update this Privacy Policy as the Service evolves or
-          as required by law. The “Effective” date at the top of this
-          document indicates the date of the most recent revision.
+          as required by law. “Last updated” at the top
+          of this document shows when we last revised this policy.
+          “Effective date” shows when that revision takes effect. Until
+          then, the previous version applies. You can request a copy at
+          <a href="mailto:privacy@relivance.app">privacy@relivance.app</a>.
         </p>
         <p>
           We will provide at least 30 days’ advance notice before any
